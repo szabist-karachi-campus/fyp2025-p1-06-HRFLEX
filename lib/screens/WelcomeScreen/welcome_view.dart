@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hrflex/common/apptheme.dart';
+import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/screens/WelcomeScreen/welcome_viewModel.dart';
+import 'package:stacked/stacked.dart';
+
+class WelcomeView extends StatelessWidget {
+  const WelcomeView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
+
+    return ViewModelBuilder.nonReactive(
+      viewModelBuilder: () => WelcomeViewmodel(),
+      builder: (context, viewModel, child) {
+        return Scaffold(
+          backgroundColor: backgroundColor,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // logo
+              CommonWidgets().AppLogo(height * 0.06, height * 0.015),
+
+              // title
+              const Text("HRFLEX",
+                  style: TextStyle(
+                      fontFamily: "MerriweatherSans",
+                      fontStyle: FontStyle.italic,
+                      fontSize: 60)),
+            ],
+          ),
+          bottomNavigationBar: Container(
+            decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [primaryLinear1, primaryLinear2],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter),
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(38),
+                    topRight: Radius.circular(38))),
+            height: height * 0.35,
+            child: Column(
+              children: [
+                SizedBox(height: 10),
+                Text(
+                  "Welcome!",
+                  style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontFamily: "Urbanist",
+                      color: Colors.white,
+                      fontSize: 32),
+                ),
+                CommonWidgets().PrimaryButton(
+                  60,
+                  width,
+                  "Company",
+                  Colors.white,
+                  Colors.black,
+                  () {},
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

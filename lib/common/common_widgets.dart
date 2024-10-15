@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+class CommonWidgets {
+  Widget AppLogo(double top, double bottom) {
+    return Padding(
+      padding: EdgeInsets.only(top: top, bottom: bottom),
+      child: Align(
+          alignment: Alignment.center,
+          child: SvgPicture.asset(
+            "assets/svg/logo.svg",
+            height: 90,
+          )),
+    );
+  }
+
+  Widget PrimaryButton(
+    double height,
+    double width,
+    String title,
+    Color bgcolor,
+    Color textcolor,
+    VoidCallback fun,
+  ) {
+    return InkWell(
+      onTap: fun,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+        height: height,
+        width: double.infinity,
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(32)),
+            color: bgcolor),
+        child: Center(
+            child: Text(
+          title,
+          style: TextStyle(
+              color: textcolor,
+              fontFamily: "Urbanisyt",
+              fontSize: 16,
+              fontWeight: FontWeight.w500),
+        )),
+      ),
+    );
+  }
+}
