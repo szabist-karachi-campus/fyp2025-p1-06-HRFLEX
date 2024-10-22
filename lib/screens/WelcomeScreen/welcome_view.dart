@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_viewModel.dart';
@@ -22,7 +21,7 @@ class WelcomeView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // logo
-              CommonWidgets().AppLogo(height * 0.06, height * 0.015),
+              CommonWidgets().AppLogo(height * 0.1, height * 0.015),
 
               // title
               const Text("HRFLEX",
@@ -41,7 +40,7 @@ class WelcomeView extends StatelessWidget {
                 borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(38),
                     topRight: Radius.circular(38))),
-            height: height * 0.35,
+            height: height * 0.38,
             child: Column(
               children: [
                 SizedBox(height: 10),
@@ -53,14 +52,48 @@ class WelcomeView extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 32),
                 ),
-                CommonWidgets().PrimaryButton(
-                  60,
-                  width,
-                  "Company",
-                  Colors.white,
-                  Colors.black,
-                  () {},
+
+                SizedBox(height: 10),
+                Container(
+                  padding: EdgeInsets.only(top: height * 0.02),
+                  alignment: Alignment.bottomLeft,
+                  margin: EdgeInsets.symmetric(horizontal:  width * 0.1),
+                  child: Text(
+                    "Join us as",
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: "Urbanist",
+                        color: Colors.white),
+                  ),
                 ),
+                Container(
+                  height: 180,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      CommonWidgets().PrimaryButton(
+                        60,
+                        width,
+                        "Company",
+                        Colors.white,
+                        Colors.black,
+                            () {},
+                      ),
+                      CommonWidgets().PrimaryButton(
+                        60,
+                        width,
+                        "Employee",
+                        Colors.white,
+                        Colors.black,
+                            () {
+                          Navigator.pushNamed(context, "/employee_signin");
+                            },
+                      ),
+                    ],
+                  ),
+                ),
+
               ],
             ),
           ),
