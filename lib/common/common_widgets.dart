@@ -11,7 +11,7 @@ class CommonWidgets {
           alignment: Alignment.center,
           child: SvgPicture.asset(
             "assets/svg/logo.svg",
-            height: 90,
+            height: 85,
           )),
     );
   }
@@ -92,7 +92,7 @@ class CommonWidgets {
             borderRadius: BorderRadius.circular(16),
           ),
           errorStyle:
-          const TextStyle(fontFamily: "Urbanist", color: Colors.red),
+              const TextStyle(fontFamily: "Urbanist", color: Colors.red),
         ),
       ),
     );
@@ -124,7 +124,7 @@ class CommonWidgets {
         ),
         decoration: InputDecoration(
           contentPadding:
-          const EdgeInsets.symmetric(vertical: 18, horizontal: 15),
+              const EdgeInsets.symmetric(vertical: 18, horizontal: 15),
           hintText: hintText,
           filled: true,
           fillColor: searchBar,
@@ -147,7 +147,7 @@ class CommonWidgets {
             borderRadius: BorderRadius.circular(16),
           ),
           errorStyle:
-          const TextStyle(fontFamily: "Urbanist", color: Colors.red),
+              const TextStyle(fontFamily: "Urbanist", color: Colors.red),
         ),
       ),
     );

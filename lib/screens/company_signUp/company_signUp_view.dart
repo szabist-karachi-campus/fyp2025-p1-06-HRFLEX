@@ -20,8 +20,11 @@ class CompanySignupView extends StatelessWidget {
           body: SingleChildScrollView(
             child: Column(
               children: [
+                // logo
                 CommonWidgets().AppLogo(height * 0.1, height * 0.08),
-                Text(
+
+                // title
+                const Text(
                   textAlign: TextAlign.center,
                   "Welcome! \n to HRFlex",
                   style: TextStyle(
@@ -31,6 +34,8 @@ class CompanySignupView extends StatelessWidget {
                       fontSize: 36),
                 ),
                 SizedBox(height: height * 0.03),
+
+                // company name input
                 CommonWidgets().Input(
                     icon: "Profile.svg",
                     height: height,
@@ -40,6 +45,8 @@ class CompanySignupView extends StatelessWidget {
                     hintText: "Company Name",
                     keyboardType: TextInputType.name),
                 SizedBox(height: height * 0.02),
+
+                // company emial input
                 CommonWidgets().Input(
                     icon: "Message.svg",
                     height: height,
@@ -49,6 +56,8 @@ class CompanySignupView extends StatelessWidget {
                     hintText: "Company Email",
                     keyboardType: TextInputType.emailAddress),
                 SizedBox(height: height * 0.02),
+
+                // password input
                 CommonWidgets().Passwordnput(
                     height: height,
                     width: width,
@@ -60,6 +69,8 @@ class CompanySignupView extends StatelessWidget {
                       viewModel.passwordIsVisible();
                     }),
                 SizedBox(height: height * 0.02),
+
+                // password confirm
                 CommonWidgets().Passwordnput(
                     height: height,
                     width: width,
@@ -71,6 +82,8 @@ class CompanySignupView extends StatelessWidget {
                       viewModel.confirmPasswordIsVisible();
                     }),
                 SizedBox(height: height * 0.02),
+
+                // Button
                 CommonWidgets().PrimaryButton(
                   height * 0.065,
                   width,
@@ -80,16 +93,20 @@ class CompanySignupView extends StatelessWidget {
                   () {},
                 ),
                 SizedBox(height: 12),
+
+                // sign In button
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("Already have an account? "),
                     InkWell(
-                      onTap: (){},
+                        onTap: () {
+                          Navigator.pushNamed(context, "/company_signIn");
+                        },
                         child: Text(
-                      "Sign In",
-                      style: TextStyle(color: Colors.blue),
-                    )),
+                          "Sign In",
+                          style: TextStyle(color: Colors.blue),
+                        )),
                   ],
                 ),
               ],

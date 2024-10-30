@@ -21,7 +21,7 @@ class EmployeeSigninView extends StatelessWidget {
             child: Column(
               children: [
                 CommonWidgets().AppLogo(height * 0.1, height * 0.15),
-                Text(
+                const Text(
                   "Sign In to Continue",
                   style: TextStyle(
                       color: secondary,
