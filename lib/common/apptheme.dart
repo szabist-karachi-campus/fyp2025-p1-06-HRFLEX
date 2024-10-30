@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
  const Color primaryLinear1 = const Color(0xff5F72EA);
 
 const Color primaryLinear2 = const Color(0xff3946AC);
+const Color primaryBtnColor = const Color(0xff3946AC);
 
 const  Color secondary = const Color(0xff3946AC);
+
+const Color searchBar = Color.fromRGBO(250, 250, 250, 1);
 
 const Color backgroundColor = const Color(0xffFFFFFF);
 

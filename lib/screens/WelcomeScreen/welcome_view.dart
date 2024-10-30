@@ -78,7 +78,9 @@ class WelcomeView extends StatelessWidget {
                         "Company",
                         Colors.white,
                         Colors.black,
-                            () {},
+                            () {
+                          Navigator.pushNamed(context, "/company_signUp");
+                            },
                       ),
                       CommonWidgets().PrimaryButton(
                         60,
