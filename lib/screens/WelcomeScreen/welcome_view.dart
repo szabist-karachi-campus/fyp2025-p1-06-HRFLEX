@@ -28,7 +28,7 @@ class WelcomeView extends StatelessWidget {
                   style: TextStyle(
                       fontFamily: "MerriweatherSans",
                       fontStyle: FontStyle.italic,
-                      fontSize: 60)),
+                      fontSize: 54)),
             ],
           ),
           bottomNavigationBar: Container(
@@ -43,7 +43,7 @@ class WelcomeView extends StatelessWidget {
             height: height * 0.38,
             child: Column(
               children: [
-                SizedBox(height: 10),
+                SizedBox(height: height * 0.020),
                 Text(
                   "Welcome!",
                   style: TextStyle(
@@ -53,7 +53,7 @@ class WelcomeView extends StatelessWidget {
                       fontSize: 32),
                 ),
 
-                SizedBox(height: 10),
+                SizedBox(height: height * 0.01),
                 Container(
                   padding: EdgeInsets.only(top: height * 0.02),
                   alignment: Alignment.bottomLeft,
@@ -68,7 +68,7 @@ class WelcomeView extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  height: 180,
+                  height: height * 0.2,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [

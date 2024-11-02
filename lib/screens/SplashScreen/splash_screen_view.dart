@@ -10,6 +10,7 @@ class SplashScreenView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery.of(context).size.height;
     return ViewModelBuilder.nonReactive(
       viewModelBuilder: () => SplashScreenViewmodel(),
       onViewModelReady: (viewModel) => viewModel.onReady(context),
@@ -27,15 +28,15 @@ class SplashScreenView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 12.0),
-                    child: SvgPicture.asset("assets/svg/logo.svg"),
+                    padding:  EdgeInsets.only(bottom: height * 0.02),
+                    child: SvgPicture.asset("assets/svg/logo.svg",height: height * 0.13),
                   ),
                   Text(
                     "HRFLEX",
                     style: TextStyle(
                         fontFamily: "MerriweatherSans",
                         fontStyle: FontStyle.italic,
-                        fontSize: 64,
+                        fontSize: 60,
                         color: Colors.white),
                   ),
 
