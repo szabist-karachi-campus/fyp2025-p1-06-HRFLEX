@@ -90,7 +90,9 @@ class CompanySignupView extends StatelessWidget {
                   "Register my Company",
                   primaryBtnColor,
                   Colors.white,
-                  () {},
+                  () {
+                    Navigator.of(context).pushNamed('/welcome_popUp');
+                  },
                 ),
                 SizedBox(height: 12),
 

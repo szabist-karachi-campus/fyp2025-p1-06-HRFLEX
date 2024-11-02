@@ -26,6 +26,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.0.10+1
+  loading_animation_widget: ^1.3.0
   stacked: ^3.4.3
 
 dev_dependencies:
@@ -40,6 +41,7 @@ flutter:
   assets:
     - assets/
     - assets/svg/
+    - assets/png/
     #   - images/a_dot_ham.jpeg
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
