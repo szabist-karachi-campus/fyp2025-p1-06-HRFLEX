@@ -17,71 +17,74 @@ class CompanySigninView extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           body: SingleChildScrollView(
-            child: Column(
-              children: [
-                // Logo
-                CommonWidgets().AppLogo(height * 0.1, height * 0.15),
+            child: Form(
 
-                // title
-                const Text(
-                  textAlign: TextAlign.center,
-                  "Welcome back!",
-                  style: TextStyle(
-                      color: secondary,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: "Urbanist",
-                      fontSize: 32),
-                ),
-                SizedBox(height: height * 0.03),
+              child: Column(
+                children: [
+                  // Logo
+                  CommonWidgets().AppLogo(height * 0.1, height * 0.15),
 
-                // company email
-                CommonWidgets().Input(
-                    icon: "Profile.svg",
-                    height: height,
-                    width: width,
-                    fun: (p0) {},
-                    controller: viewModel.companyEmail,
-                    hintText: "Company Name",
-                    keyboardType: TextInputType.name),
-                SizedBox(height: height * 0.02),
+                  // title
+                  const Text(
+                    textAlign: TextAlign.center,
+                    "Welcome back!",
+                    style: TextStyle(
+                        color: secondary,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: "Urbanist",
+                        fontSize: 32),
+                  ),
+                  SizedBox(height: height * 0.03),
 
-                // company password
-                CommonWidgets().Passwordnput(
-                    height: height,
-                    width: width,
-                    fun: (p0) {},
-                    controller: viewModel.companyPassword,
-                    hintText: "Password",
-                    obscureText: viewModel.password_visiblity,
-                    passFun: () {
-                      viewModel.passwordIsVisible();
-                    }),
-                SizedBox(height: height * 0.02),
+                  // company email
+                  CommonWidgets().Input(
+                      icon: "Profile.svg",
+                      height: height,
+                      width: width,
+                      fun: (p0) {},
+                      controller: viewModel.companyEmail,
+                      hintText: "Company Name",
+                      keyboardType: TextInputType.name),
+                  SizedBox(height: height * 0.02),
 
-                // signIn button
-                CommonWidgets().PrimaryButton(
-                  height * 0.065,
-                  width,
-                  "Sign In",
-                  primaryBtnColor,
-                  Colors.white,
-                  () {
-                    Navigator.of(context).pushNamed("/company_home");
-                  },
-                ),
+                  // company password
+                  CommonWidgets().Passwordnput(
+                      height: height,
+                      width: width,
+                      fun: (p0) {},
+                      controller: viewModel.companyPassword,
+                      hintText: "Password",
+                      obscureText: viewModel.password_visiblity,
+                      passFun: () {
+                        viewModel.passwordIsVisible();
+                      }),
+                  SizedBox(height: height * 0.02),
 
-                // forgot password
-                TextButton(
-                    onPressed: () {},
-                    child: const Text(
-                      "I forgot my password",
-                      style: TextStyle(
-                          fontFamily: "Urbanist",
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: secondaryTextColor),
-                    ))
-              ],
+                  // signIn button
+                  CommonWidgets().PrimaryButton(
+                    height * 0.065,
+                    width,
+                    "Sign In",
+                    primaryBtnColor,
+                    Colors.white,
+                    () {
+                      Navigator.of(context).pushNamed("/company_home");
+                    },
+                  ),
+
+                  // forgot password
+                  TextButton(
+                      onPressed: () {},
+                      child: const Text(
+                        "I forgot my password",
+                        style: TextStyle(
+                            fontFamily: "Urbanist",
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: secondaryTextColor),
+                      ))
+                ],
+              ),
             ),
           ),
         );
