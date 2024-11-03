@@ -7,6 +7,7 @@ import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
+import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -15,7 +16,7 @@ class AppRoute {
     switch (settings.name) {
       case "/":
         return MaterialPageRoute(builder: (_) => const SplashScreenView());
-      case "/home":
+      case "/welcome":
         return MaterialPageRoute(builder: (_) => const WelcomeView());
       case "/employee_signin":
         return MaterialPageRoute(builder: (_) => const EmployeeSigninView());
@@ -25,6 +26,8 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const CompanySignupView());
       case "/company_home":
         return MaterialPageRoute(builder: (_) => const CompanyHome());
+      case "/onboarding":
+        return MaterialPageRoute(builder: (_) => const OnboardView());
 
       case "/welcome_popUp":
         return createRouteBlurredBackground(const WelcomePopUpView());
