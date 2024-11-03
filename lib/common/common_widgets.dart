@@ -60,9 +60,6 @@ class CommonWidgets {
       child: TextFormField(
         controller: controller,
         validator: fun,
-        // autofillHints: [
-        //   icon == "Profile" ? AutofillHints.name : AutofillHints.email
-        // ],
         keyboardType: keyboardType,
         style: const TextStyle(
           fontFamily: "Urbanist",
@@ -70,7 +67,7 @@ class CommonWidgets {
           fontWeight: FontWeight.w600,
         ),
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(vertical: 18),
+          contentPadding: const EdgeInsets.symmetric(vertical: 18,horizontal: 15),
           hintText: hintText,
           filled: true,
           fillColor: searchBar,
@@ -87,13 +84,17 @@ class CommonWidgets {
             borderSide: const BorderSide(color: Colors.transparent),
             borderRadius: BorderRadius.circular(16),
           ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.transparent),
+            borderRadius: BorderRadius.circular(16),
+          ),
           errorBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.transparent),
             borderRadius: BorderRadius.circular(16),
           ),
-          errorStyle:
-              const TextStyle(fontFamily: "Urbanist", color: Colors.red),
+          errorStyle: const TextStyle(fontFamily: "Urbanist", color: Colors.red),
         ),
+
       ),
     );
   }
@@ -139,6 +140,10 @@ class CommonWidgets {
             borderRadius: BorderRadius.circular(16),
           ),
           focusedBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.transparent),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.transparent),
             borderRadius: BorderRadius.circular(16),
           ),

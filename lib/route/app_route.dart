@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrflex/route/transition.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
@@ -6,6 +7,8 @@ import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
+
+import '../screens/PopScreens/welcome/welcome_view.dart';
 
 class AppRoute {
   static Route onGeneratePageRoute(RouteSettings settings) {
@@ -22,6 +25,9 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const CompanySignupView());
       case "/company_home":
         return MaterialPageRoute(builder: (_) => const CompanyHome());
+
+      case "/welcome_popUp":
+        return createRouteBlurredBackground(const WelcomePopUpView());
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }
