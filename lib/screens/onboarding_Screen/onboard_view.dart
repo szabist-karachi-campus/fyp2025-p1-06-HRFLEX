@@ -1,5 +1,6 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:hrflex/repositories/local_storage_repository/onboarding_local_Storage_repo.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_viewModel.dart';
 import 'package:hrflex/screens/onboarding_Screen/widget/onboarding_widget.dart';
 import 'package:stacked/stacked.dart';
@@ -19,6 +20,7 @@ class OnboardView extends StatelessWidget {
           body: Stack(
             children: [
               PageView(
+                physics: NeverScrollableScrollPhysics(),
                 onPageChanged: (index) {
                   viewModel.index = index;
                   viewModel.notifyListeners();
@@ -76,6 +78,7 @@ class OnboardView extends StatelessWidget {
                         duration: Duration(milliseconds: 500),
                         curve: Curves.ease,
                       );
+                      OnboardingLocalStorageRepo().setOnbsoardingStatus();
                       Navigator.pushNamed(context, "/welcome");
                     }
                   }),

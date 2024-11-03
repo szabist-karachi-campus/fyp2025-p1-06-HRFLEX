@@ -29,6 +29,7 @@ dependencies:
   flutter_svg: ^2.0.10+1
   http: ^1.2.2
   loading_animation_widget: ^1.3.0
+  shared_preferences: ^2.3.2
   stacked: ^3.4.3
 
 dev_dependencies:
