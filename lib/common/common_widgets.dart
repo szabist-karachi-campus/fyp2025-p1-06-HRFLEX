@@ -156,5 +156,29 @@ class CommonWidgets {
         ),
       ),
     );
+
+
+  }
+
+  Widget appBar(BuildContext context, String title) {
+    return AppBar(
+      surfaceTintColor: Colors.white,
+      leading: IconButton(
+        onPressed: () => Navigator.of(context).pop(),
+        icon: const Icon(
+          Icons.arrow_back_rounded,
+          color: Colors.black,
+        ),
+      ),
+      backgroundColor: Colors.white,
+      title: Text(
+        title,
+        style: const TextStyle(
+            color: primaryLinear2,
+            fontFamily: "Urbanist",
+            fontWeight: FontWeight.w700,
+            fontSize: 24),
+      ),
+    );
   }
 }

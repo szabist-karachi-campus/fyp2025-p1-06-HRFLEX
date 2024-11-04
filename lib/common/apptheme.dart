@@ -18,3 +18,8 @@ const Color secondaryTextColor = const Color(0xff2D9DFF);
 const Color secondaryBtnColor = const Color(0xffECE9EC);
 
 const Color nonActivebottomNavColor = const Color(0x9E9E9E);
+
+const Color borderColor_nonActive = Color.fromRGBO(238, 238, 238, 1);
+const Color borderColor_Active = const Color(0xff5F72EA);
+
+

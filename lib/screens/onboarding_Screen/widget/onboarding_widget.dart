@@ -15,10 +15,8 @@ class OnboardingWidget {
       VoidCallback fun) {
     return Column(
       children: [
-        title == "Ready to Get Started?"
-            ? SizedBox(height: height * 0.055)
-            : Container(),
-        // svg image
+        title != "Ready to Get Started?"?SizedBox(height: height * 0.25):SizedBox(height:  height * 0.085,),
+        title == "Collaborate Smoothly" ? SizedBox(height: height * 0.01): Container(),
         SvgPicture.asset(imagePath),
         // Title
         Container(
@@ -33,7 +31,7 @@ class OnboardingWidget {
         // subtitle
         Container(
           margin: EdgeInsets.symmetric(vertical: height * 0.015),
-          padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.06),
           child: Text(
             textAlign: TextAlign.center,
             subTitle,
@@ -45,9 +43,9 @@ class OnboardingWidget {
         ),
         //
         SizedBox(height: height * 0.08),
-        title == "Collaborate Smoothly"
-            ? SizedBox(height: height * 0.03)
-            : Container(),
+        // title == "Collaborate Smoothly"
+        //     ? SizedBox(height: height * 0.03)
+        //     : Container(),
         InkWell(
           onTap: fun,
           child: Container(

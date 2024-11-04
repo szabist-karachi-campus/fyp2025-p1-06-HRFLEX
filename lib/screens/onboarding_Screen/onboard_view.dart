@@ -69,7 +69,7 @@ class OnboardView extends StatelessWidget {
                       context,
                       "Get Started",
                       "Ready to Get Started?",
-                      "Let HRFlex take your HR management to the next level. Sign in now and experience the future of workforce management.",
+                      "Let HRFlex take your Company to the next level. Join now and experience the future of management.",
                       "assets/svg/onboard3.svg", () {
                     print(viewModel.index);
                     if (viewModel.index < 3) {
@@ -87,7 +87,7 @@ class OnboardView extends StatelessWidget {
               Positioned(
                   right: 0,
                   left: 0,
-                  bottom: height * 0.32,
+                  bottom: height * 0.35,
                   child: DotsIndicator(
                       mainAxisAlignment: MainAxisAlignment.center,
                       reversed: false,

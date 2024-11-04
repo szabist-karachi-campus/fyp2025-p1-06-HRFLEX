@@ -7,7 +7,9 @@ import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
+import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
+import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -28,6 +30,10 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const CompanyHome());
       case "/onboarding":
         return MaterialPageRoute(builder: (_) => const OnboardView());
+      case "/forgot_password":
+        return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
+      case "/otp_verification":
+        return MaterialPageRoute(builder: (_) => const OtpVerficationView());
 
       case "/welcome_popUp":
         return createRouteBlurredBackground(const WelcomePopUpView());
