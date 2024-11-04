@@ -5,7 +5,7 @@ class CompanySigninViewmodel extends BaseViewModel {
   TextEditingController companyEmail = TextEditingController();
   TextEditingController companyPassword = TextEditingController();
 
-  bool password_visiblity = false;
+  bool password_visiblity = true;
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;

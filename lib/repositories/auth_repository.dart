@@ -17,7 +17,9 @@ class AuthRepository {
     );
 
     if (responce.statusCode == 200) {
+      print(responce.body);
       return true;
+
     } else {
       print(responce.statusCode);
       print(responce.body);

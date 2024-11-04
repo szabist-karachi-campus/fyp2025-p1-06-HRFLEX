@@ -12,8 +12,8 @@ class CompanySignupViewmodel extends BaseViewModel {
   TextEditingController companyConfirmPassword = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  bool password_visiblity = false;
-  bool Confirm_password_visiblity = false;
+  bool password_visiblity = true;
+  bool Confirm_password_visiblity = true;
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
