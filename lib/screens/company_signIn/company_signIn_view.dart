@@ -74,7 +74,9 @@ class CompanySigninView extends StatelessWidget {
 
                   // forgot password
                   TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pushNamed(context, "/forgot_password");
+                      },
                       child: const Text(
                         "I forgot my password",
                         style: TextStyle(
