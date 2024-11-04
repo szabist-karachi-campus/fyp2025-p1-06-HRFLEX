@@ -8,7 +8,7 @@ class EmployeeSigninViewmodel extends BaseViewModel{
   TextEditingController controller = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
-  bool password_visiblity = false;
+  bool password_visiblity = true;
 
 
   void passwordIsVisible(){
