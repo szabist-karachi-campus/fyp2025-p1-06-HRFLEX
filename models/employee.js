@@ -35,8 +35,9 @@ let Employee = mongoose.Schema({
         require: true,
     },
 
-    "otp": { type: String, },
-    "otpExpiry": { type: Date, },
+    "otp": { type: String,default:null },
+
+    "otpExpiry": { type: Date, default: null},
 
     "createdAt": {
         type: Date,

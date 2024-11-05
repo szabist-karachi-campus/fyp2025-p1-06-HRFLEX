@@ -14,10 +14,13 @@ authRouter.get("/api/verified", userAuthController.verified);
 // sign in company
 authRouter.post("/api/signIn", userAuthController.signIn);
 
-// employee SignIn
+// employee creye by user
 authRouter.post("/api/employeeCreate", employeeEmailAuth.employeeCreate);
 
 // forgotPassword
-authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword)
+authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword);
+
+// otp verification of forgot password
+authRouter.post("/api/otpVerfication",forgotPasswordAuth.optVerification);
 
 module.exports = authRouter;

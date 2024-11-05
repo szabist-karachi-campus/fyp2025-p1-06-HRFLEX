@@ -49,7 +49,6 @@ HRFlex Support Team`
 }
 
 module.exports.employeeCreate = async (req, res) => {
-    console.log(req.body);
     try {
 
         const { employeeName, email, gender, joinedAt, designation, department, company } = req.body;
@@ -76,13 +75,37 @@ module.exports.employeeCreate = async (req, res) => {
             });
 
             created = await newEmployee.save();
-            
-            res.status(200).json({msg : "Employee Created"});
+
+            res.status(200).json({ msg: "Employee Created" });
             employeePasswordtoEmail(employeeName, email, generatePassword, designation, company);
 
         }
 
     } catch (e) {
         res.status(500).json({ error: e.message });
+    }
+}
+
+
+module.exports.employeeSignIn = async (req, res) => {
+    const { email, password } = req.body();
+
+    try {
+
+        const employee = await Employee.findOne({ email });
+        if (!employee) {
+            return res.status(404).json({ error: "Employee not exist" });
+        }
+
+        const isMatched = await bcryptjs.compare(password, employee.password);
+
+        if (!isMatched) {
+            return res.status(401).json({ error: "wrong credentials" });
+        }
+
+        res.status(200).json({ success: "loged In" });
+
+    } catch (error) {
+
     }
 }

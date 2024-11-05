@@ -72,9 +72,59 @@ module.exports.forgotPassword = async (req, res) => {
             return res.status(200).json({ message: 'OTP sent to employee' });
         }
 
-        
+
 
     } catch (error) {
         res.status(500).json({ message: 'Server error', error });
+    }
+}
+
+
+module.exports.optVerification = async (req, res) => {
+    const { email, otp } = req.body;
+
+    try {
+
+ 
+        const user = await User.findOne({ email });
+        const employee =await Employee.findOne({ email });
+        if (!user && !employee) {
+            return res.status(404).json({ error: "No user found" });
+        }
+
+        if (!user) {
+            console.log(user);
+            if (employee.otpExpiry < new Date()) {
+                return res.status(403).json({ error: "otp expired" });
+            }
+            if (otp !== employee.otp) {
+                return res.status(401).json({ error: "otp not match" });
+            }
+
+            employee.otp = null;
+            employee.otpExpiry = null;
+            await employee.save();
+
+            return res.status(200).json({ success: "otp verified" });
+        } else if(!employee) {
+
+            if (user.otpExpiry < new Date()) {
+                return res.status(403).json({ error: "user otp expired" });
+            }
+            if (otp !== user.otp) {
+                return res.status(401).json({ error: "user otp not match" });
+            }
+
+            user.otp = null;
+            user.otpExpiry = null;
+            await user.save();
+
+            res.status(200).json({ success: "user otp verified" });
+        }
+
+    } catch (error) {
+
+        res.status(500).json({ error: "Server Error" });
+
     }
 }
