@@ -3,7 +3,7 @@ const app = express();
 const mongoose = require("mongoose");
 const authRouter = require("./routes/emailAuth");
 
-const PORT = process.env.PORT | 3000;
+const PORT = process.env.PORT;
 
 app.set('view engine','ejs');
 app.set('views','./views');
