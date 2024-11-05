@@ -15,7 +15,7 @@ authRouter.get("/api/verified", userAuthController.verified);
 authRouter.post("/api/signIn", userAuthController.signIn);
 
 // employee SignIn
-authRouter.post("/api/employeeSignIn", employeeEmailAuth.employeeSignIn);
+authRouter.post("/api/employeeCreate", employeeEmailAuth.employeeCreate);
 
 // forgotPassword
 authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword)

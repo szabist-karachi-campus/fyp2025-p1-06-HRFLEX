@@ -30,7 +30,7 @@ Best Regards,
 HRFlex Support Team`
         }
 
-        transpoter.sendMail(mailOptions, function (error, info) {
+        transporter.sendMail(mailOptions, function (error, info) {
 
             if (error) {
                 console.log(error);
@@ -48,14 +48,13 @@ HRFlex Support Team`
 
 }
 
-module.exports.employeeSignIn = async (req, res) => {
+module.exports.employeeCreate = async (req, res) => {
     console.log(req.body);
     try {
 
         const { employeeName, email, gender, joinedAt, designation, department, company } = req.body;
 
         const isEmployeeExist = await Employee.findOne({ email });
-        const isHrExist = await HR.findOne({ email });
         const isOwnerExist = await Company.findOne({ email });
 
         if (isEmployeeExist && isHrExist && isOwnerExist) {
