@@ -2,24 +2,20 @@ const User = require("../models/user");
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
+// const transporter = require("../config/nodemailer");
 
 dotenv.config();
 
 // email verification link sending function
 const sendVerificationEmail = async (name, email, user_id) => {
-    console.log(process.env.APPEMAIL);
-    console.log(process.env.APPPASSWORD);
-
     try {
-
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com',
-            // port: 465,
-            // secure: true,
-            // requireTLS: true,
+            port: 465, // try port 465 for SSL
+            secure: true,
             auth: {
                 user: process.env.APPEMAIL,
-                pass: process.env.APPPASSWORD
+                pass: process.env.APPPASSWORD,
             }
         });
 
@@ -27,15 +23,14 @@ const sendVerificationEmail = async (name, email, user_id) => {
             from: "hrflex.noreply@gmail.com",
             to: email,
             subject: "Verfication Mail",
-            html: `<p>Hello, ${name} click <a href="http://192.168.0.104:3000/api/verified?id=${user_id}"> here </a> to verify your email.</p>`
+            html: `<p>Hello, ${name} click <a href="http://localhost:${process.env.PORT}/api/verified?id=${user_id}"> here </a> to verify your email.</p>`
         }
         transporter.sendMail(mailOptions, function (error, info) {
             if (error) {
-                console.log(error)
+                console.log(error);
             } else {
                 console.log("Email has sent: ", info.response);
             }
-
         });
 
     } catch (e) {
@@ -60,12 +55,12 @@ module.exports.signUp = async (req, res) => {
                 email,
                 password: hasedPassword,
             });
-            user = await user.save();
-            res.json(user);
-
-            if (user) {
+            created = await user.save();
+            if(created){
                 sendVerificationEmail(Companyname, email, user._id);
+                res.json(user);
             }
+
         }
 
     } catch (e) {
@@ -87,7 +82,6 @@ module.exports.verified = async (req, res) => {
 
         else {
             const updatedInfo = await User.updateOne({ _id: req.query.id }, { $set: { isVerified: true } });
-
             console.log(updatedInfo);
             res.render("email-verified.ejs");
         }

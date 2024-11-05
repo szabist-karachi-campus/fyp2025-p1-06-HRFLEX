@@ -1,41 +1,33 @@
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer");
 const dotenv = require("dotenv");
-const HR = require("../models/hr");
 const Company = require("../models/user");
+const transporter = require("../config/nodemailer");
 
 dotenv.config();
 
 const Employee = require("../models/employee");
 
-// const employeePasswordtoEmail = async (employeeName, email,designation,department,joinedAt,company)
+
 const employeePasswordtoEmail = async (employeeName, email, password, designation, company) => {
 
     try {
-
-        const transpoter = nodemailer.createTransport({
-
-            host: 'smtp.gmail.com',
-            auth: {
-                user: process.env.APPEMAIL,
-                pass: process.env.APPPASSWORD
-            }
-        });
-
         const mailOptions = {
             from: "hrflex.noreply@gmail.com",
             to: email,
-            subject: "Verfication Mail",
+            subject: `Welcome to ${company}`,
             text: `Dear ${employeeName},
 
-            Congratulation on begin appointed as a ${designation} in ${company}.
+Congratulations on being appointed as a ${designation} in ${company}.
 
-            To help you get started with HRFlex, Download HRFlex App and sign In with your email and provided password:
+To help you get started with HRFlex, Download HRFlex App and sign In with your email and provided password:
 
-            Password: ${password}
+Password: ${password}
 
-            Best Regards,  
-            HRFlex Team`
+Once you login, You have to change your password.
+
+Best Regards,  
+HRFlex Support Team`
         }
 
         transpoter.sendMail(mailOptions, function (error, info) {
@@ -85,7 +77,8 @@ module.exports.employeeSignIn = async (req, res) => {
             });
 
             created = await newEmployee.save();
-            res.status(200).json(created);
+            
+            res.status(200).json({msg : "Employee Created"});
             employeePasswordtoEmail(employeeName, email, generatePassword, designation, company);
 
         }

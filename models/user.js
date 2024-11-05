@@ -17,6 +17,17 @@ let User = mongoose.Schema({
             return !this.googleId; // Password is required only if Google Sign-In is not used
         },
     },
+
+    "otp": {
+        type: String,
+        default: null,
+    },
+
+    "otpExpiry": {
+        type: Date,
+        default: null,
+    },
+
     "googleId": {
         type: String,
         required: function () {

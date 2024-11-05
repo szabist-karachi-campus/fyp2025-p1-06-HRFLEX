@@ -1,23 +1,23 @@
 const express = require("express");
 const authRouter = express.Router();
 
-const emailAuthController = require("../controller/emailAuth_controller");
-const hrEmailAuth = require("../controller/createHR_controller");
+const userAuthController = require("../controller/userAuth_controller");
 const employeeEmailAuth = require("../controller/employeeAuth_controller");
+const forgotPasswordAuth = require("../controller/forgot_password");
 
 // signUp route 
-authRouter.post("/api/signUp", emailAuthController.signUp);
+authRouter.post("/api/signUp", userAuthController.signUp);
 
 // email verfication
-authRouter.get("/api/verified", emailAuthController.verified);
+authRouter.get("/api/verified", userAuthController.verified);
 
 // sign in company
-authRouter.post("/api/signIn", emailAuthController.signIn);
-
-// hr signIn
-authRouter.post("/api/hrSignIn", hrEmailAuth.createHR);
+authRouter.post("/api/signIn", userAuthController.signIn);
 
 // employee SignIn
 authRouter.post("/api/employeeSignIn", employeeEmailAuth.employeeSignIn);
+
+// forgotPassword
+authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword)
 
 module.exports = authRouter;
