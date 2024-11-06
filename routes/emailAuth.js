@@ -5,7 +5,7 @@ const userAuthController = require("../controller/userAuth_controller");
 const employeeEmailAuth = require("../controller/employeeAuth_controller");
 const forgotPasswordAuth = require("../controller/forgot_password");
 
-// signUp route 
+// Company signUp  
 authRouter.post("/api/signUp", userAuthController.signUp);
 
 // email verfication
@@ -14,8 +14,11 @@ authRouter.get("/api/verified", userAuthController.verified);
 // sign in company
 authRouter.post("/api/signIn", userAuthController.signIn);
 
-// employee creye by user
+// employee create by user
 authRouter.post("/api/employeeCreate", employeeEmailAuth.employeeCreate);
+
+// employee sign in
+authRouter.post("/api/employeeSignIn", employeeEmailAuth.employeeSignIn);
 
 // forgotPassword
 authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword);
