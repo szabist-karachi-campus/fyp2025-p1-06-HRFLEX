@@ -2,22 +2,22 @@ const User = require("../models/user");
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
-// const transporter = require("../config/nodemailer");
+const transporter = require("../config/nodemailer");
 
 dotenv.config();
 
 // email verification link sending function
 const sendVerificationEmail = async (name, email, user_id) => {
     try {
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.gmail.com',
-            port: 465, // try port 465 for SSL
-            secure: true,
-            auth: {
-                user: process.env.APPEMAIL,
-                pass: process.env.APPPASSWORD,
-            }
-        });
+        // const transporter = nodemailer.createTransport({
+        //     host: 'smtp.gmail.com',
+        //     port: 465, // try port 465 for SSL
+        //     secure: true,
+        //     auth: {
+        //         user: process.env.APPEMAIL,
+        //         pass: process.env.APPPASSWORD,
+        //     }
+        // });
 
         const mailOptions = {
             from: "hrflex.noreply@gmail.com",

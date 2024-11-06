@@ -56,7 +56,7 @@ module.exports.employeeCreate = async (req, res) => {
         const isEmployeeExist = await Employee.findOne({ email });
         const isOwnerExist = await Company.findOne({ email });
 
-        if (isEmployeeExist && isHrExist && isOwnerExist) {
+        if (isEmployeeExist || isOwnerExist) {
             return res.status(400).json({ error_msg: "User already exist" });
         } else {
 
