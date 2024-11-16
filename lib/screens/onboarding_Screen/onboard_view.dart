@@ -79,7 +79,8 @@ class OnboardView extends StatelessWidget {
                         curve: Curves.ease,
                       );
                       OnboardingLocalStorageRepo().setOnbsoardingStatus();
-                      Navigator.pushNamed(context, "/welcome");
+                      Navigator.pushNamedAndRemoveUntil(
+                          context, "/welcome", (route) => false);
                     }
                   }),
                 ],

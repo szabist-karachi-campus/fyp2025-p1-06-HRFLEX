@@ -1,12 +1,9 @@
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../common/apptheme.dart';
 
-class OtpVerificationViewmodel extends BaseViewModel{
-
+class OtpVerificationViewmodel extends BaseViewModel {
   FocusNode focusNode1 = FocusNode();
   FocusNode focusNode2 = FocusNode();
   FocusNode focusNode3 = FocusNode();
@@ -18,13 +15,13 @@ class OtpVerificationViewmodel extends BaseViewModel{
 
   void onFocusChange() {
     borderColor1 =
-    focusNode1.hasFocus ? borderColor_Active : borderColor_nonActive;
+        focusNode1.hasFocus ? borderColor_Active : borderColor_nonActive;
     borderColor2 =
-    focusNode2.hasFocus ? borderColor_Active : borderColor_nonActive;
+        focusNode2.hasFocus ? borderColor_Active : borderColor_nonActive;
     borderColor3 =
-    focusNode3.hasFocus ? borderColor_Active : borderColor_nonActive;
+        focusNode3.hasFocus ? borderColor_Active : borderColor_nonActive;
     borderColor4 =
-    focusNode4.hasFocus ? borderColor_Active : borderColor_nonActive;
+        focusNode4.hasFocus ? borderColor_Active : borderColor_nonActive;
 
     notifyListeners();
   }
@@ -34,7 +31,6 @@ class OtpVerificationViewmodel extends BaseViewModel{
     focusNode2.addListener(onFocusChange);
     focusNode3.addListener(onFocusChange);
     focusNode4.addListener(onFocusChange);
-
   }
 
   @override
@@ -50,7 +46,6 @@ class OtpVerificationViewmodel extends BaseViewModel{
 
     focusNode4.removeListener(onFocusChange);
     focusNode4.dispose();
-
 
     super.dispose();
   }

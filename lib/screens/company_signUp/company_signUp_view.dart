@@ -14,6 +14,7 @@ class CompanySignupView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => CompanySignupViewmodel(),
+      // onDispose: (viewModel) => viewModel.dispose(),
       builder: (context, viewModel, child) {
         return Scaffold(
           backgroundColor: Colors.white,
@@ -95,7 +96,7 @@ class CompanySignupView extends StatelessWidget {
                     () async {
                       viewModel.formKey.currentState!.validate();
                       final isSuccessful = await viewModel.SignUp();
-                      if(isSuccessful){
+                      if (isSuccessful) {
                         Navigator.of(context).pushNamed('/welcome_popUp');
                       }
                     },

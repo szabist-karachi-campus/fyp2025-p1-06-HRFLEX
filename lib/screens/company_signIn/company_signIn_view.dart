@@ -18,7 +18,7 @@ class CompanySigninView extends StatelessWidget {
           backgroundColor: Colors.white,
           body: SingleChildScrollView(
             child: Form(
-
+              key: viewModel.formKey,
               child: Column(
                 children: [
                   // Logo
@@ -41,17 +41,17 @@ class CompanySigninView extends StatelessWidget {
                       icon: "Profile.svg",
                       height: height,
                       width: width,
-                      fun: (p0) {},
+                      fun: viewModel.validateEmail,
                       controller: viewModel.companyEmail,
-                      hintText: "Company Name",
-                      keyboardType: TextInputType.name),
+                      hintText: "Company Email",
+                      keyboardType: TextInputType.emailAddress),
                   SizedBox(height: height * 0.02),
 
                   // company password
                   CommonWidgets().Passwordnput(
                       height: height,
                       width: width,
-                      fun: (p0) {},
+                      fun: viewModel.validatePassword,
                       controller: viewModel.companyPassword,
                       hintText: "Password",
                       obscureText: viewModel.password_visiblity,
@@ -68,7 +68,8 @@ class CompanySigninView extends StatelessWidget {
                     primaryBtnColor,
                     Colors.white,
                     () {
-                      Navigator.of(context).pushNamed("/company_home");
+                      // Navigator.of(context).pushNamed("/company_home");
+                      viewModel.formKey.currentState!.validate();
                     },
                   ),
 

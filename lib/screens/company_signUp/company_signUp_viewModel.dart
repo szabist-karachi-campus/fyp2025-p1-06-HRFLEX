@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
@@ -14,6 +16,7 @@ class CompanySignupViewmodel extends BaseViewModel {
 
   bool password_visiblity = true;
   bool Confirm_password_visiblity = true;
+  bool isLoading = false;
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
@@ -27,6 +30,7 @@ class CompanySignupViewmodel extends BaseViewModel {
 
   Future<bool> SignUp() async {
     try {
+      isLoading = true;
       Company company = Company(
           Companyname: companyName.text,
           email: companyEmail.text,
@@ -35,8 +39,10 @@ class CompanySignupViewmodel extends BaseViewModel {
       final success = await AuthRepository().companySignUp(company);
 
       if (success) {
+        isLoading = false;
         return true;
       }
+      isLoading = false;
       return false;
     } catch (e) {
       print(e);
@@ -143,5 +149,14 @@ class CompanySignupViewmodel extends BaseViewModel {
     }
 
     return null;
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    companyName.dispose();
+    companyEmail.dispose();
+    companyPassword.dispose();
+    companyConfirmPassword.dispose();
   }
 }

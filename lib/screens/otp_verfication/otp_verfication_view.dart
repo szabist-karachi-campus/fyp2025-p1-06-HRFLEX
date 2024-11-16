@@ -15,7 +15,7 @@ class OtpVerficationView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => OtpVerificationViewmodel(),
-      onViewModelReady: (viewModel) => viewModel.onready(),
+      // onViewModelReady: (viewModel) => viewModel.onready(),
       onDispose: (viewModel) => viewModel.dispose(),
       builder: (context, model, child) {
         double appBarHeight = AppBar().preferredSize.height;
@@ -35,7 +35,6 @@ class OtpVerficationView extends StatelessWidget {
                   SizedBox(
                     height: height * 0.12,
                   ),
-
                   const Text(
                     "Verification Code sent to m******@gmail.com",
                     style: const TextStyle(
@@ -43,7 +42,6 @@ class OtpVerficationView extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         fontSize: 15),
                   ),
-
                   Form(
                     child: Padding(
                       padding: EdgeInsets.symmetric(
@@ -171,9 +169,8 @@ class OtpVerficationView extends StatelessWidget {
                       ),
                     ),
                   ),
-
-
-                  Text("OTP will be expire in 5 mins",
+                  Text(
+                    "OTP will be expire in 5 mins",
                     style: const TextStyle(
                         fontFamily: "Urbanist",
                         fontWeight: FontWeight.w500,
@@ -183,8 +180,7 @@ class OtpVerficationView extends StatelessWidget {
                     height: height * 0.08,
                   ),
                   InkWell(
-                    onTap: () {
-                    },
+                    onTap: () {},
                     child: Container(
                       margin: EdgeInsets.only(
                         left: width * 0.04,
@@ -195,7 +191,8 @@ class OtpVerficationView extends StatelessWidget {
                           color: primaryLinear2,
                           borderRadius: BorderRadius.circular(32)),
                       child: Center(
-                        child: Text("Verify",
+                        child: Text(
+                          "Verify",
                           style: const TextStyle(
                               color: Colors.white,
                               fontFamily: "Urbanist",
