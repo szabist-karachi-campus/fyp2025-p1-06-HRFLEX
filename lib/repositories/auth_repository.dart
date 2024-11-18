@@ -1,15 +1,18 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:hrflex/models/Company.dart';
+import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
-  final String _baseurl = "http://192.168.0.104:3000/api/";
+  // final String _baseurl = "http://192.168.0.104:5000/api";
+  final String _baseurl = "http://192.168.238.236:5000/api";
 
-  Future<bool> companySignUp(Company company) async {
-    var uri = Uri.parse("${_baseurl}signUp");
-    print(uri);
-    print( jsonEncode(company.toJson()));
+  Future<dynamic> companySignUp(Company company) async {
+    var uri = Uri.parse("${_baseurl}/signUp");
     final responce = await http.post(
       uri,
       headers: {'Content-Type': 'application/json'},
@@ -17,13 +20,91 @@ class AuthRepository {
     );
 
     if (responce.statusCode == 200) {
-      print(responce.body);
+      log(responce.body);
       return true;
-
     } else {
-      print(responce.statusCode);
-      print(responce.body);
+      log(responce.statusCode.toString());
+      log(responce.body);
       return false;
+    }
+  }
+
+  Future<dynamic> companySignIn(String email, String password) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    var uri = Uri.parse("$_baseurl/signIn");
+    final response = await http.post(
+      uri,
+      body: {"email": email, "password": password},
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final user = data['data'];
+      Company company =
+          Company(Companyname: user["Companyname"], email: "email");
+      LocalizationServices().addCompany(company);
+      _prefs.setBool('Companylogined', true);
+      return true;
+    } else if (response.statusCode == 401) {
+      return "wrong credentials";
+    } else if (response.statusCode == 201) {
+      return "email not verified";
+    } else {
+      return "unknown error";
+    }
+  }
+
+  Future<dynamic> createEmployee(Empoloyee employee) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    log(jsonEncode(employee.toJson()));
+    var uri = Uri.parse("$_baseurl/employeeCreate");
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(employee.toJson()),
+    );
+
+    if (response.statusCode == 200) {
+      log("Loged in");
+      return true;
+    } else if (response.statusCode == 400) {
+      return "User Already Exists";
+    } else {
+      return "Unknown error";
+    }
+  }
+
+  Future<dynamic> employeeSignIn(String email, String password) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    var uri = Uri.parse("$_baseurl/employeeSignIn");
+    final response = await http.post(
+      uri,
+      body: {"email": email, "password": password},
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      // log(data.toString());
+      final user = data['data'];
+      log(user.toString());
+
+      Empoloyee employee = Empoloyee(
+          employeeName: user['employeeName'],
+          email: user["email"],
+          gender: user["gender"],
+          joinedAt: user["joinedAt"],
+          designation: user["designation"],
+          department: user["department"],
+          company: user["company"],
+          role: user['role']);
+      LocalizationServices().addEmployee(employee);
+      _prefs.setBool('EmployeeLogIn', true);
+      return [true, employee.role];
+    } else if (response.statusCode == 401) {
+      return ["wrong credentials"];
+    } else {
+      log(response.statusCode.toString());
+      return ["unknown error"];
     }
   }
 }

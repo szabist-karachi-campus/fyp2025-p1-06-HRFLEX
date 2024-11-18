@@ -1,6 +1,5 @@
-// ignore_for_file: non_constant_identifier_names
-
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:hrflex/models/Company.dart';
@@ -13,6 +12,15 @@ class CompanySignupViewmodel extends BaseViewModel {
   TextEditingController companyPassword = TextEditingController();
   TextEditingController companyConfirmPassword = TextEditingController();
   final formKey = GlobalKey<FormState>();
+
+  CompanySignupViewmodel() {
+    if (kDebugMode) {
+      companyName.text = "Shaheer";
+      companyEmail.text = "m.shaheershahid12@gmail.com";
+      companyConfirmPassword.text = "123456aA";
+      companyPassword.text = "123456aA";
+    }
+  }
 
   bool password_visiblity = true;
   bool Confirm_password_visiblity = true;
@@ -31,6 +39,7 @@ class CompanySignupViewmodel extends BaseViewModel {
   Future<bool> SignUp() async {
     try {
       isLoading = true;
+      notifyListeners();
       Company company = Company(
           Companyname: companyName.text,
           email: companyEmail.text,
@@ -40,9 +49,11 @@ class CompanySignupViewmodel extends BaseViewModel {
 
       if (success) {
         isLoading = false;
+        notifyListeners();
         return true;
       }
       isLoading = false;
+      notifyListeners();
       return false;
     } catch (e) {
       print(e);
@@ -56,7 +67,7 @@ class CompanySignupViewmodel extends BaseViewModel {
     } else if (value!.length < 3) {
       return "The Company Name is too Small";
     } else {
-      return "";
+      return null;
     }
   }
 

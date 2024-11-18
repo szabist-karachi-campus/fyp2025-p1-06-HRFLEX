@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import 'apptheme.dart';
 
@@ -78,19 +79,19 @@ class CommonWidgets {
           ),
           // ),
           enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.grey.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.grey.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           focusedErrorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.red.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           errorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.red.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           errorStyle:
@@ -159,16 +160,18 @@ class CommonWidgets {
     );
   }
 
-  Widget appBar(BuildContext context, String title) {
+  Widget appBar(BuildContext context, String title, bool isLeading) {
     return AppBar(
       surfaceTintColor: Colors.white,
-      leading: IconButton(
-        onPressed: () => Navigator.of(context).pop(),
-        icon: const Icon(
-          Icons.arrow_back_rounded,
-          color: Colors.black,
-        ),
-      ),
+      leading: isLeading == true
+          ? IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(
+                Icons.arrow_back_rounded,
+                color: Colors.black,
+              ),
+            )
+          : Container(),
       backgroundColor: Colors.white,
       title: Text(
         title,
@@ -177,6 +180,72 @@ class CommonWidgets {
             fontFamily: "Urbanist",
             fontWeight: FontWeight.w700,
             fontSize: 24),
+      ),
+    );
+  }
+
+  Widget titleAppBar(BuildContext context, String title) {
+    return AppBar(
+      surfaceTintColor: Colors.white,
+      backgroundColor: Colors.white,
+      title: Text(
+        title,
+        style: const TextStyle(
+            color: primaryLinear2,
+            fontFamily: "Urbanist",
+            fontWeight: FontWeight.w700,
+            fontSize: 24),
+      ),
+    );
+  }
+
+  void snackBar(String message, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        behavior: SnackBarBehavior.floating, // Make it float to apply margin
+        margin: const EdgeInsets.symmetric(
+            horizontal: 80, vertical: 10), // Adjust width and position
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        content: Text(
+          textAlign: TextAlign.center,
+          message,
+        )));
+  }
+
+  void successSnackBar(String message, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating, // Make it float to apply margin
+        margin: const EdgeInsets.symmetric(
+            horizontal: 80, vertical: 10), // Adjust width and position
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        content: Text(
+          textAlign: TextAlign.center,
+          message,
+        )));
+  }
+
+  Widget loadingAnimation(double height, double width) {
+    return Container(
+      height: height,
+      width: width,
+      color: Colors.black26,
+      child: Center(
+        child: Container(
+          height: height * 0.08,
+          width: height * 0.08,
+          decoration: const BoxDecoration(
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                    blurRadius: 15,
+                    offset: Offset(1, 1),
+                    spreadRadius: 1,
+                    color: Colors.grey),
+              ],
+              borderRadius: BorderRadius.all(Radius.circular(16))),
+          child:
+              LoadingAnimationWidget.hexagonDots(color: Colors.black, size: 40),
+        ),
       ),
     );
   }

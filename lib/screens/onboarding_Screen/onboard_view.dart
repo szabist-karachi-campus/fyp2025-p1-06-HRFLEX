@@ -53,7 +53,6 @@ class OnboardView extends StatelessWidget {
                       "Collaborate Smoothly",
                       "Stay connected with real-time messaging and ticketing. HRFlex streamlines team collaboration.",
                       "assets/svg/onboard2.svg", () {
-                    print("NEXT");
                     print(viewModel.index);
                     if (viewModel.index < 3) {
                       viewModel.pageController.animateToPage(
@@ -88,7 +87,7 @@ class OnboardView extends StatelessWidget {
               Positioned(
                   right: 0,
                   left: 0,
-                  bottom: height * 0.35,
+                  bottom: height * 0.3,
                   child: DotsIndicator(
                       mainAxisAlignment: MainAxisAlignment.center,
                       reversed: false,

@@ -12,6 +12,7 @@ class EmployeeSigninView extends StatelessWidget {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
+    double appBatHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => EmployeeSigninViewmodel(),
       // onDispose: (viewModel) => viewModel.dispose(),
@@ -19,61 +20,74 @@ class EmployeeSigninView extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           body: SingleChildScrollView(
-            child: Form(
-              key: viewModel.formKey,
-              child: Column(
-                children: [
-                  CommonWidgets().AppLogo(height * 0.1, height * 0.15),
-                  const Text(
-                    "Sign In to Continue",
-                    style: TextStyle(
-                        color: secondary,
-                        fontWeight: FontWeight.w700,
-                        fontFamily: "Urbanist",
-                        fontSize: 24),
-                  ),
-                  SizedBox(height: height * 0.045),
-                  CommonWidgets().Input(
-                    controller: viewModel.emailController,
-                    hintText: "Email",
-                    icon: "Profile.svg",
-                    keyboardType: TextInputType.emailAddress,
-                    width: width,
-                    height: 60,
-                    fun: viewModel.validateEmail,
-                  ),
-                  SizedBox(height: height * 0.025),
-                  CommonWidgets().Passwordnput(
-                    height: height,
-                    width: width,
-                    fun: viewModel.validatePassword,
-                    controller: viewModel.passwordController,
-                    hintText: "Password",
-                    obscureText: viewModel.password_visiblity,
-                    passFun: () {
-                      viewModel.passwordIsVisible();
-                    },
-                  ),
-                  SizedBox(height: height * 0.035),
-                  CommonWidgets().PrimaryButton(height * 0.065, width,
-                      "Sign In", primaryBtnColor, Colors.white, () {
-                    viewModel.formKey.currentState!.validate();
-                  }),
-                  // forgot password
-                  TextButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, "/forgot_password");
-                      },
-                      child: const Text(
-                        "I forgot my password",
+            child: Stack(
+              children: [
+                Form(
+                  key: viewModel.formKey,
+                  child: Column(
+                    children: [
+                      CommonWidgets().AppLogo(height * 0.1, height * 0.15),
+                      const Text(
+                        "Sign In to Continue",
                         style: TextStyle(
-                            fontFamily: "Urbanist",
-                            fontSize: 14,
+                            color: secondary,
                             fontWeight: FontWeight.w700,
-                            color: secondaryTextColor),
-                      ))
-                ],
-              ),
+                            fontFamily: "Urbanist",
+                            fontSize: 24),
+                      ),
+                      SizedBox(height: height * 0.045),
+                      CommonWidgets().Input(
+                        controller: viewModel.emailController,
+                        hintText: "Email",
+                        icon: "Profile.svg",
+                        keyboardType: TextInputType.emailAddress,
+                        width: width,
+                        height: 60,
+                        fun: viewModel.validateEmail,
+                      ),
+                      SizedBox(height: height * 0.025),
+                      CommonWidgets().Passwordnput(
+                        height: height,
+                        width: width,
+                        fun: viewModel.validatePassword,
+                        controller: viewModel.passwordController,
+                        hintText: "Password",
+                        obscureText: viewModel.password_visiblity,
+                        passFun: () {
+                          viewModel.passwordIsVisible();
+                        },
+                      ),
+                      SizedBox(height: height * 0.035),
+                      CommonWidgets().PrimaryButton(height * 0.065, width,
+                          "Sign In", primaryBtnColor, Colors.white, () {
+                        final isValidate =
+                            viewModel.formKey.currentState!.validate();
+                        if (isValidate) {
+                          viewModel.signInFun(viewModel.emailController.text,
+                              viewModel.passwordController.text, context);
+                        }
+                      }),
+                      // forgot password
+                      TextButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, "/forgot_password");
+                          },
+                          child: const Text(
+                            "I forgot my password",
+                            style: TextStyle(
+                                fontFamily: "Urbanist",
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: secondaryTextColor),
+                          ))
+                    ],
+                  ),
+                ),
+                viewModel.isLoading == true
+                    ? CommonWidgets()
+                        .loadingAnimation(height + appBatHeight, width)
+                    : Container(),
+              ],
             ),
           ),
         );

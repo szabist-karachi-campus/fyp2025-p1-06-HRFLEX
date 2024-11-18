@@ -40,23 +40,22 @@ class WelcomePopUpView extends StatelessWidget {
                       SizedBox(height: height * 0.035),
                       Column(
                         children: [
-                          Text(
+                          const Text(
                             textAlign: TextAlign.center,
                             "Congratulations!",
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontFamily: "Urbanist",
                                 color: primaryLinear2,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 32),
                           ),
                           SizedBox(height: height * 0.02),
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16.0),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.0),
                             child: Text(
                               textAlign: TextAlign.center,
                               "Your Company has been registered.\nAn Email has sent for verification.\nRedirecting to Sign In Page",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: "Urbanist",
                                 color: Color.fromRGBO(33, 33, 33, 1),
                                 fontWeight: FontWeight.w500,
@@ -66,7 +65,7 @@ class WelcomePopUpView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height:  height * 0.03),
+                      SizedBox(height: height * 0.03),
                       LoadingAnimationWidget.hexagonDots(
                           color: primaryLinear2, size: 50),
                     ],

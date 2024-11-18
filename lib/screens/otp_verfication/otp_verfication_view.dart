@@ -25,10 +25,8 @@ class OtpVerficationView extends StatelessWidget {
             backgroundColor: Colors.white,
             appBar: PreferredSize(
                 preferredSize: Size(double.infinity, appBarHeight),
-                child: CommonWidgets().appBar(
-                  context,
-                  "OTP Code Verification",
-                )),
+                child: CommonWidgets()
+                    .appBar(context, "OTP Code Verification", true)),
             body: SingleChildScrollView(
               child: Column(
                 children: [

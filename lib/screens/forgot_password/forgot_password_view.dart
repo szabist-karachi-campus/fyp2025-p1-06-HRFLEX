@@ -20,7 +20,7 @@ class ForgotPasswordView extends StatelessWidget {
           backgroundColor: Colors.white,
           appBar: PreferredSize(
               preferredSize: Size(width, appBatHeight),
-              child: CommonWidgets().appBar(context, "")),
+              child: CommonWidgets().appBar(context, "", true)),
           body: Container(
             margin: EdgeInsets.symmetric(horizontal: width * 0.06),
             child: Form(

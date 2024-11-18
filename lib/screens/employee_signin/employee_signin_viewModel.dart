@@ -1,19 +1,33 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class EmployeeSigninViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  bool? isLoading;
 
   bool password_visiblity = true;
+
+  EmployeeSigninViewmodel() {
+    if (kDebugMode) {
+      emailController.text = "shaheerprojectsflutter@gmail.com";
+      passwordController.text = "axi5hcun";
+    }
+  }
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
     notifyListeners();
   }
 
-    String? validateEmail(String? email) {
+  String? validateEmail(String? email) {
     if (email!.isEmpty) {
       return 'Please enter your email';
     }
@@ -37,5 +51,41 @@ class EmployeeSigninViewmodel extends BaseViewModel {
     super.dispose();
     emailController.dispose();
     passwordController.dispose();
+  }
+
+  Future<void> signInFun(
+      String email, String password, BuildContext context) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      SharedPreferences _prefs = await SharedPreferences.getInstance();
+      await AuthRepository().employeeSignIn(email, password).then(
+        (value) {
+          log(value.toString());
+          if (value[0] == true) {
+            _prefs.setBool("employeeLogIn", true);
+            if (value[1] == "hr") {
+              isLoading = false;
+              notifyListeners();
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil('/hr_home', (_) => false);
+            } else if (value[1] == "employee") {
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil('/employee_home', (_) => false);
+            }
+
+            log("logged In");
+          } else if (value[0] == "wrong credentials") {
+            isLoading = false;
+            notifyListeners();
+            CommonWidgets().snackBar("wrong credentials", context);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            CommonWidgets().snackBar("unknown error", context);
+          }
+        },
+      );
+    } catch (e) {}
   }
 }

@@ -2,12 +2,12 @@ class Company {
   Company({
     required this.Companyname,
     required this.email,
-    required this.password,
+    this.password,
   });
 
   late final String Companyname;
   late final String email;
-  late final String password;
+  late final String? password;
 
   Company.fromJson(Map<String, dynamic> json) {
     Companyname = json['Companyname'];

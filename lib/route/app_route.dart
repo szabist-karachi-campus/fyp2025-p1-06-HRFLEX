@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/route/transition.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
+import 'package:hrflex/screens/add_employee/add_employee_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
+import 'package:hrflex/screens/company_inital_setup/company_inital_setup_view.dart';
 import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
+import 'package:hrflex/screens/employee_home/employee_home_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
+import 'package:hrflex/screens/hr_home/hr_home_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 
@@ -34,6 +38,16 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
       case "/otp_verification":
         return MaterialPageRoute(builder: (_) => const OtpVerficationView());
+      case "/company_inital_setup":
+        return MaterialPageRoute(
+            builder: (_) => const CompanyInitalSetupView());
+      case "/hr_home":
+        return MaterialPageRoute(builder: (_) => const HrHomeView());
+      case "/add_employee":
+        return MaterialPageRoute(builder: (_) => const AddEmployeeView());
+
+      case "/employee_home":
+        return MaterialPageRoute(builder: (_) => const EmployeeHomeView());
 
       case "/welcome_popUp":
         return createRouteBlurredBackground(const WelcomePopUpView());
