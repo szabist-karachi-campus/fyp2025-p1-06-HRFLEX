@@ -9,8 +9,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
   // final String _baseurl = "http://192.168.0.104:5000/api";
-  final String _baseurl = "http://192.168.238.236:5000/api";
-
+  // final String _baseurl = "http://192.168.238.236:5000/api";
+  // final String _baseurl = "http://192.168.100.89:5000/api";
+  // final String _baseurl = "http://172.16.152.27:5000/api" ;
+  final String _baseurl = "http://192.168.100.239:5000/api";
   Future<dynamic> companySignUp(Company company) async {
     var uri = Uri.parse("${_baseurl}/signUp");
     final responce = await http.post(
@@ -105,6 +107,42 @@ class AuthRepository {
     } else {
       log(response.statusCode.toString());
       return ["unknown error"];
+    }
+  }
+
+  Future<dynamic> forgotPassword(String email) async {
+    var uri = Uri.parse('$_baseurl/forgotPassword');
+
+    final response = await http.post(uri, body: {'email': email});
+
+    if (response.statusCode == 200) {
+      return true;
+    } else if (response.statusCode == 404) {
+      return "User not found";
+    } else {
+      return false;
+    }
+  }
+
+  Future<dynamic> otpVerification(String otp, String email) async {
+    var uri = Uri.parse("$_baseurl/otpVerfication");
+
+    final response = await http.post(uri, body: {"email": email, "otp": otp});
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final user = data['role'];
+      return [true, user];
+    } else if (response.statusCode == 404) {
+      return ["User not found"];
+    } else if (response.statusCode == 401) {
+      return ["OTP not matched"];
+    } else if (response.statusCode == 403) {
+      return ["OTP expired"];
+    } else if (response.statusCode == 500) {
+      return ["Server error"];
+    } else {
+      return ["Unknown Error"];
     }
   }
 }

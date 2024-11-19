@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:hrflex/route/transition.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
@@ -36,8 +38,14 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const OnboardView());
       case "/forgot_password":
         return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
+
       case "/otp_verification":
-        return MaterialPageRoute(builder: (_) => const OtpVerficationView());
+        Map<String, dynamic> message =
+            settings.arguments as Map<String, dynamic>;
+        log(message["message"].toString());
+        return MaterialPageRoute(
+            builder: (_) => OtpVerficationView(email: message["message"]));
+
       case "/company_inital_setup":
         return MaterialPageRoute(
             builder: (_) => const CompanyInitalSetupView());
@@ -50,7 +58,15 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const EmployeeHomeView());
 
       case "/welcome_popUp":
-        return createRouteBlurredBackground(const WelcomePopUpView());
+        Map<String, dynamic> message =
+            settings.arguments as Map<String, dynamic>;
+
+        return createRouteBlurredBackground(WelcomePopUpView(
+            message['from'],
+            message['to'],
+            message['icon'],
+            message['title'],
+            message['subtitle']));
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }

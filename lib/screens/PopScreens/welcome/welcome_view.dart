@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/screens/PopScreens/welcome/welcome_viewModel.dart';
@@ -5,7 +6,12 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:stacked/stacked.dart';
 
 class WelcomePopUpView extends StatelessWidget {
-  const WelcomePopUpView({super.key});
+  String from;
+  String to;
+  String icon;
+  String title;
+  String subtitle;
+  WelcomePopUpView(this.from, this.to, this.icon, this.title, this.subtitle);
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +19,7 @@ class WelcomePopUpView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
       onViewModelReady: (viewModel) => viewModel.onReady(context),
-      viewModelBuilder: () => WelcomePopUpViewmodel(),
+      viewModelBuilder: () => WelcomePopUpViewmodel(from, to),
       builder: (context, viewModel, child) {
         return PopScope(
           canPop: false,
@@ -34,28 +40,29 @@ class WelcomePopUpView extends StatelessWidget {
                     children: [
                       SizedBox(height: height * 0.05),
                       Image.asset(
-                        "assets/png/account_verified.png",
+                        icon,
                         height: height * 0.2,
                       ),
                       SizedBox(height: height * 0.035),
                       Column(
                         children: [
-                          const Text(
+                          Text(
                             textAlign: TextAlign.center,
-                            "Congratulations!",
-                            style: TextStyle(
+                            title,
+                            style: const TextStyle(
                                 fontFamily: "Urbanist",
                                 color: primaryLinear2,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 32),
                           ),
                           SizedBox(height: height * 0.02),
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.0),
-                            child: Text(
+                            child: AutoSizeText(
                               textAlign: TextAlign.center,
-                              "Your Company has been registered.\nAn Email has sent for verification.\nRedirecting to Sign In Page",
-                              style: TextStyle(
+                              subtitle,
+                              maxLines: 2,
+                              style: const TextStyle(
                                 fontFamily: "Urbanist",
                                 color: Color.fromRGBO(33, 33, 33, 1),
                                 fontWeight: FontWeight.w500,

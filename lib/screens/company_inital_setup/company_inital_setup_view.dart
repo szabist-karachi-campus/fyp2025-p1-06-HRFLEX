@@ -16,14 +16,14 @@ class CompanyInitalSetupView extends StatelessWidget {
         double height = MediaQuery.of(context).size.height;
         double width = MediaQuery.of(context).size.width;
         double appBatHeight = AppBar().preferredSize.height;
-        return Scaffold(
-          backgroundColor: Colors.white,
-          appBar: PreferredSize(
-              preferredSize: Size(width, appBatHeight),
-              child: CommonWidgets().titleAppBar(context, "Inital Setup")),
-          body: Stack(
-            children: [
-              Form(
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Colors.white,
+              appBar: PreferredSize(
+                  preferredSize: Size(width, appBatHeight),
+                  child: CommonWidgets().titleAppBar(context, "Inital Setup")),
+              body: Form(
                 key: viewModel.formKey,
                 child: Column(
                   children: [
@@ -163,11 +163,11 @@ class CompanyInitalSetupView extends StatelessWidget {
                   ],
                 ),
               ),
-              viewModel.isLoading == true
-                  ? CommonWidgets().loadingAnimation(height, width)
-                  : Container(),
-            ],
-          ),
+            ),
+            viewModel.isLoading == true
+                ? CommonWidgets().loadingAnimation(height, width)
+                : Container(),
+          ],
         );
       },
     );
