@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/route/app_route.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 

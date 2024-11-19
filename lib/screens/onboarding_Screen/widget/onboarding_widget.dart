@@ -15,8 +15,14 @@ class OnboardingWidget {
       VoidCallback fun) {
     return Column(
       children: [
-        title != "Ready to Get Started?"?SizedBox(height: height * 0.25):SizedBox(height:  height * 0.085,),
-        title == "Collaborate Smoothly" ? SizedBox(height: height * 0.01): Container(),
+        title != "Ready to Get Started?"
+            ? SizedBox(height: height * 0.25)
+            : SizedBox(
+                height: height * 0.085,
+              ),
+        title == "Collaborate Smoothly"
+            ? SizedBox(height: height * 0.01)
+            : Container(),
         SvgPicture.asset(imagePath),
         // Title
         Container(
@@ -42,7 +48,7 @@ class OnboardingWidget {
           ),
         ),
         //
-        SizedBox(height: height * 0.08),
+        SizedBox(height: height * 0.01),
         // title == "Collaborate Smoothly"
         //     ? SizedBox(height: height * 0.03)
         //     : Container(),

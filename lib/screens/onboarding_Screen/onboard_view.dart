@@ -87,7 +87,7 @@ class OnboardView extends StatelessWidget {
               Positioned(
                   right: 0,
                   left: 0,
-                  bottom: height * 0.3,
+                  bottom: height * 0.25,
                   child: DotsIndicator(
                       mainAxisAlignment: MainAxisAlignment.center,
                       reversed: false,

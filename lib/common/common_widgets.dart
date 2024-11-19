@@ -146,11 +146,11 @@ class CommonWidgets {
             borderRadius: BorderRadius.circular(16),
           ),
           focusedErrorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.red.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           errorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
+            borderSide: BorderSide(color: Colors.red.shade200),
             borderRadius: BorderRadius.circular(16),
           ),
           errorStyle:

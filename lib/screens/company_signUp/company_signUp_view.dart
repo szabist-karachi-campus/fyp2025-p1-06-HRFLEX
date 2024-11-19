@@ -102,7 +102,15 @@ class CompanySignupView extends StatelessWidget {
                           if (isvalidated == true) {
                             final isSuccessful = await viewModel.SignUp();
                             if (isSuccessful) {
-                              Navigator.of(context).pushNamed('/welcome_popUp');
+                              Navigator.of(context)
+                                  .pushNamed('/welcome_popUp', arguments: {
+                                'from': 'company_signUp',
+                                'to': '/company_signIn',
+                                'icon': 'assets/png/account_verified.png',
+                                'title': 'Congratulations!',
+                                'subtitle':
+                                    'Your Company has been registered.\nAn Email has sent for verification.\nRedirecting to Sign In Page'
+                              });
                             }
                           }
                         },
