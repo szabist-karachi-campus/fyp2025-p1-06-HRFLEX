@@ -19,7 +19,7 @@ let Employee = mongoose.Schema({
         require: true,
     },
     "joinedAt": {
-        type: Date,
+        type: String,
         require: true,
     },
     "designation": {
@@ -46,6 +46,10 @@ let Employee = mongoose.Schema({
     "initalSetup": {
         type: Boolean,
         default: false,
+    },
+    "role": {
+        type: String,
+        require:true,
     }
 });
 

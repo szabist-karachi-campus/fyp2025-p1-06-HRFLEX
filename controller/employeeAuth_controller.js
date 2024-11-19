@@ -7,6 +7,7 @@ const transporter = require("../config/nodemailer");
 dotenv.config();
 
 const Employee = require("../models/employee");
+const e = require("express");
 
 
 const employeePasswordtoEmail = async (employeeName, email, password, designation, company) => {
@@ -51,7 +52,7 @@ HRFlex Support Team`
 module.exports.employeeCreate = async (req, res) => {
     try {
 
-        const { employeeName, email, gender, joinedAt, designation, department, company } = req.body;
+        const { employeeName, email, gender, joinedAt, designation, department, company, role } = req.body;
 
         const isEmployeeExist = await Employee.findOne({ email });
         const isOwnerExist = await Company.findOne({ email });
@@ -72,6 +73,7 @@ module.exports.employeeCreate = async (req, res) => {
                 designation: designation,
                 department: department,
                 company: company,
+                role: role
             });
 
             created = await newEmployee.save();
@@ -88,7 +90,7 @@ module.exports.employeeCreate = async (req, res) => {
 
 
 module.exports.employeeSignIn = async (req, res) => {
-    const { email, password } = req.body();
+    const { email, password } = req.body;
 
     try {
 
@@ -103,7 +105,7 @@ module.exports.employeeSignIn = async (req, res) => {
             return res.status(401).json({ error: "wrong credentials" });
         }
 
-        res.status(200).json({ success: "loged In" });
+        res.status(200).json({ success: "loged In", data: employee });
 
     } catch (error) {
 
