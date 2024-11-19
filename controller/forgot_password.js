@@ -1,6 +1,7 @@
 const express = require('express');
 // const router = express.Router();
 const User = require('../models/user');
+const bcryptjs = require("bcryptjs");
 const Employee = require("../models/employee");
 const transporter = require('../config/nodemailer');
 const crypto = require("crypto");
@@ -33,6 +34,38 @@ HRFlex Support Team`
                 return res.status(500).json({ message: 'Error sending email', error });
             }
             res.status(200).json({ message: 'OTP sent to email' });
+        });
+
+    } catch (error) {
+        console.log(error);
+    }
+
+}
+
+const passwordAfterOtpVerfication = (email, name, password, res) => {
+
+    try {
+
+        const mailOptions = {
+            from: "hrflex.noreply@gmail.com",
+            to: email,
+            subject: `Email Verified`,
+            text: `Dear ${name},
+
+Congratulations! Your email verification was successful. To access your account, use the following auto-generated password:
+
+Password: ${password}
+
+Thank you,
+HRFlex Support Team`
+
+        }
+
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                return res.status(500).json({ message: 'Error sending email', error });
+            }
+            return res.status(200).json({ message: 'password sent to email' });
         });
 
     } catch (error) {
@@ -84,10 +117,9 @@ module.exports.optVerification = async (req, res) => {
     const { email, otp } = req.body;
 
     try {
-
- 
+    
         const user = await User.findOne({ email });
-        const employee =await Employee.findOne({ email });
+        const employee = await Employee.findOne({ email });
         if (!user && !employee) {
             return res.status(404).json({ error: "No user found" });
         }
@@ -101,30 +133,41 @@ module.exports.optVerification = async (req, res) => {
                 return res.status(401).json({ error: "otp not match" });
             }
 
+            const generatePassword = Math.random().toString(36).slice(-8);
+            const hashedPassword = await bcryptjs.hash(generatePassword, 8);
+
             employee.otp = null;
             employee.otpExpiry = null;
+            employee.password = hashedPassword;
             await employee.save();
 
-            return res.status(200).json({ success: "otp verified" });
-        } else if(!employee) {
+            passwordAfterOtpVerfication(email, employee.name, generatePassword, res);
+            return res.status(200).json({ success: "otp verified",'role':'employee'});
 
+
+        } else if (!employee) {
+            
             if (user.otpExpiry < new Date()) {
                 return res.status(403).json({ error: "user otp expired" });
             }
             if (otp !== user.otp) {
                 return res.status(401).json({ error: "user otp not match" });
             }
+            const generatePassword = Math.random().toString(36).slice(-8);
+            const hashedPassword = await bcryptjs.hash(generatePassword, 8);
 
             user.otp = null;
             user.otpExpiry = null;
+            user.password = hashedPassword;
             await user.save();
 
-            res.status(200).json({ success: "user otp verified" });
+            passwordAfterOtpVerfication(email, user.Companyname, generatePassword, res);
+            return res.status(200).json({ success: "otp verified",'role':'user'});
         }
 
     } catch (error) {
 
-        res.status(500).json({ error: "Server Error" });
+        res.status(500).json({ error: "Server Error" ,message:error.message});
 
     }
 }

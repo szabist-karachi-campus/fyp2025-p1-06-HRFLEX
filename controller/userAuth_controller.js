@@ -9,16 +9,6 @@ dotenv.config();
 // email verification link sending function
 const sendVerificationEmail = async (name, email, user_id) => {
     try {
-        // const transporter = nodemailer.createTransport({
-        //     host: 'smtp.gmail.com',
-        //     port: 465, // try port 465 for SSL
-        //     secure: true,
-        //     auth: {
-        //         user: process.env.APPEMAIL,
-        //         pass: process.env.APPPASSWORD,
-        //     }
-        // });
-
         const mailOptions = {
             from: "hrflex.noreply@gmail.com",
             to: email,
@@ -56,7 +46,7 @@ module.exports.signUp = async (req, res) => {
                 password: hasedPassword,
             });
             created = await user.save();
-            if(created){
+            if (created) {
                 sendVerificationEmail(Companyname, email, user._id);
                 res.json(user);
             }
@@ -99,7 +89,6 @@ module.exports.signIn = async (req, res) => {
 
     const { email, password } = req.body;
 
-
     try {
 
         const existingUser = await User.findOne({ email })
@@ -114,6 +103,7 @@ module.exports.signIn = async (req, res) => {
                     })
                 }
                 return res.status(200).json({
+                    data: existingUser,
                     msg: "You are logedIn"
                 })
             } else {
