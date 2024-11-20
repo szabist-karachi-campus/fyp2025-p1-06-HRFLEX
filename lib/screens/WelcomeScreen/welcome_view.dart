@@ -52,12 +52,11 @@ class WelcomeView extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 32),
                 ),
-
                 SizedBox(height: height * 0.01),
                 Container(
                   padding: EdgeInsets.only(top: height * 0.02),
                   alignment: Alignment.bottomLeft,
-                  margin: EdgeInsets.symmetric(horizontal:  width * 0.1),
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.1),
                   child: Text(
                     "Join us as",
                     style: TextStyle(
@@ -73,29 +72,28 @@ class WelcomeView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       CommonWidgets().PrimaryButton(
-                        60,
+                        height * 0.065,
                         width,
                         "Company",
                         Colors.white,
                         Colors.black,
-                            () {
+                        () {
                           Navigator.pushNamed(context, "/company_signUp");
-                            },
+                        },
                       ),
                       CommonWidgets().PrimaryButton(
-                        60,
+                        height * 0.065,
                         width,
                         "Employee",
                         Colors.white,
                         Colors.black,
-                            () {
+                        () {
                           Navigator.pushNamed(context, "/employee_signin");
-                            },
+                        },
                       ),
                     ],
                   ),
                 ),
-
               ],
             ),
           ),

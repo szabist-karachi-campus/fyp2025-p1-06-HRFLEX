@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
@@ -86,6 +87,15 @@ class EmployeeSigninViewmodel extends BaseViewModel {
           }
         },
       );
-    } catch (e) {}
+    } on TimeoutException {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Request Timeout", context);
+    } catch (e) {
+      print(e);
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Somthing went Wrong", context);
+    }
   }
 }

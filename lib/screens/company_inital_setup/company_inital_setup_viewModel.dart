@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
@@ -115,19 +116,22 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
             _prefs.setBool('hrAdded', true);
             Navigator.of(context)
                 .pushNamedAndRemoveUntil('/company_home', (_) => false);
-          } else if (value == "User Already Exists") {
-            isLoading = false;
-            notifyListeners();
-            CommonWidgets().snackBar("User already exists", context);
           } else {
             isLoading = false;
             notifyListeners();
-            CommonWidgets().snackBar("Unknown error", context);
+            CommonWidgets().snackBar(value, context);
           }
         },
       );
+    } on TimeoutException {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
       log(e.toString());
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Something went wrong", context);
     }
   }
 }

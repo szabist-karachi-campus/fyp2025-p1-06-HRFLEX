@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
@@ -47,19 +48,22 @@ class ForgotPasswordViewmodel extends BaseViewModel {
             notifyListeners();
             Navigator.pushNamed(context, "/otp_verification",
                 arguments: {"message": email});
-          } else if (value == "User not found") {
-            isLoading = false;
-            notifyListeners();
-            CommonWidgets().snackBar("User not found", context);
           } else {
             isLoading = false;
             notifyListeners();
-            CommonWidgets().snackBar("Unknown error", context);
+            CommonWidgets().snackBar(value, context);
           }
         },
       );
+    } on TimeoutException {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
       log(e.toString());
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Something went wrong", context);
     }
   }
 }

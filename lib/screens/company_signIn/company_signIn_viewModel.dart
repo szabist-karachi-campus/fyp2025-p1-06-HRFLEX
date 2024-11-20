@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
@@ -46,6 +47,8 @@ class CompanySigninViewmodel extends BaseViewModel {
     return null;
   }
 
+// Company Sign In function
+
   Future<dynamic> companySignIn(
       String email, String password, BuildContext context) async {
     try {
@@ -72,22 +75,20 @@ class CompanySigninViewmodel extends BaseViewModel {
                 (route) => false,
               );
             }
-          } else if (value == "wrong credentials") {
-            isLoading = false;
-            notifyListeners();
-            CommonWidgets().snackBar("wrong credentials", context);
-          } else if (value == "Email not verified") {
-            isLoading = false;
-            notifyListeners();
-            CommonWidgets().snackBar("email not verified", context);
           } else {
             isLoading = false;
             notifyListeners();
-            CommonWidgets().snackBar("email not verified", context);
+            CommonWidgets().snackBar(value, context);
           }
         },
       );
+    } on TimeoutException {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
+      isLoading = false;
+      notifyListeners();
       log(e.toString());
     }
   }
