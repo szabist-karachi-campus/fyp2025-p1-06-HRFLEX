@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
@@ -63,6 +64,7 @@ class OtpVerificationViewmodel extends BaseViewModel {
     notifyListeners();
   }
 
+// OTP Verification Function
   Future<void> otpVerficationFun(
       BuildContext context, email, String otp) async {
     try {
@@ -90,8 +92,15 @@ class OtpVerificationViewmodel extends BaseViewModel {
           }
         },
       );
+    } on TimeoutException {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
       log(e.toString());
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Something went wrong", context);
     }
   }
 }

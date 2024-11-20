@@ -17,13 +17,12 @@ class CompanySignupView extends StatelessWidget {
       viewModelBuilder: () => CompanySignupViewmodel(),
       // onDispose: (viewModel) => viewModel.dispose(),
       builder: (context, viewModel, child) {
-        return Scaffold(
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Form(
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Colors.white,
+              body: SingleChildScrollView(
+                child: Form(
                   key: viewModel.formKey,
                   child: Column(
                     children: [
@@ -76,7 +75,7 @@ class CompanySignupView extends StatelessWidget {
                           }),
                       SizedBox(height: height * 0.02),
 
-                      // password confirm
+                      // confirm password
                       CommonWidgets().Passwordnput(
                           height: height,
                           width: width,
@@ -96,22 +95,15 @@ class CompanySignupView extends StatelessWidget {
                         "Register my Company",
                         primaryBtnColor,
                         Colors.white,
-                        () async {
+                        () {
                           bool isvalidated =
                               viewModel.formKey.currentState!.validate();
                           if (isvalidated == true) {
-                            final isSuccessful = await viewModel.SignUp();
-                            if (isSuccessful) {
-                              Navigator.of(context)
-                                  .pushNamed('/welcome_popUp', arguments: {
-                                'from': 'company_signUp',
-                                'to': '/company_signIn',
-                                'icon': 'assets/png/account_verified.png',
-                                'title': 'Congratulations!',
-                                'subtitle':
-                                    'Your Company has been registered.\nAn Email has sent for verification.\nRedirecting to Sign In Page'
-                              });
-                            }
+                            viewModel.SignUp(
+                                context,
+                                viewModel.companyName.text,
+                                viewModel.companyEmail.text,
+                                viewModel.companyName.text);
                           }
                         },
                       ),
@@ -135,35 +127,12 @@ class CompanySignupView extends StatelessWidget {
                     ],
                   ),
                 ),
-                viewModel.isLoading == true
-                    ? Container(
-                        height: height,
-                        width: width,
-                        color: Colors.black26,
-                        child: Center(
-                          child: Container(
-                            height: height * 0.08,
-                            width: height * 0.08,
-                            decoration: const BoxDecoration(
-                                color: Colors.white,
-                                boxShadow: [
-                                  BoxShadow(
-                                      blurRadius: 15,
-                                      offset: Offset(1, 1),
-                                      spreadRadius: 1,
-                                      color: Colors.grey),
-                                ],
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(16))),
-                            child: LoadingAnimationWidget.hexagonDots(
-                                color: Colors.black, size: 40),
-                          ),
-                        ),
-                      )
-                    : Container(),
-              ],
+              ),
             ),
-          ),
+            viewModel.isLoading == true
+                ? CommonWidgets().loadingAnimation(height, width)
+                : Container(),
+          ],
         );
       },
     );

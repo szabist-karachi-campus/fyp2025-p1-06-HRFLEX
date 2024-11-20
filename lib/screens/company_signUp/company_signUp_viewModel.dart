@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter/cupertino.dart';
+import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:stacked/stacked.dart';
@@ -36,28 +38,44 @@ class CompanySignupViewmodel extends BaseViewModel {
     notifyListeners();
   }
 
-  Future<bool> SignUp() async {
+  // Sign Up API CALL FUNCTION
+
+  Future<void> SignUp(
+      BuildContext context, String name, String email, String password) async {
     try {
       isLoading = true;
       notifyListeners();
-      Company company = Company(
-          Companyname: companyName.text,
-          email: companyEmail.text,
-          password: companyPassword.text);
+      Company company =
+          Company(Companyname: name, email: email, password: password);
 
-      final success = await AuthRepository().companySignUp(company);
-
-      if (success) {
-        isLoading = false;
-        notifyListeners();
-        return true;
-      }
+      await AuthRepository().companySignUp(company).then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            Navigator.of(context).pushNamed('/welcome_popUp', arguments: {
+              'from': 'company_signUp',
+              'to': '/company_signIn',
+              'icon': 'assets/png/account_verified.png',
+              'title': 'Congratulations!',
+              'subtitle':
+                  'Your Company has been registered.\nAn Email has sent for verification.\nRedirecting to Sign In Page'
+            });
+          } else {
+            isLoading = false;
+            notifyListeners();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } on TimeoutException {
       isLoading = false;
       notifyListeners();
-      return false;
+      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
-      print(e);
-      return false;
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Something went wrong", context);
     }
   }
 
