@@ -15,10 +15,12 @@ class LocalizationServices {
 
     _prefs.setString("employeeName", employee.employeeName);
     _prefs.setString("employeeEmail", employee.email);
+    _prefs.setString('gender', employee.gender);
+    _prefs.setString('joinedAt', employee.joinedAt);
+    _prefs.setString('designation', employee.designation);
+    _prefs.setString('department', employee.department);
     _prefs.setString("compName", employee.company);
     _prefs.setString('role', employee.role);
-
-    //// TODO: add complete employee data to local
   }
 
   Future<void> removeEmployee() async {
@@ -26,10 +28,12 @@ class LocalizationServices {
 
     _prefs.remove("employeeName");
     _prefs.remove("employeeEmail");
+    _prefs.remove('gender');
+    _prefs.remove('joinedAt');
+    _prefs.remove('designation');
+    _prefs.remove('department');
     _prefs.remove("compName");
     _prefs.remove('role');
-
-    //// TODO: add complete employee data to local
   }
 
   Future<void> removeCompany() async {
@@ -37,5 +41,40 @@ class LocalizationServices {
 
     _prefs.remove("compName");
     _prefs.remove("compEmail");
+  }
+
+  Future<Company> getCompany() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String? companyName = _prefs.getString('compName');
+    String? companyEmail = _prefs.getString('compEmail');
+
+    Company company = Company(Companyname: companyName!, email: companyEmail!);
+
+    return company;
+  }
+
+  Future<Empoloyee> getEmployee() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    String? employeeName = _prefs.getString('employeeName');
+    String? employeeEmail = _prefs.getString('employeeEmail');
+    String? gender = _prefs.getString('gender');
+    String? joinedAt = _prefs.getString('joinedAt');
+    String? designation = _prefs.getString('designation');
+    String? department = _prefs.getString('department');
+    String? company = _prefs.getString("compName");
+    String? role = _prefs.getString("role");
+
+    Empoloyee employee = Empoloyee(
+        employeeName: employeeName!,
+        email: employeeEmail!,
+        gender: gender!,
+        joinedAt: joinedAt!,
+        designation: designation!,
+        department: department!,
+        company: company!,
+        role: role!);
+        
+    return employee;
   }
 }
