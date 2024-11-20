@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:stacked/stacked.dart';
@@ -70,7 +71,12 @@ class DashboardView extends StatelessWidget {
           body: Stack(
             children: [
               Center(
-                child: Text("Dashboard!"),
+                child: Column(
+                  children: [
+                    Text("Dashboard!"),
+                    Text(GlobalizationCompany.company!.Companyname)
+                  ],
+                ),
               ),
               viewModel.isLoading == true
                   ? CommonWidgets()

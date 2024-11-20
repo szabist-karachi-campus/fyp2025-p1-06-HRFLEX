@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:async';
 
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/services/localization_services.dart';
@@ -13,6 +15,7 @@ class AuthRepository {
   // final String _baseurl = "http://192.168.238.236:5000/api";
   // final String _baseurl = "http://192.168.100.89:5000/api";
   // final String _baseurl = "http://172.16.152.27:5000/api" ;
+  // final String _baseurl = "http://192.168.100.239:3000/api";
   final String _baseurl = "http://192.168.100.239:3000/api";
 
   Future<dynamic> companySignUp(Company company) async {
@@ -49,6 +52,8 @@ class AuthRepository {
       Company company =
           Company(Companyname: user["Companyname"], email: "email");
       LocalizationServices().addCompany(company);
+
+      GlobalizationCompany.company = company;
       _prefs.setBool('Companylogined', true);
       return true;
     } else if (response.statusCode == 401) {
@@ -108,6 +113,7 @@ class AuthRepository {
           company: user["company"],
           role: user['role']);
       LocalizationServices().addEmployee(employee);
+      GlobalizationEmployee.employee = employee;
       _prefs.setBool('EmployeeLogIn', true);
       return [true, employee.role];
     } else if (response.statusCode == 401) {

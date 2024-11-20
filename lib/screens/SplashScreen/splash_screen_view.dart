@@ -17,7 +17,7 @@ class SplashScreenView extends StatelessWidget {
       builder: (context, viewModel, child) {
         return Scaffold(
           body: Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -31,7 +31,7 @@ class SplashScreenView extends StatelessWidget {
                     padding:  EdgeInsets.only(bottom: height * 0.02),
                     child: SvgPicture.asset("assets/svg/logo.svg",height: height * 0.13),
                   ),
-                  Text(
+                  const Text(
                     "HRFLEX",
                     style: TextStyle(
                         fontFamily: "MerriweatherSans",

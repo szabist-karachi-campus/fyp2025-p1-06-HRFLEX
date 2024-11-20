@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/screens/employee_home/employee_home_view_model.dart';
 import 'package:stacked/stacked.dart';
 
@@ -26,20 +27,21 @@ class EmployeeHomeView extends StatelessWidget {
                       context: context,
                       builder: (BuildContext context) {
                         return AlertDialog(
-                          title: Text('Logout Confirmation'),
-                          content: Text('Are you sure you want to logout?'),
+                          title: const Text('Logout Confirmation'),
+                          content:
+                              const Text('Are you sure you want to logout?'),
                           actions: [
                             TextButton(
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
-                              child: Text('Cancel'),
+                              child: const Text('Cancel'),
                             ),
                             ElevatedButton(
                               onPressed: () {
                                 viewModel.logout(context);
                               },
-                              child: Text('Logout'),
+                              child: const Text('Logout'),
                             ),
                           ],
                         );
@@ -49,8 +51,8 @@ class EmployeeHomeView extends StatelessWidget {
                   child: Container(
                     height: 40,
                     width: 100,
-                    decoration: BoxDecoration(color: primaryLinear2),
-                    child: Center(
+                    decoration: const BoxDecoration(color: primaryLinear2),
+                    child: const Center(
                       child: Text(
                         "Logout",
                         style: TextStyle(
@@ -64,6 +66,10 @@ class EmployeeHomeView extends StatelessWidget {
                 )
               ],
             ),
+          ),
+          body: Center(
+            child:
+                Text("Welcome ${GlobalizationEmployee.employee!.employeeName}"),
           ),
         );
       },

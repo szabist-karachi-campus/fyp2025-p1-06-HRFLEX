@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/screens/hr_home/hr_home_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
@@ -87,7 +89,9 @@ class HrHomeView extends StatelessWidget {
               ],
             ),
           ),
-          body: Center(child: Text("Welcome ${viewModel.employeeName}")),
+          body: Center(
+              child: Text(
+                  "Welcome ${GlobalizationEmployee.employee!.employeeName}")),
         );
       },
     );
