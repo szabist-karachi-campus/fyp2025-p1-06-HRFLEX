@@ -25,6 +25,6 @@ mongoose.connect(DB).then((req, res) => {
     console.log("error",error);
 });
 
-app.listen(PORT,'0.0.0.0', () => {
+app.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
 })

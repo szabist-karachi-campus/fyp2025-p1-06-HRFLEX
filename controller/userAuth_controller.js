@@ -3,6 +3,8 @@ const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
 const transporter = require("../config/nodemailer");
+const IP = process.env.IP;
+
 
 dotenv.config();
 
@@ -13,7 +15,7 @@ const sendVerificationEmail = async (name, email, user_id) => {
             from: "hrflex.noreply@gmail.com",
             to: email,
             subject: "Verfication Mail",
-            html: `<p>Hello, ${name} click <a href="http://localhost:${process.env.PORT}/api/verified?id=${user_id}"> here </a> to verify your email.</p>`
+            html: `<p>Hello, ${name} click <a href="http://${IP}:${process.env.PORT}/api/verified?id=${user_id}"> here </a> to verify your email.</p>`
         }
         transporter.sendMail(mailOptions, function (error, info) {
             if (error) {
@@ -34,12 +36,13 @@ module.exports.signUp = async (req, res) => {
     try {
 
         const { Companyname, email, password } = req.body;
-        const extistingUser = await User.findOne({ email: email });
+        const extistingUser = await User.findOne({ email });
 
         if (extistingUser) {
             return res.status(400).json({ error_msg: "User already exist" });
         } else {
             const hasedPassword = await bcryptjs.hash(password, 8);
+            console.log(hasedPassword);
             let user = new User({
                 Companyname,
                 email,
@@ -91,10 +94,12 @@ module.exports.signIn = async (req, res) => {
 
     try {
 
-        const existingUser = await User.findOne({ email })
+        const existingUser = await User.findOne({email: email});
 
         if (existingUser) {
-            const isMatched = await bcryptjs.compare(password, existingUser.password);
+            console.log(existingUser.email);
+            const isMatched = await bcryptjs.compare(password, existingUser.password)
+            console.log(existingUser.password);
 
             if (isMatched) {
                 if (existingUser.isVerified == false) {
@@ -118,11 +123,12 @@ module.exports.signIn = async (req, res) => {
         }
 
     } catch (error) {
-        console.error(error);
+        console.log(error);
         res.status(500).json({ message: "Server error" });
     }
 
 }
+
 
 
 

@@ -28,12 +28,12 @@ let User = mongoose.Schema({
         default: null,
     },
 
-    "googleId": {
-        type: String,
-        required: function () {
-            return !this.password; // googleId is required only if Email Sign-In is not used
-        },
-    },
+    // "googleId": {
+    //     type: String,
+    //     required: function () {
+    //         return !this.password; // googleId is required only if Email Sign-In is not used
+    //     },
+    // },
     "isVerified": {
         type: Boolean,
         required: function () {
@@ -47,4 +47,4 @@ let User = mongoose.Schema({
     },
 });
 
-module.exports = mongoose.model("Users", User);
+module.exports = mongoose.model("Company", User);

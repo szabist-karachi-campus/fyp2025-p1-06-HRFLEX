@@ -5,6 +5,9 @@ const userAuthController = require("../controller/userAuth_controller");
 const employeeEmailAuth = require("../controller/employeeAuth_controller");
 const forgotPasswordAuth = require("../controller/forgot_password");
 
+// module.exports.ip="192.168.100.89";
+// export const lh = "localhost";
+
 // Company signUp  
 authRouter.post("/api/signUp", userAuthController.signUp);
 
@@ -25,5 +28,7 @@ authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword);
 
 // otp verification of forgot password
 authRouter.post("/api/otpVerfication",forgotPasswordAuth.optVerification);
+
+
 
 module.exports = authRouter;
