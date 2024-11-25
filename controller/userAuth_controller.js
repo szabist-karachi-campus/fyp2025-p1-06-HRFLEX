@@ -4,9 +4,14 @@ const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
 const transporter = require("../config/nodemailer");
 const IP = process.env.IP;
-
+const jwt = require("jsonwebtoken")
+const { OAuth2Client } = require("google-auth-library")
 
 dotenv.config();
+
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+
 
 // email verification link sending function
 const sendVerificationEmail = async (name, email, user_id) => {
@@ -94,7 +99,7 @@ module.exports.signIn = async (req, res) => {
 
     try {
 
-        const existingUser = await User.findOne({email: email});
+        const existingUser = await User.findOne({ email: email });
 
         if (existingUser) {
             console.log(existingUser.email);
@@ -131,4 +136,75 @@ module.exports.signIn = async (req, res) => {
 
 
 
+module.exports.googleAuthSignUp = async (req, res) => {
+    try {
 
+        const { token } = req.body;
+
+        const ticket = await client.verifyIdToken({
+            idToken: token,
+            audience: process.env.GOOGLE_CLIENT_ID,
+
+        });
+
+        const payload = ticket.getPayload();
+
+        const { email, name, sub: googleId } = payload;
+
+        let user = await User.findOne({ email });
+
+        if (!user) {
+            user = new User({
+                Companyname: name,
+                email: email,
+                googleId: googleId
+            })
+
+            await user.save();
+            return res.status(200).json({ message: "success", user: user });
+
+        } else {
+            return res.status(400).json({ message: "already exits" });
+        }
+
+
+    } catch (e) {
+        console.log(`error ${e}`);
+        return res.status(500).json({ error: "server error" });
+    }
+}
+
+
+module.exports.googleAuthSignIn = async (req, res) => {
+    try {
+
+        const { token } = req.body;
+
+        console.log(token);
+        const ticket = await client.verifyIdToken({
+            idToken: token,
+            audience: process.env.GOOGLE_CLIENT_ID,
+        })
+
+        const payload = ticket.getPayload();
+        const { email, name, sub: googleId } = payload;
+
+        let user =  await User.findOne({ email, googleId });
+
+        if (user) {
+            res.status(200).json({ message: "success", user: user });
+        } else if (!user) {
+            res.status(400).json({ message: 'user not found' });
+        } else {
+            res.status(404).json({ message: "something went wrong" });
+        }
+
+
+
+    } catch (e) {
+
+        console.log(`error: ${e}`);
+        res.status(500).json({ error: `something went wrong: ${e}` })
+
+    }
+}

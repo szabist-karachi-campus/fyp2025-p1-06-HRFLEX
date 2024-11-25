@@ -29,6 +29,12 @@ authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword);
 // otp verification of forgot password
 authRouter.post("/api/otpVerfication",forgotPasswordAuth.optVerification);
 
+// google signUP Company
+authRouter.post("/api/googel-SignUp",userAuthController.googleAuthSignUp);
+
+// google sign in 
+authRouter.post("/api/googel-SignIn",userAuthController.googleAuthSignIn);
+
 
 
 module.exports = authRouter;
