@@ -1,11 +1,13 @@
 import 'dart:async';
-import 'dart:math';
+import 'dart:developer';
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter/cupertino.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanySignupViewmodel extends BaseViewModel {
@@ -14,15 +16,6 @@ class CompanySignupViewmodel extends BaseViewModel {
   TextEditingController companyPassword = TextEditingController();
   TextEditingController companyConfirmPassword = TextEditingController();
   final formKey = GlobalKey<FormState>();
-
-  CompanySignupViewmodel() {
-    if (kDebugMode) {
-      companyName.text = "Shaheer";
-      companyEmail.text = "m.shaheershahid12@gmail.com";
-      companyConfirmPassword.text = "123456aA";
-      companyPassword.text = "123456aA";
-    }
-  }
 
   bool password_visiblity = true;
   bool Confirm_password_visiblity = true;
@@ -178,6 +171,36 @@ class CompanySignupViewmodel extends BaseViewModel {
     }
 
     return null;
+  }
+
+  Future<void> googleSignInFun(BuildContext context) async {
+    GoogleAuth google = GoogleAuth(
+        googleSignIn: GoogleSignIn(
+      clientId:
+          "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com",
+    ));
+    try {
+      isLoading = true;
+      notifyListeners();
+      await google.signUpwithGoogle().then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            Navigator.pushNamedAndRemoveUntil(
+                context, "/company_home", (route) => false);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      log("error: $e");
+    }
   }
 
   @override
