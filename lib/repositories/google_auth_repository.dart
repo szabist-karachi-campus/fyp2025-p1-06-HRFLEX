@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
-  final String _baseurl = "http://192.168.0.106:5001/api";
+  final String _baseurl = "http://192.168.100.170:5001/api";
 
   GoogleAuth({
     required GoogleSignIn googleSignIn,
@@ -39,8 +39,13 @@ class GoogleAuth {
 
           return true;
         } else if (response.statusCode == 400) {
+          await _googleSignIn.signOut();
           return "user already exists";
         } else {
+          final isSignIn = await _googleSignIn.isSignedIn();
+          if (isSignIn) {
+            await _googleSignIn.signOut();
+          }
           return "unkown error";
         }
       } else {
@@ -72,8 +77,16 @@ class GoogleAuth {
           GlobalizationCompany.company = company;
           log(response.body.toString());
           _prefs.setBool('Companylogined', true);
-
           return true;
+        } else if (response.statusCode == 400) {
+          await _googleSignIn.signOut();
+          return "user not found";
+        } else if (response.statusCode == 404) {
+          final isSignIn = await _googleSignIn.isSignedIn();
+          if (isSignIn) {
+            await _googleSignIn.signOut();
+          }
+          return "something went wrong";
         }
       }
     } catch (e) {

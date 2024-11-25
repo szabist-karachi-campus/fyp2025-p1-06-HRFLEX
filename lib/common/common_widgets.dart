@@ -17,6 +17,22 @@ class CommonWidgets {
     );
   }
 
+  Widget text(
+      {required text,
+      required double fontSize,
+      required FontWeight fontweight,
+      required Color color}) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: fontSize,
+        fontFamily: "Urbanist",
+        fontWeight: fontweight,
+        color: color,
+      ),
+    );
+  }
+
   Widget PrimaryButton(
     double height,
     double width,

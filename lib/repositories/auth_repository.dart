@@ -16,7 +16,7 @@ class AuthRepository {
   // final String _baseurl = "http://192.168.100.89:5000/api";
   // final String _baseurl = "http://172.16.152.27:5000/api" ;
   // final String _baseurl = "http://192.168.238.236:5001/api";
-  final String _baseurl = "http://172.16.170.35:5001/api";
+  final String _baseurl = "http://192.168.100.170:5001/api";
 
   Future<dynamic> companySignUp(Company company) async {
     var uri = Uri.parse("${_baseurl}/signUp");

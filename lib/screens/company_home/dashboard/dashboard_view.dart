@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardView extends StatelessWidget {
@@ -18,7 +18,20 @@ class DashboardView extends StatelessWidget {
         double width = MediaQuery.of(context).size.width;
         double appBatHeight = AppBar().preferredSize.height;
         return Scaffold(
-          appBar: AppBar(),
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            title: const Text(
+              "Dashboard",
+              style: TextStyle(
+                  fontFamily: "urbanist",
+                  color: primaryLinear2,
+                  fontWeight: FontWeight.w700),
+            ),
+            actions: [
+              DashboardWidget().appBarActionIcon(height, "notification"),
+            ],
+          ),
           drawer: Drawer(
             child: Column(
               children: [
@@ -29,20 +42,21 @@ class DashboardView extends StatelessWidget {
                       context: context,
                       builder: (BuildContext context) {
                         return AlertDialog(
-                          title: Text('Logout Confirmation'),
-                          content: Text('Are you sure you want to logout?'),
+                          title: const Text('Logout Confirmation'),
+                          content:
+                              const Text('Are you sure you want to logout?'),
                           actions: [
                             TextButton(
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
-                              child: Text('Cancel'),
+                              child: const Text('Cancel'),
                             ),
                             ElevatedButton(
                               onPressed: () {
                                 viewModel.logoutFun(context);
                               },
-                              child: Text('Logout'),
+                              child: const Text('Logout'),
                             ),
                           ],
                         );
@@ -52,8 +66,8 @@ class DashboardView extends StatelessWidget {
                   child: Container(
                     height: 40,
                     width: 100,
-                    decoration: BoxDecoration(color: primaryLinear2),
-                    child: Center(
+                    decoration: const BoxDecoration(color: primaryLinear2),
+                    child: const Center(
                       child: Text(
                         "Logout",
                         style: TextStyle(
@@ -70,11 +84,68 @@ class DashboardView extends StatelessWidget {
           ),
           body: Stack(
             children: [
-              Center(
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Dashboard!"),
-                    Text(GlobalizationCompany.company!.Companyname)
+                    // title
+                    Container(
+                      padding: EdgeInsets.symmetric(vertical: height * 0.025),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CommonWidgets().text(
+                              text: "Good Morning",
+                              fontSize: 14,
+                              fontweight: FontWeight.w600,
+                              color: Colors.black),
+                          CommonWidgets().text(
+                              text: "Systems Limited",
+                              fontSize: 28,
+                              fontweight: FontWeight.w700,
+                              color: Colors.black),
+                        ],
+                      ),
+                    ),
+
+                    // dashboard container
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        DashboardWidget().dashBoardContiner(height, width,
+                            "Total Employee", "200", "total_employee"),
+                        DashboardWidget().dashBoardContiner(
+                            height, width, "Total Leave", "10", "total_leave"),
+                      ],
+                    ),
+                    SizedBox(height: height * 0.03),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        DashboardWidget().dashBoardContiner(
+                            height, width, "Total Break", "80", "total_break"),
+                        DashboardWidget().dashBoardContiner(height, width,
+                            "Total Overtime", "27", "total_overtime"),
+                      ],
+                    ),
+
+                    SizedBox(height: height * 0.05),
+                    // view inventory
+                    Container(
+                      height: height * 0.06,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                              colors: [primaryLinear1, primaryLinear2]),
+                          borderRadius: BorderRadius.circular(16)),
+                      child: Center(
+                          child: CommonWidgets().text(
+                              text: "VIEW INVENTORY",
+                              fontSize: 18,
+                              fontweight: FontWeight.w700,
+                              color: Colors.white)),
+                    )
                   ],
                 ),
               ),
