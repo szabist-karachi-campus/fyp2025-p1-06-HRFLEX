@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_viewModel.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:stacked/stacked.dart';
@@ -103,7 +104,7 @@ class CompanySignupView extends StatelessWidget {
                                 context,
                                 viewModel.companyName.text,
                                 viewModel.companyEmail.text,
-                                viewModel.companyName.text);
+                                viewModel.companyPassword.text);
                           }
                         },
                       ),
@@ -124,6 +125,48 @@ class CompanySignupView extends StatelessWidget {
                               )),
                         ],
                       ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset("assets/svg/andsign.svg"),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: height * 0.015, vertical: 10),
+                            child: Text("or",
+                                style: TextStyle(
+                                    fontFamily: "urbanist", fontSize: 18)),
+                          ),
+                          SvgPicture.asset("assets/svg/orsign.svg"),
+                        ],
+                      ),
+
+                      Container(
+                        margin: EdgeInsets.only(bottom: height * 0.02),
+                        child: InkWell(
+                          onTap: () => viewModel.googleSignInFun(context),
+                          child: Container(
+                            height: height * 0.05,
+                            width: width * 0.5,
+                            decoration: BoxDecoration(
+                                color: Color.fromRGBO(236, 233, 236, 100),
+                                borderRadius: BorderRadius.circular(8)),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset("assets/svg/google.svg"),
+                                SizedBox(width: 10),
+                                Text(
+                                  "Google",
+                                  style: TextStyle(
+                                      fontFamily: "urbanist",
+                                      fontWeight: FontWeight.w500),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),

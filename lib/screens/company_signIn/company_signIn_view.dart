@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/screens/company_signIn/company_signIn_viewModel.dart';
@@ -95,7 +96,49 @@ class CompanySigninView extends StatelessWidget {
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: secondaryTextColor),
-                        ))
+                        )),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset("assets/svg/andsign.svg"),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: height * 0.015, vertical: 10),
+                          child: Text("or",
+                              style: TextStyle(
+                                  fontFamily: "urbanist", fontSize: 18)),
+                        ),
+                        SvgPicture.asset("assets/svg/orsign.svg"),
+                      ],
+                    ),
+
+                    Container(
+                      margin: EdgeInsets.only(bottom: height * 0.02),
+                      child: InkWell(
+                        onTap: () => viewModel.googleSignIn(context),
+                        child: Container(
+                          height: height * 0.05,
+                          width: width * 0.5,
+                          decoration: BoxDecoration(
+                              color: Color.fromRGBO(236, 233, 236, 100),
+                              borderRadius: BorderRadius.circular(8)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset("assets/svg/google.svg"),
+                              SizedBox(width: 10),
+                              Text(
+                                "Google",
+                                style: TextStyle(
+                                    fontFamily: "urbanist",
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
                   ],
                 ),
               ),

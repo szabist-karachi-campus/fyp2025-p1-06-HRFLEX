@@ -3,8 +3,10 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
@@ -15,13 +17,6 @@ class CompanySigninViewmodel extends BaseViewModel {
 
   bool password_visiblity = true;
   bool isLoading = false;
-
-  CompanySigninViewmodel() {
-    if (kDebugMode) {
-      companyEmail.text = "m.shaheershahid12@gmail.com";
-      companyPassword.text = "123456aA";
-    }
-  }
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
@@ -86,6 +81,50 @@ class CompanySigninViewmodel extends BaseViewModel {
       isLoading = false;
       notifyListeners();
       CommonWidgets().snackBar("Request Timeout", context);
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      log(e.toString());
+    }
+  }
+
+  Future<void> googleSignIn(BuildContext context) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      SharedPreferences _prefs = await SharedPreferences.getInstance();
+      bool hrAdded = _prefs.getBool('hrAdded') ?? false;
+      await GoogleAuth(
+              googleSignIn: GoogleSignIn(
+                  clientId:
+                      "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com"))
+          .signInwithGoogle()
+          .then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            _prefs.setBool('Companylogined', true);
+            if (hrAdded != true) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                "/company_inital_setup",
+                (route) => false,
+              );
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                "/company_home",
+                (route) => false,
+              );
+            }
+          } else {
+            isLoading = false;
+            notifyListeners();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
     } catch (e) {
       isLoading = false;
       notifyListeners();
