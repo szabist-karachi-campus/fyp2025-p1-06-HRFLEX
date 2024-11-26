@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
-  final String _baseurl = "http://192.168.100.170:5001/api";
+  final String _baseurl = "http://192.168.100.170:3000/api";
 
   GoogleAuth({
     required GoogleSignIn googleSignIn,

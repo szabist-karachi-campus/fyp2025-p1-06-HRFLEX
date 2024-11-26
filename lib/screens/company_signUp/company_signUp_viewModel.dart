@@ -61,13 +61,10 @@ class CompanySignupViewmodel extends BaseViewModel {
           }
         },
       );
-    } on TimeoutException {
-      isLoading = false;
-      notifyListeners();
-      CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
       isLoading = false;
       notifyListeners();
+      print(e);
       CommonWidgets().snackBar("Something went wrong", context);
     }
   }
