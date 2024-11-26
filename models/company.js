@@ -18,6 +18,13 @@ let User = mongoose.Schema({
         },
     },
 
+    "googleId": {
+        type: String,
+        required: function () {
+            return !this.password; // googleId is required only if Email Sign-In is not used
+        },
+    },
+
     "otp": {
         type: String,
         default: null,
@@ -28,12 +35,11 @@ let User = mongoose.Schema({
         default: null,
     },
 
-    "googleId": {
-        type: String,
-        required: function () {
-            return !this.password; // googleId is required only if Email Sign-In is not used
-        },
+    "isInitalSetup": {
+        type: Boolean,
+        default: false,
     },
+
     "isVerified": {
         type: Boolean,
         required: function () {
@@ -41,6 +47,7 @@ let User = mongoose.Schema({
         },
         default: false,
     },
+
     "createdAt": {
         type: Date,
         default: Date.now,

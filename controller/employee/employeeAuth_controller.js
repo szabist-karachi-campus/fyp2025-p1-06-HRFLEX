@@ -1,12 +1,12 @@
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer");
 const dotenv = require("dotenv");
-const Company = require("../models/user");
-const transporter = require("../config/nodemailer");
+const Company = require("../../models/company");
+const transporter = require("../../config/nodemailer");
 
 dotenv.config();
 
-const Employee = require("../models/employee");
+const Employee = require("../../models/employee");
 const e = require("express");
 
 

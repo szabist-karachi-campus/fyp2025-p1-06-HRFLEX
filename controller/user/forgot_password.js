@@ -1,9 +1,9 @@
 const express = require('express');
 // const router = express.Router();
-const User = require('../models/user');
+const User = require("../../models/company");
 const bcryptjs = require("bcryptjs");
-const Employee = require("../models/employee");
-const transporter = require('../config/nodemailer');
+const Employee = require("../../models/employee");
+const transporter = require('../../config/nodemailer');
 const crypto = require("crypto");
 
 const otpVerficationEmail = (otp, email, name, res) => {

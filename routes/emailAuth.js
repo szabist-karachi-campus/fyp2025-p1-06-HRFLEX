@@ -1,39 +1,48 @@
 const express = require("express");
 const authRouter = express.Router();
 
-const userAuthController = require("../controller/userAuth_controller");
-const employeeEmailAuth = require("../controller/employeeAuth_controller");
-const forgotPasswordAuth = require("../controller/forgot_password");
+const company = require("../controller/company/userAuth_controller");
+const employee = require("../controller/employee/employeeAuth_controller");
+const user = require("../controller/user/forgot_password");
+const testApi = require("../controller/test_api");
 
 // module.exports.ip="192.168.100.89";
 // export const lh = "localhost";
 
 // Company signUp  
-authRouter.post("/api/signUp", userAuthController.signUp);
+authRouter.post("/api/signUp", company.signUp);
 
 // email verfication
-authRouter.get("/api/verified", userAuthController.verified);
+authRouter.get("/api/verified", company.verified);
 
 // sign in company
-authRouter.post("/api/signIn", userAuthController.signIn);
+authRouter.post("/api/signIn", company.signIn);
 
 // employee create by user
-authRouter.post("/api/employeeCreate", employeeEmailAuth.employeeCreate);
+authRouter.post("/api/employeeCreate", employee.employeeCreate);
 
 // employee sign in
-authRouter.post("/api/employeeSignIn", employeeEmailAuth.employeeSignIn);
+authRouter.post("/api/employeeSignIn", employee.employeeSignIn);
 
 // forgotPassword
-authRouter.post("/api/forgotPassword",forgotPasswordAuth.forgotPassword);
+authRouter.post("/api/forgotPassword",user.forgotPassword);
 
 // otp verification of forgot password
-authRouter.post("/api/otpVerfication",forgotPasswordAuth.optVerification);
+authRouter.post("/api/otpVerfication",user.optVerification);
 
 // google signUP Company
-authRouter.post("/api/googel-SignUp",userAuthController.googleAuthSignUp);
+authRouter.post("/api/googel-SignUp",company.googleAuthSignUp);
 
 // google sign in 
-authRouter.post("/api/googel-SignIn",userAuthController.googleAuthSignIn);
+authRouter.post("/api/googel-SignIn",company.googleAuthSignIn);
+
+
+
+
+
+
+// --------------------------------------------------------------------------------------------------------- 
+authRouter.post("/api/companyData",testApi.companyDataTest);
 
 
 

@@ -1,8 +1,9 @@
-const User = require("../models/user");
+
+const User = require("../../models/company");
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
-const transporter = require("../config/nodemailer");
+const transporter = require("../../config/nodemailer");
 const IP = process.env.IP;
 const jwt = require("jsonwebtoken")
 const { OAuth2Client } = require("google-auth-library")
@@ -47,7 +48,6 @@ module.exports.signUp = async (req, res) => {
             return res.status(400).json({ error_msg: "User already exist" });
         } else {
             const hasedPassword = await bcryptjs.hash(password, 8);
-            console.log(hasedPassword);
             let user = new User({
                 Companyname,
                 email,
@@ -80,7 +80,7 @@ module.exports.verified = async (req, res) => {
 
         else {
             const updatedInfo = await User.updateOne({ _id: req.query.id }, { $set: { isVerified: true } });
-            console.log(updatedInfo);
+
             res.render("email-verified.ejs");
         }
 
@@ -102,9 +102,7 @@ module.exports.signIn = async (req, res) => {
         const existingUser = await User.findOne({ email: email });
 
         if (existingUser) {
-            console.log(existingUser.email);
             const isMatched = await bcryptjs.compare(password, existingUser.password)
-            console.log(existingUser.password);
 
             if (isMatched) {
                 if (existingUser.isVerified == false) {
@@ -138,36 +136,25 @@ module.exports.signIn = async (req, res) => {
 
 module.exports.googleAuthSignUp = async (req, res) => {
     try {
-
         const { token } = req.body;
-
         const ticket = await client.verifyIdToken({
             idToken: token,
             audience: process.env.GOOGLE_CLIENT_ID,
-
         });
-
         const payload = ticket.getPayload();
-
         const { email, name, sub: googleId } = payload;
-
         let user = await User.findOne({ email });
-
         if (!user) {
             user = new User({
                 Companyname: name,
                 email: email,
                 googleId: googleId
             })
-
             await user.save();
             return res.status(200).json({ message: "success", user: user });
-
         } else {
             return res.status(400).json({ message: "already exits" });
         }
-
-
     } catch (e) {
         console.log(`error ${e}`);
         return res.status(500).json({ error: "server error" });
@@ -179,8 +166,6 @@ module.exports.googleAuthSignIn = async (req, res) => {
     try {
 
         const { token } = req.body;
-
-        console.log(token);
         const ticket = await client.verifyIdToken({
             idToken: token,
             audience: process.env.GOOGLE_CLIENT_ID,
@@ -189,7 +174,7 @@ module.exports.googleAuthSignIn = async (req, res) => {
         const payload = ticket.getPayload();
         const { email, name, sub: googleId } = payload;
 
-        let user =  await User.findOne({ email, googleId });
+        let user = await User.findOne({ email, googleId });
 
         if (user) {
             res.status(200).json({ message: "success", user: user });
@@ -203,8 +188,8 @@ module.exports.googleAuthSignIn = async (req, res) => {
 
     } catch (e) {
 
-        console.log(`error: ${e}`);
         res.status(500).json({ error: `something went wrong: ${e}` })
 
     }
 }
+
