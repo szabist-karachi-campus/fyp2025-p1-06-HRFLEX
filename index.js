@@ -1,7 +1,11 @@
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
+const cors = require("cors")
+
 const authRouter = require("./routes/emailAuth");
+const company = require("./routes/company");
+
 
 const PORT = process.env.PORT;
 
@@ -13,11 +17,14 @@ app.set('views','./views');
 app.use(express.json());
 app.use(express.urlencoded({
     extended: true,
-}))
+}));
+app.use(cors());
 
 app.use(authRouter);
+app.use(company);
 
-const DB = "mongodb+srv://shaheerprojectsflutter:Others123@cluster0.nclbc.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+
+const DB = "mongodb+srv://shaheerprojectsflutter:Others123@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex";
 
 mongoose.connect(DB).then((req, res) => {
     console.log("connnected to Database");
@@ -25,6 +32,6 @@ mongoose.connect(DB).then((req, res) => {
     console.log("error",error);
 });
 
-app.listen(PORT,'0.0.0.0', () => {
+app.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
 })
