@@ -49,7 +49,7 @@ class CompanySignupView extends StatelessWidget {
                           fun: viewModel.nameValidator,
                           controller: viewModel.companyName,
                           hintText: "Company Name",
-                          keyboardType: TextInputType.name),
+                          keyboardType: TextInputType.name,verticalPadding: 18),
                       SizedBox(height: height * 0.02),
 
                       // company email input
@@ -60,7 +60,7 @@ class CompanySignupView extends StatelessWidget {
                           fun: viewModel.emailValidator,
                           controller: viewModel.companyEmail,
                           hintText: "Company Email",
-                          keyboardType: TextInputType.emailAddress),
+                          keyboardType: TextInputType.emailAddress,verticalPadding: 18),
                       SizedBox(height: height * 0.02),
 
                       // password input

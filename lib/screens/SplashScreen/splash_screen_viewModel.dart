@@ -8,14 +8,14 @@ import 'package:stacked/stacked.dart';
 class SplashScreenViewmodel extends BaseViewModel {
   bool? isOnBoarding;
   bool? isLoggedIn;
-  bool? hrAdded;
+  bool? initalSetup;
   bool? employeeLogin;
 
   Future<void> onReady(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isOnBoarding = prefs.getBool("isOnBoard") ?? false;
     isLoggedIn = prefs.getBool('Companylogined') ?? false;
-    hrAdded = prefs.getBool('hrAdded') ?? false;
+    initalSetup = prefs.getBool('initalSetup') ?? false;
     employeeLogin = prefs.getBool("employeeLogIn") ?? false;
     final role = prefs.getString("role");
 
@@ -23,7 +23,7 @@ class SplashScreenViewmodel extends BaseViewModel {
       if (isLoggedIn == true) {
         GlobalizationCompany.company =
             await LocalizationServices().getCompany();
-        if (hrAdded == true) {
+        if (initalSetup == true) {
           Navigator.pushNamedAndRemoveUntil(
               context, '/company_home', (route) => false);
         } else {

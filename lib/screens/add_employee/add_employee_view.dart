@@ -35,7 +35,7 @@ class AddEmployeeView extends StatelessWidget {
                         fun: viewModel.nameValidator,
                         controller: viewModel.employeeName,
                         hintText: "Employee Name",
-                        keyboardType: TextInputType.name),
+                        keyboardType: TextInputType.name,verticalPadding: 18),
 
                     SizedBox(height: height * 0.04),
 
@@ -46,7 +46,8 @@ class AddEmployeeView extends StatelessWidget {
                         fun: viewModel.emailValidator,
                         controller: viewModel.employeeEmail,
                         hintText: "Employee Email",
-                        keyboardType: TextInputType.emailAddress),
+                        keyboardType: TextInputType.emailAddress,
+                        verticalPadding: 18),
 
                     SizedBox(height: height * 0.04),
 

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
@@ -11,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
-  final String _baseurl = "http://192.168.100.170:3000/api";
+  final String _baseurl = "http://192.168.100.239:3000/api";
 
   GoogleAuth({
     required GoogleSignIn googleSignIn,
@@ -30,8 +29,11 @@ class GoogleAuth {
         if (response.statusCode == 200) {
           final data = jsonDecode(response.body);
           final user = data['user'];
-          Company company =
-              Company(Companyname: user["Companyname"], email: "email");
+          Company company = Company(
+              Companyname: user["Companyname"],
+              email: user["email"],
+              isInitalSetup: user["isInitalSetup"]);
+
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
           log(response.body.toString());
@@ -71,8 +73,12 @@ class GoogleAuth {
         if (response.statusCode == 200) {
           final data = jsonDecode(response.body);
           final user = data['user'];
-          Company company =
-              Company(Companyname: user["Companyname"], email: "email");
+
+          Company company = Company(
+              Companyname: user["Companyname"],
+              email: user["email"],
+              isInitalSetup: user["isInitalSetup"]);
+
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
           log(response.body.toString());

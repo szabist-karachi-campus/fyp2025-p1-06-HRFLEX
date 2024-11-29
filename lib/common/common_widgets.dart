@@ -26,7 +26,7 @@ class CommonWidgets {
       text,
       style: TextStyle(
         fontSize: fontSize,
-        fontFamily: "Urbanist",
+        fontFamily: "urbanist",
         fontWeight: fontweight,
         color: color,
       ),
@@ -71,6 +71,7 @@ class CommonWidgets {
     required TextEditingController controller,
     required String hintText,
     required TextInputType keyboardType,
+    required double verticalPadding,
   }) {
     return SizedBox(
       width: width * 0.88,
@@ -83,37 +84,43 @@ class CommonWidgets {
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
-        decoration: InputDecoration(
-          contentPadding:
-              const EdgeInsets.symmetric(vertical: 18, horizontal: 15),
-          hintText: hintText,
-          filled: true,
-          fillColor: searchBar,
-          prefixIcon: Container(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset("assets/svg/$icon"),
-          ),
-          // ),
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.grey.shade200),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.grey.shade200),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.red.shade200),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.red.shade200),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          errorStyle:
-              const TextStyle(fontFamily: "Urbanist", color: Colors.red),
-        ),
+        decoration: inputDecoration(hintText, icon, verticalPadding, 15),
       ),
+    );
+  }
+
+  InputDecoration inputDecoration(
+      String hintText, String icon, double vertical, double horizontal) {
+    return InputDecoration(
+      hintStyle: TextStyle(color: Colors.black38),
+      contentPadding:
+          EdgeInsets.symmetric(vertical: vertical, horizontal: horizontal),
+      hintText: hintText,
+      filled: true,
+      fillColor: searchBar,
+      prefixIcon: icon == ""
+          ? null
+          : Container(
+              padding: const EdgeInsets.all(12),
+              child: SvgPicture.asset("assets/svg/$icon"),
+            ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: Colors.red.shade200),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: Colors.red.shade200),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      errorStyle: const TextStyle(fontFamily: "Urbanist", color: Colors.red),
     );
   }
 
@@ -263,6 +270,113 @@ class CommonWidgets {
               LoadingAnimationWidget.hexagonDots(color: Colors.black, size: 40),
         ),
       ),
+    );
+  }
+
+  Widget bottomSheetTextWidget(
+      BuildContext context,
+      double height,
+      double width,
+      List<String> options,
+      String selectedValue,
+      Function(String) fun) {
+    return Container(
+      height: height * 0.065,
+      margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+      width: width,
+      decoration: BoxDecoration(
+          color: searchBar,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200)),
+      child: InkWell(
+        onTap: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (context) {
+              return Container(
+                  width: double.infinity,
+                  height: height * 0.3,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(32)),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                              left: width * 0.06,
+                              right: width * 0.06,
+                              top: height * 0.025),
+                          child: const Text(
+                            "Select Designation",
+                            style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
+                                fontSize: 18,
+                                color: Colors.black),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: width * 0.06),
+                          child: Divider(
+                            color: borderColor_nonActive,
+                            height: height * 0.02,
+                          ),
+                        ),
+                        ...options.map((options) {
+                          return Column(
+                            children: [
+                              InkWell(
+                                onTap: () => fun(options),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: height * 0.02),
+                                  child: Text(
+                                    options,
+                                    style: const TextStyle(
+                                        fontFamily: "Urbanist",
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
+                      ],
+                    ),
+                  ));
+            },
+          );
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: Text(selectedValue,
+                  style: const TextStyle(
+                      fontFamily: "Urbanist",
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+              child: SvgPicture.asset("assets/svg/arrow_down.svg"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  BoxShadow shadowBorder() {
+    return BoxShadow(
+      blurRadius: 8,
+      color: Colors.grey.shade300,
+      offset: Offset(1, 1),
+      spreadRadius: 2,
     );
   }
 }
