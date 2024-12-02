@@ -1,12 +1,16 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:hrflex/route/transition.dart';
+import 'package:hrflex/route/blured_transition.dart';
+import 'package:hrflex/route/fade_transition.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/add_employee/add_employee_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
-import 'package:hrflex/screens/company_inital_setup/company_inital_setup_view.dart';
+import 'package:hrflex/screens/inital_setup/add_location/add_location_view.dart';
+import 'package:hrflex/screens/inital_setup/company_info_screen/company_info_view.dart';
+import 'package:hrflex/screens/inital_setup/google%20location/google_location_view.dart';
+import 'package:hrflex/screens/inital_setup/inital_setup_screen/company_inital_setup_view.dart';
 import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
@@ -14,6 +18,8 @@ import 'package:hrflex/screens/employee_home/employee_home_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/hr_home/hr_home_view.dart';
+import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
+import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 
@@ -56,6 +62,18 @@ class AppRoute {
 
       case "/employee_home":
         return MaterialPageRoute(builder: (_) => const EmployeeHomeView());
+      case "/company_info":
+        return MaterialPageRoute(builder: (_) => const CompanyInfoView());
+      case "/add_location":
+        return MaterialPageRoute(builder: (_) => const AddLocationView());
+
+      case "/google_location":
+        return MaterialPageRoute(builder: (_) => const GoogleLocationView());
+
+      case "/location_detail":
+        return MaterialPageRoute(builder: (_) => const LocationDetailView());
+      case "/sift_add":
+        return createRouteFadeBackground(ShiftAddView());
 
       case "/welcome_popUp":
         Map<String, dynamic> message =

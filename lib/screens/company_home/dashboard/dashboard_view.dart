@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:stacked/stacked.dart';
@@ -101,7 +102,7 @@ class DashboardView extends StatelessWidget {
                               fontweight: FontWeight.w600,
                               color: Colors.black),
                           CommonWidgets().text(
-                              text: "Systems Limited",
+                              text: GlobalizationCompany.company!.Companyname,
                               fontSize: 28,
                               fontweight: FontWeight.w700,
                               color: Colors.black),
@@ -130,7 +131,7 @@ class DashboardView extends StatelessWidget {
                       ],
                     ),
 
-                    SizedBox(height: height * 0.05),
+                    SizedBox(height: height * 0.03),
                     // view inventory
                     Container(
                       height: height * 0.06,

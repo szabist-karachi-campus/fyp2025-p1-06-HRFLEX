@@ -16,7 +16,7 @@ class AuthRepository {
   // final String _baseurl = "http://192.168.100.89:5000/api";
   // final String _baseurl = "http://172.16.152.27:5000/api" ;
   // final String _baseurl = "http://192.168.238.236:5001/api";
-  final String _baseurl = "http://192.168.100.170:3000/api";
+  final String _baseurl = "http://192.168.100.89:3000/api";
 
   Future<dynamic> companySignUp(Company company) async {
     var uri = Uri.parse("${_baseurl}/signUp");
@@ -49,12 +49,14 @@ class AuthRepository {
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       final user = data['data'];
-      Company company =
-          Company(Companyname: user["Companyname"], email: "email");
+      log(user.toString());
+      Company company = Company(
+          Companyname: user["Companyname"],
+          email: user["email"],
+          isInitalSetup: user['isInitalSetup']);
       LocalizationServices().addCompany(company);
 
       GlobalizationCompany.company = company;
-      _prefs.setBool('Companylogined', true);
       return true;
     } else if (response.statusCode == 401) {
       return "wrong credentials";
@@ -114,7 +116,6 @@ class AuthRepository {
           role: user['role']);
       LocalizationServices().addEmployee(employee);
       GlobalizationEmployee.employee = employee;
-      _prefs.setBool('EmployeeLogIn', true);
       return [true, employee.role];
     } else if (response.statusCode == 401) {
       return ["wrong credentials"];

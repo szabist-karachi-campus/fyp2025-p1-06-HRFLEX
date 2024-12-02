@@ -6,24 +6,39 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
+
+enum Gender { male, female }
 
 class CompanyInitalSetupViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
   TextEditingController hrName = TextEditingController();
   TextEditingController hrEmail = TextEditingController();
-  String gender = "Male";
+  String? joiningDate;
+
+  String gender = "male";
+  String designation = "HR Executive";
   bool? isLoading;
 
   CompanyInitalSetupViewmodel() {
     if (kDebugMode) {
-      hrEmail.text = "shaheerprojectsflutter@gmail.com";
+      hrEmail.text = "m.shaheershahid12@gmail.com";
       hrName.text = "Shaheer";
     }
   }
 
   List<String> genderOptions = ["Male", "Female"];
+
+  List<String> hrdesignation = [
+    "HR Executive",
+    "HR Manager",
+    "HR Director",
+    "Chief Human Resources Officer (CHRO)",
+    "HR Assistant",
+    "Hr Recruiter"
+  ];
 
   String? nameValidator(String? value) {
     if (value == "") {
@@ -90,6 +105,11 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
     return null;
   }
 
+  void DebugModNav(BuildContext context) {
+    Navigator.of(context)
+        .pushNamedAndRemoveUntil("/company_info", (route) => false);
+  }
+
   Future<void> createHR(
       String hrName, String hrEmail, BuildContext context) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
@@ -132,6 +152,21 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       isLoading = false;
       notifyListeners();
       CommonWidgets().snackBar("Something went wrong", context);
+    }
+  }
+
+  Future<void> selectDate(BuildContext context) async {
+    DateTime? _picketDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1950),
+      lastDate: DateTime(2100),
+    );
+
+    if (_picketDate != null) {
+      var format = DateFormat("dd-MM-yyyy");
+      joiningDate = format.format(_picketDate);
+      notifyListeners();
     }
   }
 }

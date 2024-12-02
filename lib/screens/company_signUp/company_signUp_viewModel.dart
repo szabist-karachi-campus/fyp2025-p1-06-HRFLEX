@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
@@ -64,7 +65,7 @@ class CompanySignupViewmodel extends BaseViewModel {
     } catch (e) {
       isLoading = false;
       notifyListeners();
-      print(e);
+      log(e.toString());
       CommonWidgets().snackBar("Something went wrong", context);
     }
   }
@@ -184,8 +185,13 @@ class CompanySignupViewmodel extends BaseViewModel {
           if (value == true) {
             isLoading = false;
             notifyListeners();
-            Navigator.pushNamedAndRemoveUntil(
-                context, "/company_home", (route) => false);
+            if (GlobalizationCompany.company!.isInitalSetup != true) {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, "/company_inital_setup", (route) => false);
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, "/company_home", (route) => false);
+            }
           } else {
             isLoading = false;
             notifyListeners();

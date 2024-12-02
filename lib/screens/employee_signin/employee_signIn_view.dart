@@ -43,7 +43,7 @@ class EmployeeSigninView extends StatelessWidget {
                         keyboardType: TextInputType.emailAddress,
                         width: width,
                         height: 60,
-                        fun: viewModel.validateEmail,
+                        fun: viewModel.validateEmail,verticalPadding: 18
                       ),
                       SizedBox(height: height * 0.025),
                       CommonWidgets().Passwordnput(

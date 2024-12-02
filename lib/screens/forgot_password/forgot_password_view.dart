@@ -53,7 +53,7 @@ class ForgotPasswordView extends StatelessWidget {
                           fun: viewModel.validateEmail,
                           controller: viewModel.emailController,
                           hintText: "Email Address",
-                          keyboardType: TextInputType.emailAddress),
+                          keyboardType: TextInputType.emailAddress,verticalPadding: 18),
                       const SizedBox(height: 20),
                       const Text(
                         "You may receive Email notification from us for security and login purposes.",

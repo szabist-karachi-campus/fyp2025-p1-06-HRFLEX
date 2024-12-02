@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,13 @@ class CompanySigninViewmodel extends BaseViewModel {
 
   bool password_visiblity = true;
   bool isLoading = false;
+
+  CompanySigninViewmodel() {
+    if (kDebugMode) {
+      companyEmail.text = "m.shaheershahid12@gmail.com";
+      companyPassword.text = "123456aA";
+    }
+  }
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
@@ -57,13 +65,15 @@ class CompanySigninViewmodel extends BaseViewModel {
             isLoading = false;
             notifyListeners();
             _prefs.setBool('Companylogined', true);
-            if (hrAdded != true) {
+            if (GlobalizationCompany.company!.isInitalSetup != true) {
+              _prefs.setBool("initalSetup", false);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 "/company_inital_setup",
                 (route) => false,
               );
             } else {
+              _prefs.setBool("initalSetup", true);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 "/company_home",
@@ -105,13 +115,16 @@ class CompanySigninViewmodel extends BaseViewModel {
             isLoading = false;
             notifyListeners();
             _prefs.setBool('Companylogined', true);
-            if (hrAdded != true) {
+
+            if (GlobalizationCompany.company!.isInitalSetup != true) {
+              _prefs.setBool("initalSetup", false);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 "/company_inital_setup",
                 (route) => false,
               );
             } else {
+              _prefs.setBool("initalSetup", true);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 "/company_home",
