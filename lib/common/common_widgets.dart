@@ -379,4 +379,13 @@ class CommonWidgets {
       spreadRadius: 2,
     );
   }
+
+  Widget circularProgressIndecator() {
+    return const CircularProgressIndicator(
+      backgroundColor: Colors.white,
+      color: Colors.black,
+      strokeCap: StrokeCap.round,
+      strokeWidth: 2.5,
+    );
+  }
 }

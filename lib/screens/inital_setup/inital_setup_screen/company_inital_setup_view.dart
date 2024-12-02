@@ -220,25 +220,17 @@ class CompanyInitalSetupView extends StatelessWidget {
                               viewModel.selectDate(context);
                             },
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 20),
-                                  child: Text(
-                                      viewModel.joiningDate == null
-                                          ? "Joining Date"
-                                          : viewModel.joiningDate.toString(),
-                                      style: const TextStyle(
-                                          fontFamily: "Urbanist",
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600)),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: width * 0.04),
-                                  child: SvgPicture.asset(
-                                      "assets/svg/calender.svg"),
-                                ),
+                                Text(
+                                    viewModel.joiningDate == null
+                                        ? "Joining Date"
+                                        : viewModel.joiningDate.toString(),
+                                    style: const TextStyle(
+                                        fontFamily: "Urbanist",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
+                                SvgPicture.asset("assets/svg/calender.svg"),
                               ],
                             ),
                           ),

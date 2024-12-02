@@ -1,8 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/screens/inital_setup/google%20location/google_location_viewModel.dart';
+import 'package:http/http.dart';
 import 'package:stacked/stacked.dart';
 
 class GoogleLocationView extends StatelessWidget {
@@ -12,24 +16,46 @@ class GoogleLocationView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => GoogleLocationViewmodel(),
+      onViewModelReady: (viewModel) => viewModel.onReady(context),
       builder: (context, viewModel, child) {
         double height = MediaQuery.of(context).size.height;
         double width = MediaQuery.of(context).size.width;
         double appBatHeight = AppBar().preferredSize.height;
         return Scaffold(
+          backgroundColor: Colors.white,
           extendBody: true,
           appBar: PreferredSize(
               preferredSize: Size(width, appBatHeight),
               child: CommonWidgets().appBar(context, "Add New Location", true)),
           body: Stack(
             children: [
-              Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/png/location.png"),
-                  ),
-                ),
-              ),
+              viewModel.currentLocation == null
+                  ? Align(
+                      alignment: const Alignment(0, -0.240),
+                      child: CommonWidgets().circularProgressIndecator(),
+                    )
+                  : GoogleMap(
+                      initialCameraPosition: CameraPosition(
+                          target: viewModel.currentLocation!, zoom: 20),
+                      markers: {
+                        Marker(
+                            markerId: const MarkerId("1"),
+                            position: viewModel.currentLocation!),
+                      },
+                      onMapCreated: (controller) {
+                        viewModel.mapcontroller.complete(controller);
+                      },
+                      onCameraMove: (position) {
+                        log("${position.target.latitude} ${position.target.longitude}");
+                        final changedLoc = LatLng(position.target.latitude,
+                            position.target.longitude);
+                        viewModel.currentLocation = changedLoc;
+                        viewModel.notifyListeners();
+                      },
+                      onCameraIdle: () {
+                        viewModel.getAddress(viewModel.currentLocation!);
+                      },
+                    ),
             ],
           ),
           bottomNavigationBar: Container(
@@ -43,7 +69,7 @@ class GoogleLocationView extends StatelessWidget {
                       offset: const Offset(1, 1),
                       spreadRadius: 5)
                 ],
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(32),
                     topRight: Radius.circular(32))),
             child: Column(children: [
@@ -84,16 +110,23 @@ class GoogleLocationView extends StatelessWidget {
                         SizedBox(width: width * 0.01),
                         Container(
                           width: width * 0.7,
-                          child: const Text(
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            "2099 Woodvine Rd, Lorman, Ms llaa  a acmsocnmon",
-                            style: TextStyle(
-                                fontFamily: "Urbanist",
-                                color: Colors.black,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500),
-                          ),
+                          child: viewModel.isLoading == true
+                              ? Center(
+                                  child: Container(
+                                      height: height * 0.035,
+                                      width: height * 0.035,
+                                      child: CommonWidgets()
+                                          .circularProgressIndecator()))
+                              : Text(
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  viewModel.googleAddress,
+                                  style: const TextStyle(
+                                      fontFamily: "Urbanist",
+                                      color: Colors.black,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500),
+                                ),
                         ),
                       ],
                     ),
@@ -114,6 +147,16 @@ class GoogleLocationView extends StatelessWidget {
               )
             ]),
           ),
+          floatingActionButton: FloatingActionButton(
+              backgroundColor: Colors.white,
+              elevation: 3,
+              shape: CircleBorder(),
+              child:
+                  Icon(Icons.location_searching_rounded, color: primaryLinear2),
+              onPressed: () {
+                viewModel.cameraToPosition(context);
+                viewModel.getAddress(viewModel.currentLocation!);
+              }),
         );
       },
     );

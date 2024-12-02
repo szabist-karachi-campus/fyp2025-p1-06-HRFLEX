@@ -37,7 +37,8 @@ class CompanyInfoView extends StatelessWidget {
                     fun: (p0) {},
                     controller: viewModel.companyText,
                     hintText: "Company Name",
-                    keyboardType: TextInputType.emailAddress,verticalPadding: 18),
+                    keyboardType: TextInputType.emailAddress,
+                    verticalPadding: 18),
                 SizedBox(height: height * 0.03),
 
                 // Industry
@@ -156,7 +157,8 @@ class CompanyInfoView extends StatelessWidget {
                     if (isValidated) {
                       // viewModel.createHR(viewModel.hrName.text,
                       //     viewModel.hrEmail.text, context);
-                      Navigator.of(context).pushNamed("/add_location");
+                      // Navigator.of(context).pushNamed("/add_location");
+                      viewModel.continueFun(context);
                     }
                   },
                 ),
