@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/models/Shift.dart';
 
 class LocationDetailWidgets {
   Widget chip(double height, double width, int distance, bool isSelcted) {
@@ -35,7 +36,7 @@ class LocationDetailWidgets {
       onTap: fun,
       child: Container(
         height: height * 0.07,
-        width: width * 0.28,
+        width: width * 0.35,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: Colors.white,
@@ -52,6 +53,82 @@ class LocationDetailWidgets {
             SvgPicture.asset("assets/svg/$svg.svg")
           ],
         ),
+      ),
+    );
+  }
+
+  Widget shiftWidget(BuildContext context, double height, double width,
+      Shift shift, VoidCallback deleteFun) {
+    return Container(
+      height: height * 0.1,
+      width: width,
+      margin: EdgeInsets.symmetric(vertical: height * 0.02),
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [CommonWidgets().shadowBorder()]),
+      child: Row(
+        children: [
+          const SizedBox(width: 10),
+          Container(
+            height: height * 0.08,
+            width: 8,
+            decoration: BoxDecoration(
+                color: Colors.amber, borderRadius: BorderRadius.circular(8)),
+          ),
+          const SizedBox(width: 10),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: (width * 0.78),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CommonWidgets().text(
+                        text: shift.title,
+                        fontSize: 14,
+                        fontweight: FontWeight.w600,
+                        color: Colors.black),
+                    InkWell(
+                      onTap: deleteFun,
+                      child: Icon(
+                        Icons.delete,
+                        color: Colors.red,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              CommonWidgets().text(
+                  text:
+                      "${shift.shiftStartTime.format(context)} - ${shift.shiftEndTime.format(context)}",
+                  fontSize: 14,
+                  fontweight: FontWeight.w500,
+                  color: Colors.grey),
+              Container(
+                width: (width * 0.78),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CommonWidgets().text(
+                        text: "${shift.totalBreakTime} break",
+                        fontSize: 12,
+                        fontweight: FontWeight.w500,
+                        color: Colors.black54),
+                    CommonWidgets().text(
+                        text:
+                            "${shift.breakStart.format(context)} - ${shift.breakEnd.format(context)}",
+                        fontSize: 12,
+                        fontweight: FontWeight.w600,
+                        color: Colors.grey),
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
       ),
     );
   }

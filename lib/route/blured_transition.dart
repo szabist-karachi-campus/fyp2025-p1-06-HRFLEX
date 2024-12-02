@@ -17,7 +17,7 @@ PageRouteBuilder createRouteBlurredBackground(Widget page) {
               sigmaY: 6 * animation.value,
             ),
             child: Container(
-              color: Colors.black.withOpacity(0.2), // Transparent background
+              color: Colors.black.withOpacity(0.30), // Transparent background
             ),
           ),
           FadeTransition(
