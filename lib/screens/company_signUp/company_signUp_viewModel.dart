@@ -40,7 +40,7 @@ class CompanySignupViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       Company company =
-          Company(Companyname: name, email: email, password: password);
+          Company(id: "null",Companyname: name, email: email, password: password);
 
       await AuthRepository().companySignUp(company).then(
         (value) {

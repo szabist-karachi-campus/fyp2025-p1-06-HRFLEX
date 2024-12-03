@@ -6,7 +6,6 @@ import 'package:hrflex/models/Shift.dart';
 import 'package:stacked/stacked.dart';
 
 class LocationDetailViewmodel extends BaseViewModel {
-  
   TextEditingController address = TextEditingController();
   TextEditingController title = TextEditingController();
   final formKey = GlobalKey<FormState>();

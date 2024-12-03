@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/screens/inital_setup/inital_setup_screen/company_inital_setup_viewModel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanyInitalSetupView extends StatelessWidget {
@@ -220,25 +222,17 @@ class CompanyInitalSetupView extends StatelessWidget {
                               viewModel.selectDate(context);
                             },
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 20),
-                                  child: Text(
-                                      viewModel.joiningDate == null
-                                          ? "Joining Date"
-                                          : viewModel.joiningDate.toString(),
-                                      style: const TextStyle(
-                                          fontFamily: "Urbanist",
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600)),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: width * 0.04),
-                                  child: SvgPicture.asset(
-                                      "assets/svg/calender.svg"),
-                                ),
+                                Text(
+                                    viewModel.joiningDate == null
+                                        ? "Joining Date"
+                                        : viewModel.joiningDate.toString(),
+                                    style: const TextStyle(
+                                        fontFamily: "Urbanist",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
+                                SvgPicture.asset("assets/svg/calender.svg"),
                               ],
                             ),
                           ),
@@ -257,6 +251,8 @@ class CompanyInitalSetupView extends StatelessWidget {
                             viewModel.formKey.currentState!.validate();
                         if (isValidated) {
                           viewModel.DebugModNav(context);
+                          
+
                           // viewModel.createHR(viewModel.hrName.text,
                           //     viewModel.hrEmail.text, context);
                         }

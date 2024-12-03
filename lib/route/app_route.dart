@@ -10,6 +10,7 @@ import 'package:hrflex/screens/company_home/company_home.dart';
 import 'package:hrflex/screens/inital_setup/add_location/add_location_view.dart';
 import 'package:hrflex/screens/inital_setup/company_info_screen/company_info_view.dart';
 import 'package:hrflex/screens/inital_setup/google%20location/google_location_view.dart';
+import 'package:hrflex/screens/inital_setup/google%20location/search/search_view.dart';
 import 'package:hrflex/screens/inital_setup/inital_setup_screen/company_inital_setup_view.dart';
 import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
@@ -74,6 +75,9 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const LocationDetailView());
       case "/sift_add":
         return createRouteFadeBackground(ShiftAddView());
+
+      case "/SearchView":
+        return createRouteFadeBackground(SearchView());
 
       case "/welcome_popUp":
         Map<String, dynamic> message =

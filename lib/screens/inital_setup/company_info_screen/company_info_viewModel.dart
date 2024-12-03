@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:hrflex/repositories/location_permission_service.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanyInfoViewmodel extends BaseViewModel {
@@ -21,5 +25,17 @@ class CompanyInfoViewmodel extends BaseViewModel {
       notifyListeners();
     }
     ;
+  }
+
+  Future<void> continueFun(context) async {
+    LocationPermissionService locationPermissionService =
+        LocationPermissionService();
+
+    final isGranded =
+        await locationPermissionService.requestLocationPermission(context);
+
+    if (isGranded == true) {
+      Navigator.pushNamed(context, '/add_location');
+    }
   }
 }

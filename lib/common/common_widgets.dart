@@ -89,6 +89,32 @@ class CommonWidgets {
     );
   }
 
+  Widget InputChange({
+    required String icon,
+    required double height,
+    required double width,
+    required String? Function(String?) fun,
+    required TextEditingController controller,
+    required String hintText,
+    required TextInputType keyboardType,
+    required double verticalPadding,
+  }) {
+    return SizedBox(
+      width: width * 0.88,
+      child: TextFormField(
+        controller: controller,
+        onChanged: fun,
+        keyboardType: keyboardType,
+        style: const TextStyle(
+          fontFamily: "Urbanist",
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+        ),
+        decoration: inputDecoration(hintText, icon, verticalPadding, 15),
+      ),
+    );
+  }
+
   InputDecoration inputDecoration(
       String hintText, String icon, double vertical, double horizontal) {
     return InputDecoration(
@@ -204,6 +230,32 @@ class CommonWidgets {
             fontWeight: FontWeight.w700,
             fontSize: 24),
       ),
+    );
+  }
+
+  Widget appBarwithSuffix(
+      BuildContext context, String title, bool isLeading, Widget icon) {
+    return AppBar(
+      surfaceTintColor: Colors.white,
+      leading: isLeading == true
+          ? IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(
+                Icons.arrow_back_rounded,
+                color: Colors.black,
+              ),
+            )
+          : Container(),
+      backgroundColor: Colors.white,
+      title: Text(
+        title,
+        style: const TextStyle(
+            color: primaryLinear2,
+            fontFamily: "Urbanist",
+            fontWeight: FontWeight.w700,
+            fontSize: 24),
+      ),
+      actions: [icon],
     );
   }
 
@@ -377,6 +429,15 @@ class CommonWidgets {
       color: Colors.grey.shade300,
       offset: Offset(1, 1),
       spreadRadius: 2,
+    );
+  }
+
+  Widget circularProgressIndecator() {
+    return const CircularProgressIndicator(
+      backgroundColor: Colors.white,
+      color: Colors.black,
+      strokeCap: StrokeCap.round,
+      strokeWidth: 2.5,
     );
   }
 }
