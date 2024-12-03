@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
-  final String _baseurl = "http://192.168.100.89:3000/api";
+  final String _baseurl = "http://192.168.100.239:3000/api";
 
   GoogleAuth({
     required GoogleSignIn googleSignIn,
@@ -30,6 +30,7 @@ class GoogleAuth {
           final data = jsonDecode(response.body);
           final user = data['user'];
           Company company = Company(
+              id: user['_id'],
               Companyname: user["Companyname"],
               email: user["email"],
               isInitalSetup: user["isInitalSetup"]);
@@ -75,9 +76,12 @@ class GoogleAuth {
           final user = data['user'];
 
           Company company = Company(
+              id: user['_id'],
               Companyname: user["Companyname"],
               email: user["email"],
               isInitalSetup: user["isInitalSetup"]);
+
+          log(user['_id']);
 
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;

@@ -22,12 +22,12 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
   String designation = "HR Executive";
   bool? isLoading;
 
-  CompanyInitalSetupViewmodel() {
-    if (kDebugMode) {
-      hrEmail.text = "m.shaheershahid12@gmail.com";
-      hrName.text = "Shaheer";
-    }
-  }
+  // CompanyInitalSetupViewmodel() {
+  //   if (kDebugMode) {
+  //     hrEmail.text = "m.shaheershahid12@gmail.com";
+  //     hrName.text = "Shaheer";
+  //   }
+  // }
 
   List<String> genderOptions = ["Male", "Female"];
 
@@ -169,4 +169,7 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       notifyListeners();
     }
   }
+
+
+
 }

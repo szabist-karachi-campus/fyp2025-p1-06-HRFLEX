@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -14,6 +13,8 @@ class GoogleLocationViewmodel extends BaseViewModel {
   TextEditingController address = TextEditingController();
   LocationPermissionService locationPermissionService =
       LocationPermissionService();
+
+  BitmapDescriptor? marker;
 
   String googleAddress = "";
 
@@ -39,7 +40,7 @@ class GoogleLocationViewmodel extends BaseViewModel {
     }
   }
 
-  Future<void> cameraToPosition(BuildContext context) async {
+  Future<void> cameratoCurrentPostion(BuildContext context) async {
     isLoading = true;
     notifyListeners();
     Position? position =
@@ -65,9 +66,24 @@ class GoogleLocationViewmodel extends BaseViewModel {
 
     final googleMapAddress = placemarks.first;
 
-    log(googleMapAddress.toString());
     googleAddress =
         "${googleMapAddress.street}, ${googleMapAddress.locality}, ${googleMapAddress.administrativeArea}, ${googleMapAddress.country}";
     notifyListeners();
+  }
+
+  Future<void> cameraToPosition(BuildContext context, LatLng pos) async {
+    isLoading = true;
+    notifyListeners();
+
+    final GoogleMapController controller = await mapcontroller.future;
+    CameraPosition _newCameraPosition =
+        CameraPosition(target: LatLng(pos.latitude, pos.longitude), zoom: 18);
+
+    await controller
+        .animateCamera(CameraUpdate.newCameraPosition(_newCameraPosition))
+        .then((e) {
+      isLoading = false;
+      notifyListeners();
+    });
   }
 }

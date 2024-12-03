@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalizationServices {
   Future<void> addCompany(Company company) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-
+    _prefs.setString('id', company.id);
     _prefs.setString("compName", company.Companyname);
     _prefs.setString("compEmail", company.email);
   }
@@ -45,10 +45,12 @@ class LocalizationServices {
 
   Future<Company> getCompany() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String? id = _prefs.getString('id');
     String? companyName = _prefs.getString('compName');
     String? companyEmail = _prefs.getString('compEmail');
 
-    Company company = Company(Companyname: companyName!, email: companyEmail!);
+    Company company =
+        Company(id: id!, Companyname: companyName!, email: companyEmail!);
 
     return company;
   }
@@ -74,7 +76,7 @@ class LocalizationServices {
         department: department!,
         company: company!,
         role: role!);
-        
+
     return employee;
   }
 }
