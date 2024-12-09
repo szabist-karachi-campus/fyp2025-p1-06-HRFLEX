@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
@@ -10,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
-  final String _baseurl = "http://192.168.100.239:3000/api";
+  final String? _baseurl = dotenv.env['BASEURL'];
 
   GoogleAuth({
     required GoogleSignIn googleSignIn,
@@ -80,8 +81,6 @@ class GoogleAuth {
               Companyname: user["Companyname"],
               email: user["email"],
               isInitalSetup: user["isInitalSetup"]);
-
-          log(user['_id']);
 
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;

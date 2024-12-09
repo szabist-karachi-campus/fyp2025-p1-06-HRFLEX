@@ -250,11 +250,14 @@ class CompanyInitalSetupView extends StatelessWidget {
                         final isValidated =
                             viewModel.formKey.currentState!.validate();
                         if (isValidated) {
-                          viewModel.DebugModNav(context);
-                          
-
-                          // viewModel.createHR(viewModel.hrName.text,
-                          //     viewModel.hrEmail.text, context);
+                          if (viewModel.joiningDate == "" ||
+                              viewModel.joiningDate == null) {
+                            CommonWidgets()
+                                .snackBar("Add Joining Date", context);
+                          } else {
+                            viewModel.createHR(viewModel.hrName.text,
+                                viewModel.hrEmail.text, context);
+                          }
                         }
                       },
                     ),

@@ -64,13 +64,14 @@ class OtpVerificationViewmodel extends BaseViewModel {
     notifyListeners();
   }
 
+
 // OTP Verification Function
   Future<void> otpVerficationFun(
       BuildContext context, email, String otp) async {
     try {
       isLoading = true;
       notifyListeners();
-      await AuthRepository().otpVerification(otp, email).then(
+      await AuthRepository().verifyOtp(otp, email).then(
         (value) {
           isLoading = false;
           notifyListeners();

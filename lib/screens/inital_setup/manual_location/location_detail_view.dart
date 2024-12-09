@@ -2,13 +2,17 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/models/Shift.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/Shifts.dart';
+import 'package:hrflex/models/coordinate.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_viewModel.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/widgets.dart';
 import 'package:stacked/stacked.dart';
 
 class LocationDetailView extends StatelessWidget {
-  const LocationDetailView({super.key});
+  Coordinates? coordinates;
+  String? googleAddress;
+  LocationDetailView(this.coordinates, this.googleAddress);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,8 @@ class LocationDetailView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double appBatHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => LocationDetailViewmodel(),
+      viewModelBuilder: () =>
+          LocationDetailViewmodel(coordinates, googleAddress),
       builder: (context, viewModel, child) {
         return Scaffold(
           backgroundColor: Colors.white,
@@ -124,20 +129,20 @@ class LocationDetailView extends StatelessWidget {
                         fontweight: FontWeight.w600,
                         color: Colors.black),
 
-                    viewModel.shifts.isNotEmpty
+                    GlobalizationCompany.shifts!.isNotEmpty
                         ? ListView.builder(
                             shrinkWrap:
                                 true, // Allows ListView to take only the necessary height
                             physics:
                                 const NeverScrollableScrollPhysics(), // Prevents internal scrolling
                             scrollDirection: Axis.vertical,
-                            itemCount: viewModel.shifts.length,
+                            itemCount: GlobalizationCompany.shifts!.length,
                             itemBuilder: (context, index) {
                               return LocationDetailWidgets().shiftWidget(
                                 context,
                                 height,
                                 width,
-                                viewModel.shifts[index],
+                                GlobalizationCompany.shifts![index],
                                 () => viewModel.deleteShift(index),
                               );
                             },
@@ -158,10 +163,11 @@ class LocationDetailView extends StatelessWidget {
                             await Navigator.pushNamed(context, "/sift_add")
                                 as Shift;
 
-                        viewModel.shifts.add(result);
+                        GlobalizationCompany.shifts!.add(result);
                         viewModel.notifyListeners();
                       },
                       child: Container(
+                        margin: EdgeInsets.only(top: height * 0.02),
                         height: height * 0.05,
                         decoration: BoxDecoration(
                             border: Border.all(color: Colors.blue),

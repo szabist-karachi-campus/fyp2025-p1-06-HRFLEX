@@ -10,25 +10,36 @@ class SplashScreenViewmodel extends BaseViewModel {
   bool? isLoggedIn;
   bool? initalSetup;
   bool? employeeLogin;
-
+  bool? hrAdded;
+  bool? Company_Info;
   Future<void> onReady(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isOnBoarding = prefs.getBool("isOnBoard") ?? false;
     isLoggedIn = prefs.getBool('Companylogined') ?? false;
+    hrAdded = prefs.getBool("hrAdded") ?? false;
+    Company_Info = prefs.getBool("company_Info") ?? false;
     initalSetup = prefs.getBool('initalSetup') ?? false;
     employeeLogin = prefs.getBool("employeeLogIn") ?? false;
     final role = prefs.getString("role");
 
     await Future.delayed(const Duration(seconds: 3), () async {
+      LocalizationServices localizationServices = LocalizationServices();
       if (isLoggedIn == true) {
-        GlobalizationCompany.company =
-            await LocalizationServices().getCompany();
+        GlobalizationCompany.company = await localizationServices.getCompany();
+        await localizationServices.addCompanyInfotoGlobal();
+
         if (initalSetup == true) {
           Navigator.pushNamedAndRemoveUntil(
               context, '/company_home', (route) => false);
         } else {
           Navigator.pushNamedAndRemoveUntil(
-              context, '/company_inital_setup', (route) => false);
+              context,
+              hrAdded != true
+                  ? '/company_inital_setup'
+                  : Company_Info != true
+                      ? '/company_info'
+                      : '/add_location',
+              (route) => false);
         }
       } else if (employeeLogin == true) {
         GlobalizationEmployee.employee =

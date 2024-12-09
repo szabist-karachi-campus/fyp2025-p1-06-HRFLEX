@@ -1,8 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/Company_Intial_data.dart';
 import 'package:hrflex/screens/inital_setup/add_location/add_location_viewModel.dart';
+import 'package:hrflex/screens/inital_setup/add_location/widgets.dart';
 import 'package:stacked/stacked.dart';
 
 class AddLocationView extends StatelessWidget {
@@ -16,113 +21,104 @@ class AddLocationView extends StatelessWidget {
         double height = MediaQuery.of(context).size.height;
         double width = MediaQuery.of(context).size.width;
         double appBatHeight = AppBar().preferredSize.height;
-        return Scaffold(
-          backgroundColor: Colors.white,
-          appBar: PreferredSize(
-              preferredSize: Size(width, appBatHeight),
-              child: CommonWidgets().appBar(context, "Company Location", true)),
-          body: Column(
-            children: [
-              // Location
-              Container(
-                height: height * 0.09,
-                width: width,
-                margin: EdgeInsets.symmetric(
-                    horizontal: width * 0.06, vertical: width * 0.04),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [CommonWidgets().shadowBorder()],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Container(
-                      height: height * 0.07,
-                      width: height * 0.07,
-                      decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color.fromRGBO(27, 172, 75, 0.1)),
-                      child: Container(
-                        margin: EdgeInsets.all(9),
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle, color: primaryLinear1),
-                        child: Container(
-                          padding: EdgeInsets.all(8),
-                          child: SvgPicture.asset(
-                            "assets/svg/Location.svg",
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Colors.white,
+              appBar: PreferredSize(
+                  preferredSize: Size(width, appBatHeight),
+                  child: CommonWidgets()
+                      .appBar(context, "Company Location", true)),
+              body: Column(
+                children: [
+                  GlobalizationCompany.locations.length == 0
+                      ? Container(
+                          height: height * 0.04,
+                          child: Text(
+                            "No Location added",
+                            style: TextStyle(
+                                fontFamily: "urbanist",
+                                fontSize: 15,
+                                fontStyle: FontStyle.italic,
+                                color: Colors.grey),
                           ),
-                        ),
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Row(
-                          children: [
-                            CommonWidgets().text(
-                                text: "Karachi Branch",
-                                fontSize: 14,
-                                fontweight: FontWeight.w600,
-                                color: Colors.black),
-                            Container(
-                              height: height * 0.035,
-                              width: width * 0.16,
-                              margin: EdgeInsets.only(left: 12),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: Color.fromRGBO(27, 172, 75, 0.1),
-                              ),
-                              child: Center(
-                                child: CommonWidgets().text(
-                                    text: "Default",
-                                    fontSize: 10,
-                                    fontweight: FontWeight.w600,
-                                    color: primaryLinear1),
-                              ),
-                            ),
-                          ],
-                        ),
-                        CommonWidgets().text(
-                            text: "Clifton Block 8, F 64/B",
-                            fontSize: 14,
-                            fontweight: FontWeight.w400,
-                            color: Color.fromRGBO(97, 97, 97, 1)),
-                      ],
-                    ),
-                    const Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Icon(
-                        Icons.edit,
-                        color: primaryLinear1,
-                        size: 25,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-
-              // add Location button
-              InkWell(
-                onTap: () {
-                  Navigator.pushNamed(context, "/google_location");
-                },
-                child: Container(
-                  height: height * 0.05,
-                  width: width * 0.25,
-                  decoration: BoxDecoration(
-                      color: primaryLinear2,
-                      borderRadius: BorderRadius.circular(12)),
-                  child: Icon(
-                    Icons.add,
-                    color: Colors.white,
-                    size: height * 0.03,
+                        )
+                      : Container(),
+                  // Location Widget
+                  ...List.generate(
+                    GlobalizationCompany.locations.length,
+                    (index) {
+                      return AddLocationWidgets().locationWidget(
+                          context,
+                          height,
+                          width,
+                          GlobalizationCompany.locations[index].addressTitle,
+                          GlobalizationCompany.locations[index].address,
+                          GlobalizationCompany.locations[index].isDefault);
+                    },
                   ),
+                  // add Location button
+                  InkWell(
+                    onTap: () {
+                      Navigator.pushNamed(context, "/google_location");
+                    },
+                    child: Container(
+                      margin: EdgeInsets.symmetric(
+                          horizontal: width * 0.06, vertical: height * 0.02),
+                      height: height * 0.05,
+                      width: width,
+                      decoration: BoxDecoration(
+                          border: Border.all(color: primaryLinear2),
+                          borderRadius: BorderRadius.circular(12)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.add,
+                            color: primaryBtnColor,
+                            size: height * 0.03,
+                          ),
+                          CommonWidgets().text(
+                              text: "Add Location",
+                              fontSize: 15,
+                              fontweight: FontWeight.w500,
+                              color: primaryLinear2),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              bottomNavigationBar: Container(
+                margin: EdgeInsets.symmetric(vertical: height * 0.02),
+                child: CommonWidgets().PrimaryButton(
+                  height * 0.07,
+                  width,
+                  "Complete",
+                  primaryLinear2,
+                  Colors.white,
+                  () {
+                    if (GlobalizationCompany.locations.isEmpty) {
+                      CommonWidgets().snackBar("No Location Added", context);
+                      return;
+                    } else {
+                      CompanyInitalData companyInitalData = CompanyInitalData(
+                          companyId: GlobalizationCompany.company!.id,
+                          companyInfo: GlobalizationCompany.companyInfo!,
+                          locations: GlobalizationCompany.locations);
+
+                      viewModel.completeFun(context, companyInitalData);
+
+                      log(companyInitalData.toJson().toString());
+                    }
+                  },
                 ),
               ),
-            ],
-          ),
+            ),
+            viewModel.isLoading == true
+                ? CommonWidgets().loadingAnimation(height, width)
+                : Container(),
+          ],
         );
       },
     );

@@ -2,7 +2,11 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/models/Shift.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/Shifts.dart';
+import 'package:hrflex/models/coordinate.dart';
+import 'package:hrflex/models/location.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class LocationDetailViewmodel extends BaseViewModel {
@@ -11,8 +15,14 @@ class LocationDetailViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
   int? selectedDistance;
   List<int> distance = [10, 20, 30, 50, 100];
-  List<Shift> shifts = [];
   bool isDefault = false;
+  Coordinates? coordinates;
+  String? googleAddress;
+
+  LocationDetailViewmodel(this.coordinates, this.googleAddress) {
+    log(coordinates!.toJson().toString());
+    log(googleAddress!);
+  }
 
   String? validateCompleteAddress(String? value) {
     if (value == null || value.isEmpty) {
@@ -40,28 +50,42 @@ class LocationDetailViewmodel extends BaseViewModel {
     return null; // Return null if the input is valid
   }
 
-  void completeFun(BuildContext context) {
+  void completeFun(BuildContext context) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
     final isValidate = formKey.currentState!.validate();
 
-    if (selectedDistance == null) {
-      CommonWidgets().snackBar("Select distance", context);
-      return;
-    }
-
-    if (shifts.isEmpty) {
-      CommonWidgets().snackBar("Select shift", context);
-      return;
-    }
-
     if (isValidate) {
-      log("complete");
-      log(isDefault.toString());
+      if (selectedDistance == null) {
+        CommonWidgets().snackBar("Select distance", context);
+        return;
+      } else if (GlobalizationCompany.shifts!.isEmpty) {
+        CommonWidgets().snackBar("Select shift", context);
+        return;
+      }
+      Location location = Location(
+          googleAddress: googleAddress!,
+          address: address.text,
+          addressTitle: title.text,
+          coordinates: coordinates!,
+          range: selectedDistance!,
+          shifts: GlobalizationCompany.shifts!,
+          isDefault: isDefault);
+
+      GlobalizationCompany.locations.add(location);
+      _prefs.setBool("company_Info", true);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/add_location',
+        ModalRoute.withName('/company_info'),
+      );
+
       return;
     }
   }
 
   void deleteShift(int index) {
-    shifts.removeAt(index);
+    GlobalizationCompany.shifts!.removeAt(index);
     notifyListeners();
   }
 }

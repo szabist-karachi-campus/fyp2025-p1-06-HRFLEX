@@ -17,6 +17,7 @@ class Company {
     Companyname = json['Companyname'];
     email = json['email'];
     password = json['password'];
+    isInitalSetup = json['isInitalSetup'];
   }
 
   Map<String, dynamic> toJson() {
@@ -24,6 +25,7 @@ class Company {
     _data['Companyname'] = Companyname;
     _data['email'] = email;
     _data['password'] = password;
+    _data['isInitalSetup'] = isInitalSetup;
 
     return _data;
   }

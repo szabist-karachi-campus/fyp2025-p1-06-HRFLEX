@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:async';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/Company.dart';
@@ -11,12 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
-  // final String _baseurl = "http://192.168.0.104:5000/api";
-  // final String _baseurl = "http://192.168.238.236:5000/api";
-  // final String _baseurl = "http://192.168.100.89:5000/api";
-  // final String _baseurl = "http://172.16.152.27:5000/api" ;
-  // final String _baseurl = "http://192.168.238.236:5001/api";
-  final String _baseurl = "http://192.168.100.239:3000/api";
+  final String? _baseurl = dotenv.env['BASEURL'];
 
   Future<dynamic> companySignUp(Company company) async {
     var uri = Uri.parse("${_baseurl}/signUp");
@@ -141,8 +137,27 @@ class AuthRepository {
     }
   }
 
-  Future<dynamic> otpVerification(String otp, String email) async {
-    var uri = Uri.parse("$_baseurl/otpVerfication");
+  Future<dynamic> generateOtp(String email) async {
+    var uri = Uri.parse('$_baseurl/generateOtp');
+
+    final response = await http
+        .post(uri, body: {'email': email}).timeout(const Duration(seconds: 15));
+
+    if (response.statusCode == 200) {
+      return true;
+    } else if (response.statusCode == 404) {
+      return "User not found";
+    } else if (response.statusCode == 401) {
+      return "OTP not match";
+    } else if (response.statusCode == 403) {
+      return "OTP Expired";
+    } else {
+      return "unkown error";
+    }
+  }
+
+  Future<dynamic> verifyOtp(String otp, String email) async {
+    var uri = Uri.parse("$_baseurl/verifyOtp");
 
     final response = await http.post(uri, body: {
       "email": email,

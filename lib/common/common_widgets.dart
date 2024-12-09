@@ -24,6 +24,8 @@ class CommonWidgets {
       required Color color}) {
     return Text(
       text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: fontSize,
         fontFamily: "urbanist",

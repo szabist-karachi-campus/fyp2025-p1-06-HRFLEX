@@ -58,7 +58,6 @@ class CompanySigninViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       SharedPreferences _prefs = await SharedPreferences.getInstance();
-      bool hrAdded = _prefs.getBool('hrAdded') ?? false;
       await AuthRepository().companySignIn(email, password).then(
         (value) {
           if (value == true) {
@@ -103,7 +102,6 @@ class CompanySigninViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       SharedPreferences _prefs = await SharedPreferences.getInstance();
-      bool hrAdded = _prefs.getBool('hrAdded') ?? false;
       await GoogleAuth(
               googleSignIn: GoogleSignIn(
                   clientId:

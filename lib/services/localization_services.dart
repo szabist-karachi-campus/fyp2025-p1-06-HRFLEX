@@ -1,5 +1,7 @@
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/companyInfo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalizationServices {
@@ -8,6 +10,7 @@ class LocalizationServices {
     _prefs.setString('id', company.id);
     _prefs.setString("compName", company.Companyname);
     _prefs.setString("compEmail", company.email);
+    _prefs.setBool('isInitalSetup', company.isInitalSetup!);
   }
 
   Future<void> addEmployee(Empoloyee employee) async {
@@ -78,5 +81,43 @@ class LocalizationServices {
         role: role!);
 
     return employee;
+  }
+
+  Future<void> addCompanyInitalInfo(CompanyInfo companyInfo) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    _prefs.setString('CcompanyName', companyInfo.companyName);
+    _prefs.setString('Cindustry', companyInfo.industry);
+    _prefs.setString('CregisteredIn', companyInfo.registeredIn);
+    _prefs.setString('CstartingDate', companyInfo.startingDate.toString());
+  }
+
+  Future<void> removeCompanyInitalInfo() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    _prefs.remove('CcompanyName');
+    _prefs.remove('Cindustry');
+    _prefs.remove('CregisteredIn');
+    _prefs.remove('CstartingDate');
+  }
+
+  Future<void> addCompanyInfotoGlobal() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    String? companyName = _prefs.getString('CcompanyName');
+    if (companyName == null) {
+      return;
+    }
+    String? industry = _prefs.getString('Cindustry');
+    String? registeredIn = _prefs.getString('CregisteredIn');
+    String? startingDate = _prefs.getString('CstartingDate');
+
+    CompanyInfo companyInfo = CompanyInfo(
+        companyName: companyName,
+        industry: industry!,
+        startingDate: DateTime.parse(startingDate!),
+        registeredIn: registeredIn!);
+
+    GlobalizationCompany.companyInfo = companyInfo;
   }
 }

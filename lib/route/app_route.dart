@@ -72,12 +72,17 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());
 
       case "/location_detail":
-        return MaterialPageRoute(builder: (_) => const LocationDetailView());
+        Map<String, dynamic> message =
+            settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder: (_) =>
+              LocationDetailView(message['coordinates'], message['address']),
+        );
       case "/sift_add":
-        return createRouteFadeBackground(ShiftAddView());
+        return createRouteFadeBackground(const ShiftAddView());
 
       case "/SearchView":
-        return createRouteFadeBackground(SearchView());
+        return createRouteFadeBackground(const SearchView());
 
       case "/welcome_popUp":
         Map<String, dynamic> message =

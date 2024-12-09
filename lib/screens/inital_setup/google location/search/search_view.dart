@@ -78,9 +78,9 @@ class SearchView extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     viewModel.listOfLocation[index]![
-                                            'structured_formatting']
-                                            ['secondary_text']
-                                        .toString()),
+                                                'structured_formatting']
+                                            ['secondary_text'] ??
+                                        ""),
                               ),
                             );
                           },
