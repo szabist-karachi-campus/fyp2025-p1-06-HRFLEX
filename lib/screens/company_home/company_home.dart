@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
+import 'package:hrflex/screens/company_home/profile/profile_view.dart';
 
 class CompanyHome extends StatefulWidget {
   const CompanyHome({super.key});
@@ -20,10 +21,10 @@ class _CompanyHomeState extends State<CompanyHome> {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     List<Widget> _widgetOptions = <Widget>[
-      DashboardView(),
+      const DashboardView(),
       Container(),
       Container(),
-      Container(),
+      ProfileView(),
     ];
 
     return Scaffold(
