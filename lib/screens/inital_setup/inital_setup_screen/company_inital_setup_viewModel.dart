@@ -22,12 +22,12 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
   String designation = "HR Executive";
   bool? isLoading;
 
-  // CompanyInitalSetupViewmodel() {
-  //   if (kDebugMode) {
-  //     hrEmail.text = "m.shaheershahid12@gmail.com";
-  //     hrName.text = "Shaheer";
-  //   }
-  // }
+  CompanyInitalSetupViewmodel() {
+    if (kDebugMode) {
+      hrEmail.text = "m.shaheershahid12@gmail.com";
+      hrName.text = "Shaheer";
+    }
+  }
 
   List<String> genderOptions = ["Male", "Female"];
 
@@ -122,7 +122,7 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
         email: hrEmail,
         gender: gender,
         joinedAt: DateTime.now().toString(),
-        designation: "HR Manager",
+        designation: designation,
         department: "HR",
         company: companyName!,
         role: "hr",
@@ -135,7 +135,7 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
             notifyListeners();
             _prefs.setBool('hrAdded', true);
             Navigator.of(context)
-                .pushNamedAndRemoveUntil('/company_home', (_) => false);
+                .pushNamedAndRemoveUntil('/company_info', (_) => false);
           } else {
             isLoading = false;
             notifyListeners();
@@ -169,7 +169,4 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       notifyListeners();
     }
   }
-
-
-
 }

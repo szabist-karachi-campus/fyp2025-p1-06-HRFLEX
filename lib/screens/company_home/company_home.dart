@@ -13,8 +13,8 @@ class CompanyHome extends StatefulWidget {
 
 class _CompanyHomeState extends State<CompanyHome> {
   int selectedIndex = 0;
-  final iconList = ["home", "employee", "tasks", "msg"];
-  final titleList = ["Home", "Employees", "Tasks", "Message"];
+  final iconList = ["home", "employee", "msg", "prf"];
+  final titleList = ["Home", "Employees", "Message", "Profile"];
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,8 @@
 import 'dart:developer';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:hrflex/models/Shift.dart';
+import 'package:hrflex/models/Shifts.dart';
 import 'package:stacked/stacked.dart';
 
 class ShiftAddViewmodel extends BaseViewModel {
@@ -53,20 +54,30 @@ class ShiftAddViewmodel extends BaseViewModel {
     } else if (STRTime == null || ENDTime == null) {
       return "Please Enter break timing";
     } else {
-      final totolWorkingHours =
+      final totalWorkingHours =
           calculateTimeDifference(startTime: clockIN!, endTime: clockOUT!);
 
       final totalBreakTime =
           calculateTimeDifference(startTime: STRTime!, endTime: ENDTime!);
 
+      log(totalWorkingHours);
+
+      DateTime clock_In = DateTime(1970, 1, 1, clockIN!.hour, clockIN!.minute);
+      DateTime clock_Out =
+          DateTime(1970, 1, 1, clockOUT!.hour, clockOUT!.minute);
+      DateTime break_In = DateTime(1970, 1, 1, STRTime!.hour, STRTime!.minute);
+      DateTime break_Out = DateTime(1970, 1, 1, ENDTime!.hour, ENDTime!.minute);
+
+      log(clock_In.toString());
+
       shift = Shift(
-        shiftTitle.text,
-        clockIN!,
-        clockOUT!,
-        STRTime!,
-        ENDTime!,
-        totolWorkingHours,
-        totalBreakTime,
+        shiftTitle: shiftTitle.text,
+        startAt: clock_In,
+        endAt: clock_Out,
+        breakStartAt: break_In,
+        breakEndAt: break_Out,
+        totalWorkingHours: totalWorkingHours,
+        totalBreakTime: totalBreakTime,
       );
       return true;
     }

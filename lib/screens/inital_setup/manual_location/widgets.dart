@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/models/Shift.dart';
+import 'package:hrflex/models/Shifts.dart';
 
 class LocationDetailWidgets {
   Widget chip(double height, double width, int distance, bool isSelcted) {
@@ -62,7 +62,7 @@ class LocationDetailWidgets {
     return Container(
       height: height * 0.1,
       width: width,
-      margin: EdgeInsets.symmetric(vertical: height * 0.02),
+      margin: EdgeInsets.only(top: height * 0.02),
       decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -87,7 +87,7 @@ class LocationDetailWidgets {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonWidgets().text(
-                        text: shift.title,
+                        text: shift.shiftTitle,
                         fontSize: 14,
                         fontweight: FontWeight.w600,
                         color: Colors.black),
@@ -103,7 +103,7 @@ class LocationDetailWidgets {
               ),
               CommonWidgets().text(
                   text:
-                      "${shift.shiftStartTime.format(context)} - ${shift.shiftEndTime.format(context)}",
+                      "${TimeOfDay(hour: shift.startAt.hour, minute: shift.startAt.minute).format(context)} - ${TimeOfDay(hour: shift.endAt.hour, minute: shift.endAt.minute).format(context)}",
                   fontSize: 14,
                   fontweight: FontWeight.w500,
                   color: Colors.grey),
@@ -119,7 +119,7 @@ class LocationDetailWidgets {
                         color: Colors.black54),
                     CommonWidgets().text(
                         text:
-                            "${shift.breakStart.format(context)} - ${shift.breakEnd.format(context)}",
+                            "${TimeOfDay(hour: shift.breakStartAt.hour, minute: shift.breakStartAt.minute).format(context)} - ${TimeOfDay(hour: shift.breakEndAt.hour, minute: shift.breakEndAt.minute).format(context)}",
                         fontSize: 12,
                         fontweight: FontWeight.w600,
                         color: Colors.grey),

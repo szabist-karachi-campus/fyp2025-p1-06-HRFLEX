@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/models/coordinate.dart';
 import 'package:hrflex/screens/inital_setup/google%20location/google_location_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
@@ -36,6 +39,7 @@ class GoogleLocationView extends StatelessWidget {
                                 as LatLng;
 
                         viewModel.getAddress(getLocation);
+                        // ignore: use_build_context_synchronously
                         viewModel.cameraToPosition(context, getLocation);
                       },
                       icon: SvgPicture.asset(
@@ -44,7 +48,7 @@ class GoogleLocationView extends StatelessWidget {
                       )),
                 ),
               )),
-          body: Container(
+          body: SizedBox(
             height: height * 0.6,
             child: Stack(
               children: [
@@ -120,14 +124,15 @@ class GoogleLocationView extends StatelessWidget {
                         SvgPicture.asset(
                           "assets/svg/Location.svg",
                           height: height * 0.035,
+                          // ignore: deprecated_member_use
                           color: Colors.black,
                         ),
                         SizedBox(width: width * 0.01),
-                        Container(
+                        SizedBox(
                           width: width * 0.7,
                           child: viewModel.isLoading == true
                               ? Center(
-                                  child: Container(
+                                  child: SizedBox(
                                       height: height * 0.035,
                                       width: height * 0.035,
                                       child: CommonWidgets()
@@ -155,7 +160,15 @@ class GoogleLocationView extends StatelessWidget {
                     primaryLinear2,
                     Colors.white,
                     () {
-                      Navigator.pushNamed(context, "/location_detail");
+                      Coordinates coordinates = Coordinates(
+                          longitude: viewModel.currentLocation!.longitude,
+                          latitude: viewModel.currentLocation!.latitude);
+
+                      Navigator.pushNamed(context, "/location_detail",
+                          arguments: {
+                            'coordinates': coordinates,
+                            'address': viewModel.googleAddress
+                          });
                     },
                   ),
                 ],
@@ -165,9 +178,9 @@ class GoogleLocationView extends StatelessWidget {
           floatingActionButton: FloatingActionButton(
               backgroundColor: Colors.white,
               elevation: 3,
-              shape: CircleBorder(),
-              child:
-                  Icon(Icons.location_searching_rounded, color: primaryLinear2),
+              shape: const CircleBorder(),
+              child: const Icon(Icons.location_searching_rounded,
+                  color: primaryLinear2),
               onPressed: () {
                 viewModel.cameratoCurrentPostion(context);
                 viewModel.getAddress(viewModel.currentLocation!);

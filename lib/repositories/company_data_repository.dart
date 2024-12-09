@@ -1,0 +1,33 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:hrflex/models/Company_Intial_data.dart';
+import 'package:http/http.dart' as http;
+
+class CompanyDataRepository {
+  final String? _baseurl = dotenv.env['BASEURL'];
+
+  Future<dynamic> addCompanyInitalData(
+      CompanyInitalData companyInitalData) async {
+    var uri = Uri.parse("$_baseurl/company-inital-config");
+
+    final response = await http
+        .post(
+          uri,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(companyInitalData.toJson()),
+        )
+        .timeout(Duration(seconds: 15));
+
+
+    log(jsonEncode(companyInitalData.toJson()));
+
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      log("-----------------${response.body}");
+      return "Something went wrong";
+    }
+  }
+}

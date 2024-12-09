@@ -3,7 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/route/app_route.dart';
 
 Future<void> main() async {
-  // await dotenv.load(fileName: '.env');
+  await dotenv.load(fileName: '.env');
 
   // print(dotenv.env['GOOGLE_API_KEY']);
 

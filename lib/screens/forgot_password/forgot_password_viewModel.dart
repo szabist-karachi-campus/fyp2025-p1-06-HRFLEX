@@ -37,11 +37,41 @@ class ForgotPasswordViewmodel extends BaseViewModel {
     emailController.dispose();
   }
 
+  // void forgotFun(String email, BuildContext context) async {
+  //   try {
+  //     isLoading = true;
+  //     notifyListeners();
+  //     await AuthRepository().forgotPassword(email).then(
+  //       (value) {
+  //         if (value == true) {
+  //           isLoading = false;
+  //           notifyListeners();
+  //           Navigator.pushNamed(context, "/otp_verification",
+  //               arguments: {"message": email});
+  //         } else {
+  //           isLoading = false;
+  //           notifyListeners();
+  //           CommonWidgets().snackBar(value, context);
+  //         }
+  //       },
+  //     );
+  //   } on TimeoutException {
+  //     isLoading = false;
+  //     notifyListeners();
+  //     CommonWidgets().snackBar("Request Timeout", context);
+  //   } catch (e) {
+  //     log(e.toString());
+  //     isLoading = false;
+  //     notifyListeners();
+  //     CommonWidgets().snackBar("Something went wrong", context);
+  //   }
+  // }
+
   void forgotFun(String email, BuildContext context) async {
     try {
       isLoading = true;
       notifyListeners();
-      await AuthRepository().forgotPassword(email).then(
+      await AuthRepository().generateOtp(email).then(
         (value) {
           if (value == true) {
             isLoading = false;
