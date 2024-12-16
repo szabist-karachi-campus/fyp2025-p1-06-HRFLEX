@@ -19,9 +19,9 @@ class OverviewView extends StatelessWidget {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    boxShadow: [CommonWidgets().shadowBorder()],
-                    color: Colors.white,
-                  ),
+                      boxShadow: [CommonWidgets().shadowBorder()],
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8)),
                   margin: EdgeInsets.symmetric(
                       horizontal: width * 0.06, vertical: height * 0.02),
                   child: Column(
@@ -47,6 +47,7 @@ class OverviewView extends StatelessWidget {
                     horizontal: width * 0.06,
                   ),
                   decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
                       color: Colors.white,
                       boxShadow: [CommonWidgets().shadowBorder()]),
                   child: Column(
