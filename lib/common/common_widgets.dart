@@ -236,18 +236,10 @@ class CommonWidgets {
   }
 
   Widget appBarwithSuffix(
-      BuildContext context, String title, bool isLeading, Widget icon) {
+      BuildContext context, String title, Widget leadingIcon, Widget icon) {
     return AppBar(
       surfaceTintColor: Colors.white,
-      leading: isLeading == true
-          ? IconButton(
-              onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Colors.black,
-              ),
-            )
-          : Container(),
+      leading: leadingIcon,
       backgroundColor: Colors.white,
       title: Text(
         title,
@@ -440,6 +432,114 @@ class CommonWidgets {
       color: Colors.black,
       strokeCap: StrokeCap.round,
       strokeWidth: 2.5,
+    );
+  }
+
+  Widget genderSelectionWidget(
+      BuildContext context,
+      double height,
+      double width,
+      String gender,
+      Color maleGender,
+      Color femaleGender,
+      VoidCallback funMale,
+      VoidCallback funFemale) {
+    return Container(
+      height: height * 0.065,
+      width: width * 0.4,
+      decoration: BoxDecoration(
+          color: searchBar,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200)),
+      child: InkWell(
+        onTap: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (context) {
+              return InkWell(
+                onTap: funMale,
+                child: Container(
+                    width: double.infinity,
+                    height: height * 0.25,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(32)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Container(
+                          height: 160,
+                          width: 130,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: maleGender)),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              SvgPicture.asset(
+                                "assets/svg/male.svg",
+                                height: 120,
+                                color: maleGender,
+                              ),
+                              CommonWidgets().text(
+                                text: "Male",
+                                fontSize: 16,
+                                fontweight: FontWeight.w700,
+                                color: maleGender,
+                              )
+                            ],
+                          ),
+                        ),
+                        InkWell(
+                          onTap: funFemale,
+                          child: Container(
+                            height: 160,
+                            width: 130,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: femaleGender)),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                SvgPicture.asset(
+                                  "assets/svg/female.svg",
+                                  height: 110,
+                                  color: femaleGender,
+                                ),
+                                CommonWidgets().text(
+                                  text: "Female",
+                                  fontSize: 16,
+                                  fontweight: FontWeight.w700,
+                                  color: femaleGender,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    )),
+              );
+            },
+          );
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: Text(gender,
+                  style: const TextStyle(
+                      fontFamily: "Urbanist",
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+              child: SvgPicture.asset("assets/svg/arrow_down.svg"),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

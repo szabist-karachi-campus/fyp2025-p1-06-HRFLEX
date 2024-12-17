@@ -146,7 +146,7 @@ class CompanyInfoView extends StatelessWidget {
                             padding: const EdgeInsets.only(left: 20),
                             child: Text(
                                 viewModel.startingDate == null
-                                    ? "Company tarting date"
+                                    ? "Company starting date"
                                     : viewModel.startingDate.toString(),
                                 style: const TextStyle(
                                     fontFamily: "Urbanist",

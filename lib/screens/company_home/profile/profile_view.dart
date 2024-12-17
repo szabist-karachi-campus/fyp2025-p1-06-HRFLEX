@@ -7,6 +7,7 @@ import 'package:hrflex/screens/company_home/profile/overview/overview_view.dart'
 import 'package:hrflex/screens/company_home/profile/profileTab/profileTab_view.dart';
 import 'package:hrflex/screens/company_home/profile/profile_viewModel.dart';
 import 'package:hrflex/screens/company_home/profile/widget/widget.dart';
+import 'package:hrflex/screens/edit_profile/edit_profile_view.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfileView extends StatelessWidget {
@@ -24,7 +25,34 @@ class ProfileView extends StatelessWidget {
           backgroundColor: Colors.white,
           appBar: PreferredSize(
               preferredSize: Size(width, appBatHeight),
-              child: CommonWidgets().titleAppBar(context, "Profile")),
+              child: CommonWidgets().appBarwithSuffix(
+                context,
+                "Profile",
+                IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+                IconButton(
+                    onPressed: () {
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        builder: (context) {
+                          return Container(
+                            height: height - appBatHeight,
+                            width: width,
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(24),
+                                    topRight: Radius.circular(24))),
+                            child: EditProfileView(),
+                          );
+                        },
+                      );
+                    },
+                    icon: Icon(
+                      Icons.edit,
+                      color: primaryLinear2,
+                    )),
+              )),
           body: DefaultTabController(
             length: 3,
             child: Column(
@@ -35,7 +63,7 @@ class ProfileView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Container(
-                        height: height * 0.14,
+                        height: height * 0.1,
                         decoration: BoxDecoration(
                           color: Colors.grey.shade300,
                           shape: BoxShape.circle,
@@ -60,7 +88,7 @@ class ProfileView extends StatelessWidget {
                             fontweight: FontWeight.w600,
                             color: Colors.black),
                       ),
-                      TabBar(
+                      const TabBar(
                         labelColor: primaryLinear2,
                         tabs: [
                           Tab(text: "Overview"),
