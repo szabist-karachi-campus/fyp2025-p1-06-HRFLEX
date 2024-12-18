@@ -35,6 +35,25 @@ class CommonWidgets {
     );
   }
 
+  Widget italicText(
+      {required text,
+      required double fontSize,
+      required FontWeight fontweight,
+      required Color color}) {
+    return Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontStyle: FontStyle.italic,
+        fontSize: fontSize,
+        fontFamily: "urbanist",
+        fontWeight: fontweight,
+        color: color,
+      ),
+    );
+  }
+
   Widget PrimaryButton(
     double height,
     double width,
