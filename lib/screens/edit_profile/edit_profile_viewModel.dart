@@ -52,15 +52,9 @@ class EditProfileViewmodel extends BaseViewModel {
   Future<File?> _cropImage(File imageFile) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: imageFile.path,
-      // aspectRatio: CropAspectRatio(ratioX: ratioX, ratioY: ratioY)
-      // aspectRatioPresets: [
-      //   CropAspectRatioPreset.square,
-      //   CropAspectRatioPreset.ratio4x3,
-      //   CropAspectRatioPreset.original,
-      //   CropAspectRatioPreset.ratio16x9,
-      // ],
       uiSettings: [
         AndroidUiSettings(
+          cropStyle: CropStyle.circle,
           toolbarTitle: 'Crop',
           toolbarColor: Colors.blue,
           toolbarWidgetColor: Colors.white,
@@ -70,6 +64,8 @@ class EditProfileViewmodel extends BaseViewModel {
         ),
         IOSUiSettings(
           title: 'Crop',
+          aspectRatioLockEnabled: true,
+          hidesNavigationBar: true,
         ),
       ],
     );

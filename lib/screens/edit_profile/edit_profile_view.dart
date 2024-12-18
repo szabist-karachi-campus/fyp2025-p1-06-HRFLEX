@@ -61,54 +61,78 @@ class EditProfileView extends StatelessWidget {
                 ),
                 Column(
                   children: [
-                    Stack(
-                      children: [
-                        Container(
-                          height: height * 0.14,
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                blurRadius: 6,
-                                color: Colors.grey.shade200,
-                                offset: const Offset(1, 1),
-                                spreadRadius: 1,
-                              ),
-                            ],
-                          ),
-                          child: viewModel.image == null
-                              ? SvgPicture.asset(
-                                  "assets/svg/profileImg.svg",
-                                )
-                              : Image.file(
-                                  viewModel.image!,
-                                  fit: BoxFit.contain,
+                    Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: height * 0.14,
+                        child: Stack(
+                          children: [
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Container(
+                                  height: height * 0.14,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        blurRadius: 6,
+                                        color: Colors.grey.shade200,
+                                        offset: const Offset(1, 1),
+                                        spreadRadius: 1,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                        ),
-                        Positioned(
-                          bottom: 5,
-                          right: 1,
-                          child: Container(
-                            height: height * 0.035,
-                            width: height * 0.035,
-                            decoration: BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                                boxShadow: [CommonWidgets().shadowBorder()]),
-                            child: Center(
-                              child: InkWell(
-                                onTap: () => viewModel.pickImage(),
-                                child: const Icon(
-                                  Icons.camera_alt,
-                                  color: primaryLinear1,
-                                  size: 20,
-                                ),
-                              ),
+                                viewModel.image == null
+                                    ? SvgPicture.asset(
+                                        "assets/svg/profileImg.svg",
+                                      )
+                                    : Container(
+                                        height: height * 0.14,
+                                        width: height *
+                                            0.14, // Ensure the container is square
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey,
+                                          shape: BoxShape
+                                              .circle, // Makes the container circular
+                                        ),
+                                        clipBehavior: Clip
+                                            .antiAlias, // Clip the child widget to the container shape
+                                        child: Image.file(
+                                          viewModel.image!,
+                                          fit: BoxFit
+                                              .cover, // Ensures the image covers the circular area
+                                        ),
+                                      ),
+                              ],
                             ),
-                          ),
-                        )
-                      ],
+                            Positioned(
+                              bottom: 1,
+                              right: 1,
+                              child: Container(
+                                height: height * 0.035,
+                                width: height * 0.035,
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      CommonWidgets().shadowBorder()
+                                    ]),
+                                child: InkWell(
+                                  onTap: () => viewModel.pickImage(),
+                                  child: const Icon(
+                                    Icons.camera_alt,
+                                    color: primaryLinear1,
+                                    size: 20,
+                                  ),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
                     ),
                     SizedBox(height: height * 0.02),
                     CommonWidgets().Input(
@@ -197,7 +221,57 @@ class EditProfileView extends StatelessWidget {
                           )
                         ],
                       ),
-                    )
+                    ),
+                    SizedBox(height: height * 0.02),
+                    CommonWidgets().Input(
+                        icon: "",
+                        height: height,
+                        width: width,
+                        fun: (p0) {},
+                        controller: TextEditingController(),
+                        hintText: "Job Title",
+                        keyboardType: TextInputType.name,
+                        verticalPadding: height * 0.02),
+                    SizedBox(height: height * 0.02),
+                    CommonWidgets().Input(
+                        icon: "",
+                        height: height,
+                        width: width,
+                        fun: (p0) {},
+                        controller: TextEditingController(),
+                        hintText: "Job Description",
+                        keyboardType: TextInputType.name,
+                        verticalPadding: height * 0.02),
+                    SizedBox(height: height * 0.02),
+                    Divider(),
+                    SizedBox(height: height * 0.02),
+                    EditProfileWidget().addWidget(
+                      height,
+                      width,
+                      "Experince",
+                      () {},
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Divider(),
+                    SizedBox(height: height * 0.02),
+                    EditProfileWidget().addWidget(
+                      height,
+                      width,
+                      "Education",
+                      () {},
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Divider(),
+                    SizedBox(height: height * 0.02),
+                    EditProfileWidget().addWidget(
+                      height,
+                      width,
+                      "Cerificates",
+                      () {},
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Divider(),
+                    SizedBox(height: height * 0.02),
                   ],
                 )
               ],

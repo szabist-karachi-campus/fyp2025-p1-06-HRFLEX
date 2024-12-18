@@ -97,4 +97,26 @@ class EditProfileWidget {
       ),
     );
   }
+
+  Widget addWidget(
+      double height, double width, String name, VoidCallback addFun) {
+    return InkWell(
+      onTap: addFun,
+      child: Container(
+        height: height * 0.05,
+        width: width,
+        margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+        decoration: BoxDecoration(
+            border: Border.all(color: primaryLinear1),
+            borderRadius: BorderRadius.all(Radius.circular(12))),
+        child: Center(
+          child: CommonWidgets().italicText(
+              text: "Add $name",
+              fontSize: 16,
+              fontweight: FontWeight.w500,
+              color: primaryLinear2),
+        ),
+      ),
+    );
+  }
 }
