@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/PopScreens/stateFul_popUp/stateful_popup_view.dart';
 
 class EditProfileWidget {
-  Widget editSkillChip(
-      double width, double height, String skill, VoidCallback deleteChipFun) {
+  Widget editSkillChip(BuildContext context, double width, double height,
+      String skill, VoidCallback deleteChipFun, Widget skillAddWidget) {
     return Container(
       child: Stack(
         children: [
@@ -26,6 +28,14 @@ class EditProfileWidget {
                     ? Container(
                         width: 55,
                         child: InkWell(
+                          onTap: () {
+                            Navigator.of(context).push(
+                                createRouteFadeBackground(StatefulPopupView(
+                              height: height * 0.4,
+                              width: width,
+                              body: skillAddWidget,
+                            )));
+                          },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -117,6 +127,35 @@ class EditProfileWidget {
               color: primaryLinear2),
         ),
       ),
+    );
+  }
+
+  Widget skillAdd(double height, double width) {
+    return Column(
+      children: [
+        SizedBox(height: height * 0.02),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+          child: CommonWidgets().Input(
+              icon: "",
+              height: height,
+              width: width,
+              fun: (p0) {},
+              controller: TextEditingController(),
+              hintText: "Skills i.e Devops Engineer",
+              keyboardType: TextInputType.name,
+              verticalPadding: height * 0.02),
+        ),
+        CommonWidgets().PrimaryButton(
+          height * 0.05,
+          width,
+          "Add Skill",
+          primaryLinear2,
+          Colors.white,
+          () {},
+        ),
+        SizedBox(height: height * 0.02),
+      ],
     );
   }
 }

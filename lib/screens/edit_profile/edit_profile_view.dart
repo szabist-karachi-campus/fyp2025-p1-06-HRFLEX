@@ -213,10 +213,12 @@ class EditProfileView extends StatelessWidget {
                             viewModel.skills.length,
                             (index) {
                               return EditProfileWidget().editSkillChip(
+                                  context,
                                   width,
                                   height,
                                   viewModel.skills[index],
-                                  () => viewModel.removeSkills(index));
+                                  () => viewModel.removeSkills(index),
+                                  EditProfileWidget().skillAdd(height, width));
                             },
                           )
                         ],

@@ -5,7 +5,7 @@ import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/screens/company_home/profile/experience/experince_view.dart';
 import 'package:hrflex/screens/company_home/profile/overview/overview_view.dart';
 import 'package:hrflex/screens/company_home/profile/profileTab/profileTab_view.dart';
-import 'package:hrflex/screens/company_home/profile/profile_viewModel.dart';
+import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:hrflex/screens/company_home/profile/widget/widget.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_view.dart';
 import 'package:stacked/stacked.dart';
@@ -28,7 +28,8 @@ class ProfileView extends StatelessWidget {
               child: CommonWidgets().appBarwithSuffix(
                 context,
                 "Profile",
-                IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+                IconButton(
+                    onPressed: () {}, icon: const Icon(Icons.arrow_back)),
                 IconButton(
                     onPressed: () {
                       showModalBottomSheet(
@@ -38,7 +39,7 @@ class ProfileView extends StatelessWidget {
                           return Container(
                             height: height - appBatHeight,
                             width: width,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.only(
                                     topLeft: Radius.circular(24),
@@ -48,7 +49,7 @@ class ProfileView extends StatelessWidget {
                         },
                       );
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.edit,
                       color: primaryLinear2,
                     )),
@@ -99,7 +100,7 @@ class ProfileView extends StatelessWidget {
                     ],
                   ),
                 ),
-                Flexible(
+                const Flexible(
                   child: TabBarView(
                     children: [
                       // overview tab

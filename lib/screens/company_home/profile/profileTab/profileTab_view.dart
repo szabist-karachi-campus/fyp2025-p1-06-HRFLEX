@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/screens/company_home/profile/profile_viewModel.dart';
+import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfiletabView extends StatelessWidget {
