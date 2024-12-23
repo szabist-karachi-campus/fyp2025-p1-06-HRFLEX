@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/route/fade_transition.dart';
-import 'package:hrflex/screens/PopScreens/stateFul_popUp/stateful_popup_view.dart';
+import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
 
 class EditProfileWidget {
   Widget editSkillChip(BuildContext context, double width, double height,
@@ -29,12 +29,18 @@ class EditProfileWidget {
                         width: 55,
                         child: InkWell(
                           onTap: () {
-                            Navigator.of(context).push(
-                                createRouteFadeBackground(StatefulPopupView(
-                              height: height * 0.4,
-                              width: width,
-                              body: skillAddWidget,
-                            )));
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return skillAddWidget;
+                              },
+                            );
+                            //   Navigator.of(context).push(
+                            //       createRouteFadeBackground(StatefulPopupView(
+                            //     height: height * 0.25,
+                            //     width: width,
+                            //     body: skillAddWidget,
+                            //   )));
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -76,7 +82,7 @@ class EditProfileWidget {
   }
 
   Widget dateWidget(BuildContext context, double height, double width,
-      String? startingdate, VoidCallback selectDateFun) {
+      String title, String? startingdate, VoidCallback selectDateFun) {
     return Container(
       height: height * 0.07,
       width: width * 0.4,
@@ -92,7 +98,7 @@ class EditProfileWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 20),
-              child: Text(startingdate == null ? "Birthday" : startingdate,
+              child: Text(startingdate == null ? title : startingdate,
                   style: const TextStyle(
                       fontFamily: "Urbanist",
                       fontSize: 14,
@@ -130,7 +136,8 @@ class EditProfileWidget {
     );
   }
 
-  Widget skillAdd(double height, double width) {
+  Widget skillAdd(double height, double width,
+      TextEditingController skillController, VoidCallback skillAddFun) {
     return Column(
       children: [
         SizedBox(height: height * 0.02),
@@ -141,18 +148,19 @@ class EditProfileWidget {
               height: height,
               width: width,
               fun: (p0) {},
-              controller: TextEditingController(),
+              controller: skillController,
               hintText: "Skills i.e Devops Engineer",
               keyboardType: TextInputType.name,
               verticalPadding: height * 0.02),
         ),
+        Spacer(),
         CommonWidgets().PrimaryButton(
           height * 0.05,
           width,
           "Add Skill",
           primaryLinear2,
           Colors.white,
-          () {},
+          skillAddFun,
         ),
         SizedBox(height: height * 0.02),
       ],

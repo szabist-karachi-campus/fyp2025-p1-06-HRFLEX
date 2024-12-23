@@ -9,10 +9,16 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class EditProfileViewmodel extends BaseViewModel {
-  String? startingDate;
+  String? birthday;
   String gender = "male";
   File? image;
   final imagePicker = ImagePicker();
+  TextEditingController skillController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
+  TextEditingController jobTitleController = TextEditingController();
+  TextEditingController jobDescriptionController = TextEditingController();
 
   List<String> skills = [
     'CSS',
@@ -27,7 +33,13 @@ class EditProfileViewmodel extends BaseViewModel {
     ""
   ];
 
-  Future<void> selectDate(BuildContext context) async {
+  void removeSkills(int index) {
+    log(skills[index]);
+    skills.removeAt(index);
+    notifyListeners();
+  }
+
+  Future<void> selectBirthDateDate(BuildContext context) async {
     DateTime? _picketDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
@@ -36,16 +48,10 @@ class EditProfileViewmodel extends BaseViewModel {
     );
     if (_picketDate != null) {
       var format = DateFormat("dd-MM-yyyy");
-      startingDate = format.format(_picketDate);
+      birthday = format.format(_picketDate);
       notifyListeners();
     }
     ;
-  }
-
-  void removeSkills(int index) {
-    log(skills[index]);
-    skills.removeAt(index);
-    notifyListeners();
   }
 
   // Function to crop the image
@@ -87,5 +93,11 @@ class EditProfileViewmodel extends BaseViewModel {
         notifyListeners();
       }
     }
+  }
+
+  void addskillFun(BuildContext context) {
+    skills.insert(0, skillController.text);
+    Navigator.pop(context);
+    notifyListeners();
   }
 }

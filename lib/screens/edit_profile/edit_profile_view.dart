@@ -1,10 +1,9 @@
-import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_viewModel.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_widget.dart';
 import 'package:stacked/stacked.dart';
@@ -61,6 +60,7 @@ class EditProfileView extends StatelessWidget {
                 ),
                 Column(
                   children: [
+                    // Profile image
                     Align(
                       alignment: Alignment.center,
                       child: Container(
@@ -135,26 +135,32 @@ class EditProfileView extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: height * 0.02),
+
+                    //Name edit
                     CommonWidgets().Input(
                         icon: "",
                         height: height,
                         width: width,
                         fun: (p0) {},
-                        controller: TextEditingController(),
+                        controller: viewModel.nameController,
                         hintText: "Name",
                         keyboardType: TextInputType.name,
                         verticalPadding: height * 0.02),
                     SizedBox(height: height * 0.02),
+
+                    // Phone Number
                     CommonWidgets().Input(
                         icon: "",
                         height: height,
                         width: width,
                         fun: (p0) {},
-                        controller: TextEditingController(),
+                        controller: viewModel.phoneController,
                         hintText: "Phone",
                         keyboardType: TextInputType.phone,
                         verticalPadding: height * 0.02),
                     SizedBox(height: height * 0.02),
+
+                    // birthday and gender
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                       child: Row(
@@ -165,8 +171,9 @@ class EditProfileView extends StatelessWidget {
                             context,
                             height,
                             width,
-                            viewModel.startingDate,
-                            () => viewModel.selectDate(context),
+                            "Birthday",
+                            viewModel.birthday,
+                            () => viewModel.selectBirthDateDate(context),
                           ),
                           // Gender
                           CommonWidgets().genderSelectionWidget(
@@ -195,16 +202,20 @@ class EditProfileView extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: height * 0.02),
+
+                    //  address
                     CommonWidgets().Input(
                         icon: "",
                         height: height,
                         width: width,
                         fun: (p0) {},
-                        controller: TextEditingController(),
+                        controller: viewModel.addressController,
                         hintText: "Address",
                         keyboardType: TextInputType.streetAddress,
                         verticalPadding: height * 0.02),
                     SizedBox(height: height * 0.02),
+
+                    // skills
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: width * 0.04),
                       child: Wrap(
@@ -218,41 +229,63 @@ class EditProfileView extends StatelessWidget {
                                   height,
                                   viewModel.skills[index],
                                   () => viewModel.removeSkills(index),
-                                  EditProfileWidget().skillAdd(height, width));
+                                  EditProfileWidget().skillAdd(
+                                    height,
+                                    width,
+                                    viewModel.skillController,
+                                    () {
+                                      if (viewModel.skillController.text ==
+                                          "") {
+                                        return;
+                                      } else {
+                                        viewModel.addskillFun(context);
+                                      }
+                                    },
+                                  ));
                             },
                           )
                         ],
                       ),
                     ),
                     SizedBox(height: height * 0.02),
+
+                    // Job Title
                     CommonWidgets().Input(
                         icon: "",
                         height: height,
                         width: width,
                         fun: (p0) {},
-                        controller: TextEditingController(),
+                        controller: viewModel.jobTitleController,
                         hintText: "Job Title",
                         keyboardType: TextInputType.name,
                         verticalPadding: height * 0.02),
                     SizedBox(height: height * 0.02),
+
+                    // Job description
                     CommonWidgets().Input(
                         icon: "",
                         height: height,
                         width: width,
                         fun: (p0) {},
-                        controller: TextEditingController(),
+                        controller: viewModel.jobDescriptionController,
                         hintText: "Job Description",
                         keyboardType: TextInputType.name,
                         verticalPadding: height * 0.02),
                     SizedBox(height: height * 0.02),
+
+                    // add experince
                     Divider(),
                     SizedBox(height: height * 0.02),
                     EditProfileWidget().addWidget(
                       height,
                       width,
                       "Experince",
-                      () {},
+                      () {
+                        Navigator.of(context).push(
+                            createRouteFadeBackground(StatefulPopupView()));
+                      },
                     ),
+
                     SizedBox(height: height * 0.02),
                     Divider(),
                     SizedBox(height: height * 0.02),
