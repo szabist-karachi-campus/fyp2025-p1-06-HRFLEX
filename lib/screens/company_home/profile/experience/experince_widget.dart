@@ -76,9 +76,9 @@ class ExperinceWidget {
             ],
           ),
         ),
-        Divider(
-          color: Colors.grey.shade300,
-        )
+        // Divider(
+        //   color: Colors.grey.shade300,
+        // )
       ],
     );
   }

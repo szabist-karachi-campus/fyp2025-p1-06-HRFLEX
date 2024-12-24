@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
+import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/add_employee/add_employee_view.dart';
@@ -83,6 +85,10 @@ class AppRoute {
         );
       case "/sift_add":
         return createRouteFadeBackground(const ShiftAddView());
+      case "/experince_popUp":
+        return createRouteFadeBackground(ExperiencePopupView());
+      case "/education_popUp":
+        return createRouteFadeBackground(const EducationPopupView());
 
       case "/SearchView":
         return createRouteFadeBackground(const SearchView());

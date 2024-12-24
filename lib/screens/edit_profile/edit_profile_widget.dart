@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/route/fade_transition.dart';
-import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
+import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
 
 class EditProfileWidget {
   Widget editSkillChip(BuildContext context, double width, double height,
@@ -94,20 +94,14 @@ class EditProfileWidget {
         borderRadius: BorderRadius.circular(16),
         onTap: selectDateFun,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 20),
-              child: Text(startingdate == null ? title : startingdate,
-                  style: const TextStyle(
-                      fontFamily: "Urbanist",
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600)),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-              child: SvgPicture.asset("assets/svg/calender.svg"),
-            ),
+            Text(startingdate == null ? title : startingdate,
+                style: const TextStyle(
+                    fontFamily: "Urbanist",
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
+            SvgPicture.asset("assets/svg/calender.svg"),
           ],
         ),
       ),

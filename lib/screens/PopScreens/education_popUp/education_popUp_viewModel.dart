@@ -2,21 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
-class StatefulPopupViewmodel extends BaseViewModel {
-  String? jobStartingDate;
-  String? jobEndDate;
-  String selectedJobType = "Full-Time";
-
-  List<String> jobType = [
-    'Full-time',
-    'Part-time',
-    'Self-employed',
-    'Freelance',
-    'Contrace',
-    'Internship',
-    'Apprenticeship',
-    'Seasonal'
-  ];
+class EducationPopupViewmodel extends BaseViewModel {
+  String? EduStartingDate;
+  String? EduEndDate;
 
   Future<void> selectJobStartingDate(BuildContext context) async {
     DateTime? _picketDate = await showDatePicker(
@@ -27,7 +15,7 @@ class StatefulPopupViewmodel extends BaseViewModel {
     );
     if (_picketDate != null) {
       var format = DateFormat("dd-MM-yyyy");
-      jobStartingDate = format.format(_picketDate);
+      EduStartingDate = format.format(_picketDate);
       notifyListeners();
     }
     ;
@@ -42,7 +30,7 @@ class StatefulPopupViewmodel extends BaseViewModel {
     );
     if (_picketDate != null) {
       var format = DateFormat("dd-MM-yyyy");
-      jobEndDate = format.format(_picketDate);
+      EduEndDate = format.format(_picketDate);
       notifyListeners();
     }
     ;
