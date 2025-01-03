@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/screens/company_home/profile/profile_viewModel.dart';
+import 'package:hrflex/models/profile_all.dart';
+import 'package:hrflex/screens/company_home/profile/profileTab/profileTab_viewModel.dart';
+import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfiletabView extends StatelessWidget {
-  const ProfiletabView({super.key});
+  ProfileAll profileAll;
+  ProfiletabView({super.key, required this.profileAll});
 
   @override
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
-      viewModelBuilder: () => ProfileViewmodel(),
+      viewModelBuilder: () => ProfiletabViewmodel(profileAll),
       builder: (context, viewModel, child) {
         return SingleChildScrollView(
           child: Container(
@@ -38,12 +41,12 @@ class ProfiletabView extends StatelessWidget {
                           color: Colors.black),
                       Spacer(),
                       CommonWidgets().text(
-                          text: "Junior Flutter Developer",
+                          text: viewModel.profileAll?.profile.jobTitle ?? "",
                           fontSize: height * 0.022,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
                       CommonWidgets().text(
-                          text: "Joined 20 - Jan - 2022",
+                          text: viewModel.joinedAt ?? "",
                           fontSize: height * 0.013,
                           fontweight: FontWeight.w500,
                           color: Colors.grey),
@@ -62,13 +65,13 @@ class ProfiletabView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CommonWidgets().text(
+                      CommonWidgets().text( 
                           text: "Job Description:",
                           fontSize: height * 0.02,
                           fontweight: FontWeight.w500,
                           color: Colors.black),
                       Text(
-                        "Will work on different project as a Frontend developer ",
+                        viewModel.profileAll!.profile.jobDescription ?? "",
                         style: TextStyle(
                             fontSize: height * 0.02,
                             fontFamily: "urbanist",

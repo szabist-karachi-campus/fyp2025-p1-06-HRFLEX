@@ -46,7 +46,7 @@ class SplashScreenViewmodel extends BaseViewModel {
             await LocalizationServices().getEmployee();
         if (role == "hr") {
           Navigator.pushNamedAndRemoveUntil(
-              context, '/hr_home', (route) => false);
+              context, '/employee', (route) => false);
         } else if (role == "employee") {
           Navigator.pushNamedAndRemoveUntil(
               context, '/employee_home', (route) => false);

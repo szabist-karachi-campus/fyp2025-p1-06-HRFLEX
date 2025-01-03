@@ -16,12 +16,12 @@ class EmployeeSigninViewmodel extends BaseViewModel {
 
   bool password_visiblity = true;
 
-  // EmployeeSigninViewmodel() {
-  //   if (kDebugMode) {
-  //     emailController.text = "shaheerprojectsflutter@gmail.com";
-  //     passwordController.text = "axi5hcun";
-  //   }
-  // }
+  EmployeeSigninViewmodel() {
+    if (kDebugMode) {
+      emailController.text = "m.shaheershahid12@gmail.com";
+      passwordController.text = "zv0q7d6d";
+    }
+  }
 
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
@@ -68,8 +68,10 @@ class EmployeeSigninViewmodel extends BaseViewModel {
             if (value[1] == "hr") {
               isLoading = false;
               notifyListeners();
+              // Navigator.of(context)
+              //     .pushNamedAndRemoveUntil('/hr_home', (_) => false);
               Navigator.of(context)
-                  .pushNamedAndRemoveUntil('/hr_home', (_) => false);
+                  .pushNamedAndRemoveUntil('/employee', (_) => false);
             } else if (value[1] == "employee") {
               Navigator.of(context)
                   .pushNamedAndRemoveUntil('/employee_home', (_) => false);

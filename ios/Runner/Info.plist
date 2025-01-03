@@ -50,5 +50,9 @@
 	<string>We need your location to provide a better service.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>We need your location to provide a better service.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick an image from gallery</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Pick an image from Camera</string>
 </dict>
 </plist>

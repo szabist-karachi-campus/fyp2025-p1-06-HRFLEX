@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
-import 'package:hrflex/screens/company_home/profile/profile_view.dart';
+import 'package:hrflex/screens/employee/profile/profile_view.dart';
 
 class CompanyHome extends StatefulWidget {
   const CompanyHome({super.key});
@@ -28,6 +28,7 @@ class _CompanyHomeState extends State<CompanyHome> {
     ];
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: _widgetOptions.elementAt(selectedIndex),
       bottomNavigationBar: AnimatedBottomNavigationBar.builder(
         itemCount: 4,

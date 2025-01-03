@@ -29,7 +29,12 @@ class GoogleLocationView extends StatelessWidget {
               child: CommonWidgets().appBarwithSuffix(
                 context,
                 "Add New Location",
-                true,
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: Icon(Icons.arrow_back),
+                ),
                 Container(
                   padding: EdgeInsets.only(right: width * 0.06),
                   child: IconButton(

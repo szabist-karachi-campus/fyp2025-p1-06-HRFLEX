@@ -117,7 +117,9 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       String? companyName = _prefs.getString("compName");
+      String? company_id = _prefs.getString("company_id");
       final hr = Empoloyee(
+        id: "null",
         employeeName: hrName,
         email: hrEmail,
         gender: gender,
@@ -125,6 +127,7 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
         designation: designation,
         department: "HR",
         company: companyName!,
+        company_id: company_id!,
         role: "hr",
       );
 

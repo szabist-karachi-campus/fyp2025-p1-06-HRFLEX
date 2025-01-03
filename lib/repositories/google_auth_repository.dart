@@ -39,6 +39,7 @@ class GoogleAuth {
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
           log(response.body.toString());
+          log(company.id);
           _prefs.setBool('Companylogined', true);
 
           return true;

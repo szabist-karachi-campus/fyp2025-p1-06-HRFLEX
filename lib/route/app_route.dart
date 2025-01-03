@@ -3,10 +3,14 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
+import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
+import 'package:hrflex/screens/PopScreens/skill_popUp/skill_popUp_view.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/add_employee/add_employee_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
+import 'package:hrflex/screens/employee/employee.dart';
 import 'package:hrflex/screens/inital_setup/add_location/add_location_view.dart';
 import 'package:hrflex/screens/inital_setup/company_info_screen/company_info_view.dart';
 import 'package:hrflex/screens/inital_setup/google%20location/google_location_view.dart';
@@ -70,6 +74,8 @@ class AppRoute {
 
       case "/google_location":
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());
+      case "/employee":
+        return MaterialPageRoute(builder: (_) => const Employee());
 
       case "/location_detail":
         Map<String, dynamic> message =
@@ -80,6 +86,12 @@ class AppRoute {
         );
       case "/sift_add":
         return createRouteFadeBackground(const ShiftAddView());
+      case "/experince_popUp":
+        return createRouteFadeBackground(ExperiencePopupView());
+      case "/education_popUp":
+        return createRouteFadeBackground(const EducationPopupView());
+      case "/skill_popUp":
+        return createRouteFadeBackground(const SkillPopupView());
 
       case "/SearchView":
         return createRouteFadeBackground(const SearchView());
