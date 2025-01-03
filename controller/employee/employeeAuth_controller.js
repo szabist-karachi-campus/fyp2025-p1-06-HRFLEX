@@ -3,11 +3,13 @@ const nodemailer = require("nodemailer");
 const dotenv = require("dotenv");
 const Company = require("../../models/company");
 const transporter = require("../../config/nodemailer");
+const empprofile = require("../../models/profile");
 
 dotenv.config();
 
 const Employee = require("../../models/employee");
 const e = require("express");
+const empProfile = require('../../models/profile');
 
 
 const employeePasswordtoEmail = async (employeeName, email, password, designation, company) => {
@@ -52,10 +54,10 @@ HRFlex Support Team`
 module.exports.employeeCreate = async (req, res) => {
     try {
 
-        const { employeeName, email, gender, joinedAt, designation, department, company, role } = req.body;
+        const { employeeName, email, gender, joinedAt, designation, department, company, company_id, role } = req.body;
 
         const isEmployeeExist = await Employee.findOne({ email });
-        const isOwnerExist = await Company.findOne({ email });
+        const isOwnerExist = await Company.findOne({ company_id });
 
         if (isEmployeeExist || isOwnerExist) {
             return res.status(400).json({ error_msg: "User already exist" });
@@ -73,13 +75,33 @@ module.exports.employeeCreate = async (req, res) => {
                 designation: designation,
                 department: department,
                 company: company,
+                company_id: company_id,
                 role: role
             });
 
             created = await newEmployee.save();
+            const empProfile = empprofile({
+                "profile": {
+                    "job_title": designation,
+                    "joining_date": joinedAt,
+                },
+                "overview": {
+                    "employee_id": created._id,
+                    "name": employeeName,
+                    "email": email,
+                    "gender": gender,
+                },
+            });
 
-            res.status(200).json({ msg: "Employee Created" });
-            employeePasswordtoEmail(employeeName, email, generatePassword, designation, company);
+            const empProfileCreated = await empProfile.save();
+
+            if (created && empProfileCreated) {
+
+
+                employeePasswordtoEmail(employeeName, email, generatePassword, designation, company);
+                res.status(200).json({ msg: "Employee Created" });
+            }
+
 
         }
 
@@ -105,7 +127,9 @@ module.exports.employeeSignIn = async (req, res) => {
             return res.status(401).json({ error: "wrong credentials" });
         }
 
-        res.status(200).json({ success: "loged In", data: employee });
+        const emppprofile = await empProfile.findOne({ "overview.employee_id": employee._id });
+
+        res.status(200).json({ success: "loged In", employee: employee, empProfile: emppprofile });
 
     } catch (error) {
 

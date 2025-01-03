@@ -5,12 +5,13 @@ const cors = require("cors")
 
 const authRouter = require("./routes/emailAuth");
 const company = require("./routes/company");
+const employee = require("./routes/employee");
 
 
 const PORT = process.env.PORT;
 
-app.set('view engine','ejs');
-app.set('views','./views');
+app.set('view engine', 'ejs');
+app.set('views', './views');
 
 
 // middleware 
@@ -20,8 +21,10 @@ app.use(express.urlencoded({
 }));
 app.use(cors());
 
+app.use(employee);
 app.use(authRouter);
 app.use(company);
+
 
 
 const DB = "mongodb+srv://shaheerprojectsflutter:Others123@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex";
@@ -29,7 +32,7 @@ const DB = "mongodb+srv://shaheerprojectsflutter:Others123@cluster0.nclbc.mongod
 mongoose.connect(DB).then((req, res) => {
     console.log("connnected to Database");
 }).catch((error) => {
-    console.log("error",error);
+    console.log("error", error);
 });
 
 app.listen(PORT, () => {

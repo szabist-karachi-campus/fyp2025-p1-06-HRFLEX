@@ -25,16 +25,6 @@ let User = mongoose.Schema({
         },
     },
 
-    "otp": {
-        type: String,
-        default: null,
-    },
-
-    "otpExpiry": {
-        type: Date,
-        default: null,
-    },
-
     "isInitalSetup": {
         type: Boolean,
         default: false,

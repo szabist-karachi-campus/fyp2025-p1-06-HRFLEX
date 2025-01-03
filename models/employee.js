@@ -34,11 +34,10 @@ let Employee = mongoose.Schema({
         type: String,
         require: true,
     },
-
-    "otp": { type: String,default:null },
-
-    "otpExpiry": { type: Date, default: null},
-
+    "company_id": {
+        type: String,
+        require: true,
+    },
     "createdAt": {
         type: Date,
         default: Date.now,
@@ -49,7 +48,7 @@ let Employee = mongoose.Schema({
     },
     "role": {
         type: String,
-        require:true,
+        require: true,
     }
 });
 
