@@ -7,8 +7,15 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/education.dart';
+import 'package:hrflex/models/experience.dart';
+import 'package:hrflex/models/overview.dart';
+import 'package:hrflex/models/profile.dart';
+import 'package:hrflex/models/profile_all.dart';
+import 'package:hrflex/models/work_experience.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
@@ -25,7 +32,7 @@ class AuthRepository {
         .timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 200) {
-      log(response.body);
+      log(response.body.toString());
       return true;
     } else if (response.statusCode == 400) {
       return "Already registered.";
@@ -68,7 +75,6 @@ class AuthRepository {
 
   Future<dynamic> createEmployee(Empoloyee employee) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-    log(jsonEncode(employee.toJson()));
     var uri = Uri.parse("$_baseurl/employeeCreate");
     final response = await http
         .post(
@@ -84,6 +90,7 @@ class AuthRepository {
     } else if (response.statusCode == 400) {
       return "User Already Exists";
     } else {
+      log(response.body.toString());
       return "Unknown error";
     }
   }
@@ -97,12 +104,12 @@ class AuthRepository {
     ).timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 200) {
+      LocalizationServices localizationServices = LocalizationServices();
       final data = jsonDecode(response.body);
-      // log(data.toString());
-      final user = data['data'];
-      log(user.toString());
-
+      final user = data['employee'];
+      // log(user.toString());
       Empoloyee employee = Empoloyee(
+          id: user["_id"],
           employeeName: user['employeeName'],
           email: user["email"],
           gender: user["gender"],
@@ -110,9 +117,43 @@ class AuthRepository {
           designation: user["designation"],
           department: user["department"],
           company: user["company"],
+          company_id: user["company_id"],
           role: user['role']);
-      LocalizationServices().addEmployee(employee);
+      localizationServices.addEmployee(employee);
       GlobalizationEmployee.employee = employee;
+
+      final empProfile = data["empProfile"];
+
+      ProfileAll profileAll = ProfileAll(
+        profile: Profile(
+          jobTitle: empProfile['profile']['job_title'] ?? "",
+          jobDescription: empProfile['profile']['job_description'] ?? "",
+          joining_date: empProfile['profile']['joining_date'].toString(),
+        ),
+        overview: Overview(
+            employee_id: empProfile['overview']['employee_id'] ?? "",
+            name: empProfile['overview']["name"] ?? "",
+            phoneNo: empProfile['overview']["phone_no"] ?? "",
+            email: empProfile['overview']["email"] ?? "",
+            birthday: empProfile['overview']["birthday"] ?? DateTime(0),
+            gender: empProfile['overview']["gender"] ?? "",
+            address: empProfile['overview']["address"] ?? "",
+            skills: (empProfile['overview']["skills"] as List<dynamic>?)
+                    ?.cast<String>() ??
+                []),
+        experience: Experience(
+          workExperience:
+              (empProfile['experience']?["work_experience"] as List<dynamic>?)
+                      ?.cast<WorkExperience>() ??
+                  [],
+          education: (empProfile['experience']?["education"] as List<dynamic>?)
+                  ?.cast<Education>() ??
+              [],
+        ),
+      );
+
+      localizationServices.addempProfile(profileAll);
+
       return [true, employee.role];
     } else if (response.statusCode == 401) {
       return ["wrong credentials"];

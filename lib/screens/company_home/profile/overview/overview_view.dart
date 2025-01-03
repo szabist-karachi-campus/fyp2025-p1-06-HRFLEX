@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/screens/company_home/profile/overview/overview_viewModel.dart';
 import 'package:hrflex/screens/company_home/profile/widget/widget.dart';
 import 'package:stacked/stacked.dart';
 
 class OverviewView extends StatelessWidget {
-  const OverviewView({super.key});
+  ProfileAll profileAll;
+  OverviewView({super.key, required this.profileAll});
 
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
-        viewModelBuilder: () => OverviewViewmodel(),
+        viewModelBuilder: () => OverviewViewmodel(profileAll),
         builder: (context, viewModel, child) {
           return SingleChildScrollView(
             child: Column(
@@ -28,14 +30,22 @@ class OverviewView extends StatelessWidget {
                     children: [
                       ProfileWidget().overViewtitle(
                           height, width, "Employee ID", "SY-12345"),
-                      ProfileWidget()
-                          .overViewtitle(height, width, "Phone", "03112203861"),
+                      ProfileWidget().overViewtitle(height, width, "Phone",
+                          viewModel.profileAll?.overview.phoneNo ?? ""),
+                      ProfileWidget().overViewtitle(height, width, "Email",
+                          viewModel.profileAll?.overview.email ?? ""),
                       ProfileWidget().overViewtitle(
-                          height, width, "Email", "m.shaheershah12@gmail.com"),
+                          height,
+                          width,
+                          "Birthday",
+                          viewModel.profileAll?.overview.birthday.toString() ??
+                              ""),
                       ProfileWidget().overViewtitle(
-                          height, width, "Birthday", "8-july-2022"),
-                      ProfileWidget()
-                          .overViewtitle(height, width, "Gender", "MALE"),
+                          height,
+                          width,
+                          "Gender",
+                          viewModel.profileAll?.overview.gender.toUpperCase() ??
+                              ""),
                     ],
                   ),
                 ),
@@ -61,7 +71,7 @@ class OverviewView extends StatelessWidget {
                       Text(
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        "99 3rd Ave, Block 5 Clifton, Karachi, Karachi City, Sindh 75600",
+                        viewModel.profileAll?.overview.address ?? "",
                         style: TextStyle(
                           color: Colors.grey.shade500,
                           fontFamily: "urbanist",
@@ -85,17 +95,29 @@ class OverviewView extends StatelessWidget {
                           fontSize: height * 0.018,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
-                      Wrap(
-                        children: [
-                          ...List.generate(
-                            viewModel.skills.length,
-                            (index) {
-                              return ProfileWidget().profileChip(
-                                  height, width, viewModel.skills[index]);
-                            },
-                          )
-                        ],
-                      )
+                      viewModel.skillsLength == 0
+                          ? Center(
+                              child: CommonWidgets().italicText(
+                                  text: "No Skills",
+                                  fontSize: 14,
+                                  fontweight: FontWeight.w500,
+                                  color: Colors.black),
+                            )
+                          : Wrap(
+                              children: [
+                                ...List.generate(
+                                  viewModel.skillsLength,
+                                  (index) {
+                                    return ProfileWidget().profileChip(
+                                        height,
+                                        width,
+                                        viewModel.profileAll?.overview
+                                                .skills[index] ??
+                                            "");
+                                  },
+                                )
+                              ],
+                            )
                     ],
                   ),
                 ),

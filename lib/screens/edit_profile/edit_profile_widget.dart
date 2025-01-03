@@ -4,12 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/route/fade_transition.dart';
-import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
 
 class EditProfileWidget {
   Widget editSkillChip(BuildContext context, double width, double height,
-      String skill, VoidCallback deleteChipFun, Widget skillAddWidget) {
+      String skill, VoidCallback deleteChipFun, List<String> skills) {
     return Container(
       child: Stack(
         children: [
@@ -28,19 +26,12 @@ class EditProfileWidget {
                     ? Container(
                         width: 55,
                         child: InkWell(
-                          onTap: () {
-                            showDialog(
-                              context: context,
-                              builder: (context) {
-                                return skillAddWidget;
-                              },
-                            );
-                            //   Navigator.of(context).push(
-                            //       createRouteFadeBackground(StatefulPopupView(
-                            //     height: height * 0.25,
-                            //     width: width,
-                            //     body: skillAddWidget,
-                            //   )));
+                          onTap: () async {
+                            final skill = await Navigator.pushNamed(
+                                context, "/skill_popUp");
+                            if (skill != null) {
+                              skills.insert(0, skill.toString());
+                            }
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -132,32 +123,36 @@ class EditProfileWidget {
 
   Widget skillAdd(double height, double width,
       TextEditingController skillController, VoidCallback skillAddFun) {
-    return Column(
-      children: [
-        SizedBox(height: height * 0.02),
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-          child: CommonWidgets().Input(
-              icon: "",
-              height: height,
-              width: width,
-              fun: (p0) {},
-              controller: skillController,
-              hintText: "Skills i.e Devops Engineer",
-              keyboardType: TextInputType.name,
-              verticalPadding: height * 0.02),
+    return Scaffold(
+      body: Container(
+        child: Column(
+          children: [
+            SizedBox(height: height * 0.02),
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+              child: CommonWidgets().Input(
+                  icon: "",
+                  height: height,
+                  width: width,
+                  fun: (p0) {},
+                  controller: skillController,
+                  hintText: "Skills i.e Devops Engineer",
+                  keyboardType: TextInputType.name,
+                  verticalPadding: height * 0.02),
+            ),
+            Spacer(),
+            CommonWidgets().PrimaryButton(
+              height * 0.05,
+              width,
+              "Add Skill",
+              primaryLinear2,
+              Colors.white,
+              skillAddFun,
+            ),
+            SizedBox(height: height * 0.02),
+          ],
         ),
-        Spacer(),
-        CommonWidgets().PrimaryButton(
-          height * 0.05,
-          width,
-          "Add Skill",
-          primaryLinear2,
-          Colors.white,
-          skillAddFun,
-        ),
-        SizedBox(height: height * 0.02),
-      ],
+      ),
     );
   }
 }

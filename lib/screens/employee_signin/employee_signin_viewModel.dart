@@ -19,7 +19,7 @@ class EmployeeSigninViewmodel extends BaseViewModel {
   EmployeeSigninViewmodel() {
     if (kDebugMode) {
       emailController.text = "m.shaheershahid12@gmail.com";
-      passwordController.text = "g3ekmzya";
+      passwordController.text = "zv0q7d6d";
     }
   }
 

@@ -28,6 +28,7 @@ class _CompanyHomeState extends State<CompanyHome> {
     ];
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: _widgetOptions.elementAt(selectedIndex),
       bottomNavigationBar: AnimatedBottomNavigationBar.builder(
         itemCount: 4,

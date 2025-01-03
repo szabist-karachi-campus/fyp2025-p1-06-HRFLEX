@@ -2,7 +2,6 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
-import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
 import 'package:hrflex/screens/employee/profile/profile_view.dart';
 
 class Employee extends StatefulWidget {

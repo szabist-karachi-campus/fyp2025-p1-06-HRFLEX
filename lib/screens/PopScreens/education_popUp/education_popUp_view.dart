@@ -30,64 +30,69 @@ class EducationPopupView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16)),
                   child: Container(
                     margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-                    child: Column(
-                      // Use Column here to let the content expand vertically
-                      children: [
-                        SizedBox(height: height * 0.02),
-                        CommonWidgets().Input(
-                            icon: "",
-                            height: height,
-                            width: width,
-                            fun: (p0) {},
-                            controller: TextEditingController(),
-                            hintText: "School i.e Cambridge University",
-                            keyboardType: TextInputType.name,
-                            verticalPadding: height * 0.02),
-                        SizedBox(height: height * 0.02),
-                        CommonWidgets().Input(
-                            icon: "",
-                            height: height,
-                            width: width,
-                            fun: (p0) {},
-                            controller: TextEditingController(),
-                            hintText: "Degree i.e Bachelors",
-                            keyboardType: TextInputType.name,
-                            verticalPadding: height * 0.02),
-                        SizedBox(height: height * 0.02),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            // Date starting date
-                            EditProfileWidget().dateWidget(
-                              context,
-                              height * 0.9,
-                              width * 0.9,
-                              "Start Date",
-                              viewModel.EduStartingDate,
-                              () => viewModel.selectJobStartingDate(context),
-                            ),
-                            // Date ending date
-                            EditProfileWidget().dateWidget(
-                              context,
-                              height * 0.9,
-                              width * 0.9,
-                              "End Date",
-                              viewModel.EduEndDate,
-                              () => viewModel.selectJobEndingDate(context),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: height * 0.02),
-                        CommonWidgets().PrimaryButton(
-                          height * 0.06,
-                          width,
-                          "Add Education",
-                          primaryLinear2,
-                          Colors.white,
-                          () {},
-                        ),
-                        SizedBox(height: height * 0.02),
-                      ],
+                    child: Form(
+                      key: viewModel.formkey,
+                      child: Column(
+                        // Use Column here to let the content expand vertically
+                        children: [
+                          SizedBox(height: height * 0.02),
+                          CommonWidgets().Input(
+                              icon: "",
+                              height: height,
+                              width: width,
+                              fun: viewModel.validateSchoolName,
+                              controller: viewModel.schoolName,
+                              hintText: "School i.e Cambridge University",
+                              keyboardType: TextInputType.name,
+                              verticalPadding: height * 0.02),
+                          SizedBox(height: height * 0.02),
+                          CommonWidgets().Input(
+                              icon: "",
+                              height: height,
+                              width: width,
+                              fun: viewModel.validateDegreeName,
+                              controller: viewModel.degreeName,
+                              hintText: "Degree i.e Bachelors",
+                              keyboardType: TextInputType.name,
+                              verticalPadding: height * 0.02),
+                          SizedBox(height: height * 0.02),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Date starting date
+                              EditProfileWidget().dateWidget(
+                                context,
+                                height * 0.9,
+                                width * 0.9,
+                                "Start Date",
+                                viewModel.EduStartingDate,
+                                () => viewModel.selectJobStartingDate(context),
+                              ),
+                              // Date ending date
+                              EditProfileWidget().dateWidget(
+                                context,
+                                height * 0.9,
+                                width * 0.9,
+                                "End Date",
+                                viewModel.EduEndDate,
+                                () => viewModel.selectJobEndingDate(context),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: height * 0.02),
+                          CommonWidgets().PrimaryButton(
+                            height * 0.06,
+                            width,
+                            "Add Education",
+                            primaryLinear2,
+                            Colors.white,
+                            () {
+                              viewModel.addEducation(context);
+                            },
+                          ),
+                          SizedBox(height: height * 0.02),
+                        ],
+                      ),
                     ),
                   ),
                 ),

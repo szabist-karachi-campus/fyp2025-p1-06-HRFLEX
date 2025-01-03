@@ -1,13 +1,17 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/companyInfo.dart';
+import 'package:hrflex/models/profile_all.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalizationServices {
   Future<void> addCompany(Company company) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-    _prefs.setString('id', company.id);
+    _prefs.setString('company_id', company.id);
     _prefs.setString("compName", company.Companyname);
     _prefs.setString("compEmail", company.email);
     _prefs.setBool('isInitalSetup', company.isInitalSetup!);
@@ -15,7 +19,7 @@ class LocalizationServices {
 
   Future<void> addEmployee(Empoloyee employee) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-
+    _prefs.setString("employee_id", employee.id);
     _prefs.setString("employeeName", employee.employeeName);
     _prefs.setString("employeeEmail", employee.email);
     _prefs.setString('gender', employee.gender);
@@ -23,6 +27,7 @@ class LocalizationServices {
     _prefs.setString('designation', employee.designation);
     _prefs.setString('department', employee.department);
     _prefs.setString("compName", employee.company);
+    _prefs.setString(("company_id"), employee.company_id);
     _prefs.setString('role', employee.role);
   }
 
@@ -61,6 +66,7 @@ class LocalizationServices {
   Future<Empoloyee> getEmployee() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
+    String? empId = _prefs.getString('employee_id');
     String? employeeName = _prefs.getString('employeeName');
     String? employeeEmail = _prefs.getString('employeeEmail');
     String? gender = _prefs.getString('gender');
@@ -68,9 +74,11 @@ class LocalizationServices {
     String? designation = _prefs.getString('designation');
     String? department = _prefs.getString('department');
     String? company = _prefs.getString("compName");
+    String? company_id = _prefs.getString("company_id");
     String? role = _prefs.getString("role");
 
     Empoloyee employee = Empoloyee(
+        id: empId!,
         employeeName: employeeName!,
         email: employeeEmail!,
         gender: gender!,
@@ -78,6 +86,7 @@ class LocalizationServices {
         designation: designation!,
         department: department!,
         company: company!,
+        company_id: company_id!,
         role: role!);
 
     return employee;
@@ -119,5 +128,25 @@ class LocalizationServices {
         registeredIn: registeredIn!);
 
     GlobalizationCompany.companyInfo = companyInfo;
+  }
+
+  Future<void> addempProfile(ProfileAll profileAll) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String profile = jsonEncode(profileAll.toJson());
+    _prefs.setString("empProfile", profile);
+
+    log(_prefs.getString("empProfile").toString());
+  }
+
+  Future<void> removeEmpProfile() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    _prefs.remove("empProfile");
+  }
+
+  Future<ProfileAll> getEmpProfile() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String? profile = _prefs.getString("empProfile");
+    log(profile.toString());
+    return ProfileAll.fromJson(jsonDecode(profile!));
   }
 }
