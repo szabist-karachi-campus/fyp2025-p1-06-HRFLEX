@@ -5,7 +5,7 @@ const company = require("../controller/company/userAuth_controller");
 const employee = require("../controller/employee/employeeAuth_controller");
 const user = require("../controller/user/forgot_password");
 const testApi = require("../controller/test_api");
-
+const otpApi = require("../controller/user/otp");
 // module.exports.ip="192.168.100.89";
 // export const lh = "localhost";
 
@@ -25,24 +25,25 @@ authRouter.post("/api/employeeCreate", employee.employeeCreate);
 authRouter.post("/api/employeeSignIn", employee.employeeSignIn);
 
 // forgotPassword
-authRouter.post("/api/forgotPassword",user.forgotPassword);
+authRouter.post("/api/forgotPassword", user.forgotPassword);
 
 // otp verification of forgot password
-authRouter.post("/api/otpVerfication",user.optVerification);
+authRouter.post("/api/otpVerfication", user.optVerification);
 
 // google signUP Company
-authRouter.post("/api/googel-SignUp",company.googleAuthSignUp);
+authRouter.post("/api/googel-SignUp", company.googleAuthSignUp);
 
 // google sign in 
-authRouter.post("/api/googel-SignIn",company.googleAuthSignIn);
+authRouter.post("/api/googel-SignIn", company.googleAuthSignIn);
 
 
-
+authRouter.post("/api/generateOtp", otpApi.generateOtp);
+authRouter.post("/api/verifyOtp", otpApi.verifyOtp);
 
 
 
 // --------------------------------------------------------------------------------------------------------- 
-authRouter.post("/api/companyData",testApi.companyDataTest);
+authRouter.post("/api/companyData", testApi.companyDataTest);
 
 
 

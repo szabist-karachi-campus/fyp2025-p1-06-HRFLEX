@@ -1,81 +1,101 @@
 const mongoose = require("mongoose");
 
+// Shift Schema
 let shiftSchema = mongoose.Schema({
-    "shift_title": {
+    shift_title: {
         type: String,
-        require: true,
+        required: true,
     },
-    "start_at": {
+    start_at: {
         type: Date,
-        required: true
+        required: true,
     },
-    "end_at": {
+    end_at: {
         type: Date,
-        required: true
+        required: true,
+    },
+    break_start_at: {
+        type: Date,
+        required: true,
+    },
+    break_end_at: {
+        type: Date,
+        required: true,
+    },
+    total_working_hours: {
+        type: String,
+        required: true,
+    },
+    total_break_time: {
+        type: String,
+        required: true,
     },
 });
 
+// Location Schema
 let locationSchema = mongoose.Schema({
-
-    "google_address": {
+    google_address: {
         type: String,
-        require: true,
-        trim: true
+        required: true,
+        trim: true,
     },
-    "address": {
+    address: {
         type: String,
-        require: true,
-        trime: true
+        required: true,
+        trim: true,
     },
-    "addressTitle": {
-        type: "String",
-        require: true,
+    addressTitle: {
+        type: String,
+        required: true,
     },
-    "coordinates": {
-        "longitude": {
+    coordinates: {
+        longitude: {
             type: Number,
-            require: true
+            required: true,
         },
-        "latitude": {
+        latitude: {
             type: Number,
-            require: true
+            required: true,
         },
     },
-    "range": {
+    range: {
         type: Number,
-        require: true,
+        required: true,
     },
-    "shifts": [shiftSchema],
-
-    "isDefault": {
+    shifts: [shiftSchema],
+    isDefault: {
         type: Boolean,
-        require: true,
-    }
+        required: true,
+    },
+});
 
-})
-
+// Company Schema
 let companyDataSchema = mongoose.Schema({
-    "company_id": { type: String, required: true, unique: true, },
-    "company_info": {
-        "company_name": {
+    company_id: {
+        type: String,
+        required: true,
+        unique: true,
+    },
+    company_info: {
+        company_name: {
             type: String,
-            required: true
+            required: true,
         },
-        "industry": {
+        industry: {
             type: String,
-            required: true
+            required: true,
         },
-        "starting_date": {
+        starting_date: {
             type: Date,
             required: true,
-            unique: true
         },
-        "registeredIn": {
+        registeredIn: {
             type: String,
             required: true,
         },
     },
-    "locations": [locationSchema],
-})
+    locations: [locationSchema],
+});
 
-module.exports = mongoose.model("Company_info", companyDataSchema);
+module.exports = mongoose.model("CompanyInfo", companyDataSchema);
+

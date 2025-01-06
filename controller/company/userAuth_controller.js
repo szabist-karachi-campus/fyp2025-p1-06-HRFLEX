@@ -40,7 +40,6 @@ const sendVerificationEmail = async (name, email, user_id) => {
 module.exports.signUp = async (req, res) => {
 
     try {
-
         const { Companyname, email, password } = req.body;
         const extistingUser = await User.findOne({ email });
 
