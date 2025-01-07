@@ -8,6 +8,8 @@ module.exports.empProfile = async (req, res) => {
 
         const { profile, overview, experience } = req.body;
 
+        console.log(req.body);
+
         const id = overview.employee_id;
         const isExists = await employee.findOne({ _id: id });
 

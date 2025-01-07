@@ -88,7 +88,7 @@ module.exports.forgotPassword = async (req, res) => {
             return res.status(404).json({ msg: "User not found" });
         }
         const otp = crypto.randomInt(1000, 9999).toString();
-
+        console.log(otp);
         const otpExpiry = new Date(Date.now() + 5 * 60 * 1000);
 
         if (!employee) {
@@ -96,7 +96,7 @@ module.exports.forgotPassword = async (req, res) => {
             user.otpExpiry = otpExpiry;
             await user.save();
             otpVerficationEmail(otp, user.email, user.Companyname, res);
-            return res.status(200).json({ message: 'OTP sent to user' });
+            return res.status(200).json({ message: 'OTP sent to user', otp: otp });
         } else {
             employee.otp = otp;
             employee.otpExpiry = otpExpiry;
@@ -117,7 +117,7 @@ module.exports.optVerification = async (req, res) => {
     const { email, otp } = req.body;
 
     try {
-    
+        console.log(otp);
         const user = await User.findOne({ email });
         const employee = await Employee.findOne({ email });
         if (!user && !employee) {
@@ -142,11 +142,11 @@ module.exports.optVerification = async (req, res) => {
             await employee.save();
 
             passwordAfterOtpVerfication(email, employee.name, generatePassword, res);
-            return res.status(200).json({ success: "otp verified",'role':'employee'});
+            return res.status(200).json({ success: "otp verified", 'role': 'employee' });
 
 
         } else if (!employee) {
-            
+
             if (user.otpExpiry < new Date()) {
                 return res.status(403).json({ error: "user otp expired" });
             }
@@ -162,12 +162,12 @@ module.exports.optVerification = async (req, res) => {
             await user.save();
 
             passwordAfterOtpVerfication(email, user.Companyname, generatePassword, res);
-            return res.status(200).json({ success: "otp verified",'role':'user'});
+            return res.status(200).json({ success: "otp verified", 'role': 'user' });
         }
 
     } catch (error) {
 
-        res.status(500).json({ error: "Server Error" ,message:error.message});
+        res.status(500).json({ error: "Server Error", message: error.message });
 
     }
 }

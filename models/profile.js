@@ -11,7 +11,7 @@ const OverviewSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
     phone_no: { type: String, trim: true },
     email: { type: String, required: true, unique: true, trim: true, lowercase: true },
-    birthday: { type: Date, },
+    birthday: { type: String, },
     gender: { type: String, enum: ["male", "female", "other"], required: true, trim: true },
     address: { type: String, trim: true },
     skills: { type: [String], required: true }
