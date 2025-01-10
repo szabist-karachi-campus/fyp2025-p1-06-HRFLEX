@@ -4,15 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class ExperinceViewmodel extends BaseViewModel {
-  ProfileAll? profileAll;
   int educationlength = 0;
   int experiencelength = 0;
-
-  ExperinceViewmodel(ProfileAll profile) {
-    this.profileAll = profile;
-
-    
-  }
 
   String calculateDuration(String startDateStr, String endDateStr) {
     DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss.SSS");

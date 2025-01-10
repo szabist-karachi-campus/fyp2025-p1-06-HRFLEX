@@ -3,12 +3,12 @@ import 'package:hrflex/services/localization_services.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfileViewmodel extends BaseViewModel {
-  ProfileAll? profileAll;
+  // ProfileAll? profileAll;
   
-  Future<void> onready() async {
-    profileAll = await LocalizationServices().getEmpProfile();
-    notifyListeners();
-  }
+  // Future<void> onready() async {
+  //   profileAll = await LocalizationServices().getEmpProfile();
+  //   notifyListeners();
+  // }
 
 
 

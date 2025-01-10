@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/education.dart';
 import 'package:hrflex/models/experience.dart';
@@ -20,7 +21,6 @@ import 'package:stacked/stacked.dart';
 
 class EditProfileViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
-  ProfileAll? profileAll;
   String? birthday;
   String gender = "male";
   File? image;
@@ -36,15 +36,16 @@ class EditProfileViewmodel extends BaseViewModel {
   TextEditingController jobTitleController = TextEditingController();
   TextEditingController jobDescriptionController = TextEditingController();
 
-  EditProfileViewmodel(ProfileAll profile) {
-    profileAll = profile;
-    nameController.text = profileAll!.overview.name;
-    phoneController.text = profileAll!.overview.phoneNo;
-    emailAddress.text = profileAll!.overview.email;
-    addressController.text = profileAll!.overview.address;
-    jobTitleController.text = profileAll!.profile.jobTitle!;
-    jobDescriptionController.text = profileAll!.profile.jobDescription!;
-    Imgurl = profileAll!.profile.profile_image!;
+  EditProfileViewmodel() {
+    nameController.text = GlobalizationProfile.Empprofile!.overview.name;
+    phoneController.text = GlobalizationProfile.Empprofile!.overview.phoneNo;
+    emailAddress.text = GlobalizationProfile.Empprofile!.overview.email;
+    addressController.text = GlobalizationProfile.Empprofile!.overview.address;
+    jobTitleController.text =
+        GlobalizationProfile.Empprofile!.profile.jobTitle!;
+    jobDescriptionController.text =
+        GlobalizationProfile.Empprofile!.profile.jobDescription!;
+    Imgurl = GlobalizationProfile.Empprofile!.profile.profile_image!;
   }
 
   List<String> skills = [""];
@@ -115,7 +116,8 @@ class EditProfileViewmodel extends BaseViewModel {
           log("Image uploaded locally");
 
           await ProfileRepository()
-              .AddProfileImage(profileAll!.overview.employee_id, image!)
+              .AddProfileImage(
+                  GlobalizationProfile.Empprofile!.overview.employee_id, image!)
               .then(
             (value) {
               if (value[0] == true) {
@@ -304,7 +306,7 @@ class EditProfileViewmodel extends BaseViewModel {
       Profile profile = Profile(
         jobTitle: jobTitleController.text,
         jobDescription: jobDescriptionController.text,
-        joining_date: this.profileAll!.profile.joining_date,
+        joining_date: GlobalizationProfile.Empprofile!.profile.joining_date,
         profile_image: Imgurl,
       );
 
@@ -323,6 +325,7 @@ class EditProfileViewmodel extends BaseViewModel {
             if (value == true) {
               isLoading = false;
               LocalizationServices().addempProfile(profileAll);
+              GlobalizationProfile.Empprofile = profileAll;
               Navigator.pop(context);
               CommonWidgets().successSnackBar("Profile Updated", context);
               notifyListeners();

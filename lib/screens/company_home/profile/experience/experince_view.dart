@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/screens/company_home/profile/experience/experince_viewModel.dart';
 import 'package:hrflex/screens/company_home/profile/experience/experince_widget.dart';
@@ -7,15 +8,14 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class ExperinceView extends StatelessWidget {
-  ProfileAll profileAll;
-   ExperinceView({super.key,required this.profileAll});
+  ExperinceView({super.key});
 
   @override
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
-      viewModelBuilder: () => ExperinceViewmodel(profileAll),
+      viewModelBuilder: () => ExperinceViewmodel(),
       builder: (context, viewModel, child) {
         return SingleChildScrollView(
           child: Column(
@@ -52,28 +52,34 @@ class ExperinceView extends StatelessWidget {
                               return ExperinceWidget().experinceWidget(
                                 height,
                                 width,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .workExperience[index].title,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .workExperience[index].company,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .workExperience[index].jobType,
                                 format
-                                    .format(viewModel.profileAll!.experience
-                                        .workExperience[index].startingDate)
+                                    .format(GlobalizationProfile
+                                        .Empprofile!
+                                        .experience
+                                        .workExperience[index]
+                                        .startingDate)
                                     .toString(),
                                 format
-                                    .format(viewModel.profileAll!.experience
-                                        .workExperience[index].endingDate)
+                                    .format(GlobalizationProfile
+                                        .Empprofile!
+                                        .experience
+                                        .workExperience[index]
+                                        .endingDate)
                                     .toString(),
                                 viewModel.calculateDuration(
-                                    viewModel.profileAll!.experience
+                                    GlobalizationProfile.Empprofile!.experience
                                         .workExperience[index].startingDate
                                         .toString(),
-                                    viewModel.profileAll!.experience
+                                    GlobalizationProfile.Empprofile!.experience
                                         .workExperience[index].endingDate
                                         .toString()),
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .workExperience[index].jobLocation,
                               );
                             },
@@ -110,15 +116,15 @@ class ExperinceView extends StatelessWidget {
                               return ExperinceWidget().experinceEduWidget(
                                 height,
                                 width,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .education[index].institute,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .education[index].degreeName,
-                                viewModel.profileAll!.experience
+                                GlobalizationProfile.Empprofile!.experience
                                     .education[index].startingDate
                                     .toString(),
-                                viewModel
-                                    .profileAll!.experience.education[index]
+                                GlobalizationProfile
+                                    .Empprofile!.experience.education[index]
                                     .toString(),
                               );
                             },

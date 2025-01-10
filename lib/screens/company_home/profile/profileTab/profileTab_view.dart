@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/screens/company_home/profile/profileTab/profileTab_viewModel.dart';
 import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfiletabView extends StatelessWidget {
-  ProfileAll profileAll;
-  ProfiletabView({super.key, required this.profileAll});
+  const  ProfiletabView({super.key});
 
   @override
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
-      viewModelBuilder: () => ProfiletabViewmodel(profileAll),
+      viewModelBuilder: () => ProfiletabViewmodel(),
       builder: (context, viewModel, child) {
         return SingleChildScrollView(
           child: Container(
@@ -41,7 +41,7 @@ class ProfiletabView extends StatelessWidget {
                           color: Colors.black),
                       Spacer(),
                       CommonWidgets().text(
-                          text: viewModel.profileAll?.profile.jobTitle ?? "",
+                          text: GlobalizationProfile.Empprofile!.profile.jobTitle ?? "",
                           fontSize: height * 0.022,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
@@ -71,7 +71,7 @@ class ProfiletabView extends StatelessWidget {
                           fontweight: FontWeight.w500,
                           color: Colors.black),
                       Text(
-                        viewModel.profileAll!.profile.jobDescription ?? "",
+                         GlobalizationProfile.Empprofile!.profile.jobDescription ?? "",
                         style: TextStyle(
                             fontSize: height * 0.02,
                             fontFamily: "urbanist",

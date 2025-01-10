@@ -2,8 +2,10 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
+import 'package:hrflex/screens/all_employee/all_employee_view.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_view.dart';
 import 'package:hrflex/screens/employee/profile/profile_view.dart';
+import 'package:hrflex/screens/message/message_view.dart';
 
 class Employee extends StatefulWidget {
   const Employee({super.key});
@@ -21,9 +23,9 @@ class _EmployeeState extends State<Employee> {
     double height = MediaQuery.of(context).size.height;
     List<Widget> _widgetOptions = <Widget>[
       DashboardEmployeeView(),
-      Container(),
-      Container(),
-      ProfileView(),
+      AllEmployeeView(),
+      MessageView(),
+      const ProfileView(),
     ];
 
     return Scaffold(

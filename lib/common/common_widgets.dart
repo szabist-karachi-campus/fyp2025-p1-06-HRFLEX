@@ -1,5 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import 'apptheme.dart';
@@ -577,6 +579,83 @@ class CommonWidgets {
           ],
         ),
       ),
+    );
+  }
+
+  Widget appBarProfile(double width, double height,
+      GlobalKey<ScaffoldState> scaffoldKey, String page) {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 15,
+      shadowColor: Colors.grey.withOpacity(0.1),
+      surfaceTintColor: Colors.white,
+      leading: Row(
+        children: [
+          SizedBox(
+            width: width * 0.03,
+          ),
+          Container(
+            height: height * 0.05,
+            width: height * 0.05,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(100),
+              onTap: () => scaffoldKey.currentState?.openDrawer(),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey.shade300,
+                ),
+                child: ClipOval(
+                  child: CachedNetworkImage(
+                    imageUrl: GlobalizationProfile
+                            .Empprofile!.profile.profile_image ??
+                        "",
+                    placeholder: (context, url) =>
+                        const CircularProgressIndicator(),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        page == "DashboardEmployeeView"
+            ? Container(
+                height: height * 0.045,
+                width: height * 0.045,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.black54,
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(5.0),
+                  child: SvgPicture.asset("assets/svg/notification.svg"),
+                ),
+              )
+            : Container(),
+        SizedBox(width: width * 0.04),
+      ],
+      title: page == "DashboardEmployeeView"
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonWidgets().text(
+                    text: GlobalizationProfile.Empprofile!.overview.name,
+                    fontSize: 18,
+                    fontweight: FontWeight.w600,
+                    color: Colors.black),
+                CommonWidgets().text(
+                    text: GlobalizationProfile.Empprofile!.profile.jobTitle,
+                    fontSize: 14,
+                    fontweight: FontWeight.w400,
+                    color: Colors.black)
+              ],
+            )
+          : Container(),
     );
   }
 }

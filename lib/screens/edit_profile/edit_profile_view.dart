@@ -2,11 +2,10 @@ import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/education.dart';
-import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/models/work_experience.dart';
 import 'package:hrflex/screens/company_home/profile/experience/experince_widget.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_viewModel.dart';
@@ -15,16 +14,12 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class EditProfileView extends StatelessWidget {
-  ProfileAll? profile;
-  final VoidCallback onUpdate;
-
-  EditProfileView({required this.profile, required this.onUpdate});
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => EditProfileViewmodel(profile!),
+      viewModelBuilder: () => EditProfileViewmodel(),
       builder: (context, viewModel, child) {
         return Stack(
           children: [
@@ -56,7 +51,6 @@ class EditProfileView extends StatelessWidget {
                           InkWell(
                             onTap: () async {
                               await viewModel.doneFun(context);
-                              onUpdate();
                             },
                             child: Container(
                               height: 40,
@@ -121,11 +115,12 @@ class EditProfileView extends StatelessWidget {
                                                   ),
                                                   child: ClipOval(
                                                     child: CachedNetworkImage(
-                                                      imageUrl: viewModel
-                                                              .profileAll
-                                                              ?.profile
-                                                              .profile_image ??
-                                                          "",
+                                                      imageUrl:
+                                                          GlobalizationProfile
+                                                                  .Empprofile!
+                                                                  .profile
+                                                                  .profile_image ??
+                                                              "",
                                                       placeholder: (context,
                                                               url) =>
                                                           CircularProgressIndicator(),
