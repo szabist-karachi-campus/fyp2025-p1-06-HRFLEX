@@ -13,8 +13,9 @@ class OverviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
-    return ViewModelBuilder.nonReactive(
+    return ViewModelBuilder.reactive(
         viewModelBuilder: () => OverviewViewmodel(profileAll),
+        onViewModelReady: (viewModel) => viewModel.onready(),
         builder: (context, viewModel, child) {
           return SingleChildScrollView(
             child: Column(
@@ -38,8 +39,10 @@ class OverviewView extends StatelessWidget {
                           height,
                           width,
                           "Birthday",
-                          viewModel.profileAll?.overview.birthday.toString() ??
-                              ""),
+                          viewModel.profileAll!.overview.birthday == ""
+                              ? ""
+                              : viewModel.format.format(DateTime.parse(
+                                  viewModel.profileAll!.overview.birthday))),
                       ProfileWidget().overViewtitle(
                           height,
                           width,

@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/education.dart';
 import 'package:hrflex/models/experience.dart';
@@ -10,12 +11,11 @@ import 'package:hrflex/models/overview.dart';
 import 'package:hrflex/models/profile.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/models/work_experience.dart';
-import 'package:hrflex/screens/employee/employee.dart';
+import 'package:hrflex/repositories/profile_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class EditProfileViewmodel extends BaseViewModel {
@@ -25,6 +25,9 @@ class EditProfileViewmodel extends BaseViewModel {
   String gender = "male";
   File? image;
   final imagePicker = ImagePicker();
+  bool isLoading = false;
+  String Imgurl = "";
+  bool imageLoading = false;
   TextEditingController skillController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
@@ -41,6 +44,7 @@ class EditProfileViewmodel extends BaseViewModel {
     addressController.text = profileAll!.overview.address;
     jobTitleController.text = profileAll!.profile.jobTitle!;
     jobDescriptionController.text = profileAll!.profile.jobDescription!;
+    Imgurl = profileAll!.profile.profile_image!;
   }
 
   List<String> skills = [""];
@@ -96,16 +100,42 @@ class EditProfileViewmodel extends BaseViewModel {
     return null;
   }
 
-  Future<void> pickImage() async {
-    final pickedImage = await imagePicker.pickImage(
-        preferredCameraDevice: CameraDevice.front, source: ImageSource.gallery);
+  Future<void> pickImage(BuildContext context) async {
+    try {
+      final pickedImage = await imagePicker.pickImage(
+          preferredCameraDevice: CameraDevice.front,
+          source: ImageSource.gallery);
 
-    if (pickedImage != null) {
-      File? croppedImage = await _cropImage(File(pickedImage.path));
-      if (croppedImage != null) {
-        image = croppedImage;
+      if (pickedImage != null) {
+        imageLoading = true;
         notifyListeners();
+        File? croppedImage = await _cropImage(File(pickedImage.path));
+        if (croppedImage != null) {
+          image = croppedImage;
+          log("Image uploaded locally");
+
+          await ProfileRepository()
+              .AddProfileImage(profileAll!.overview.employee_id, image!)
+              .then(
+            (value) {
+              if (value[0] == true) {
+                Imgurl = value[1];
+                imageLoading = false;
+                notifyListeners();
+              } else {
+                CommonWidgets().snackBar(value[0], context);
+                imageLoading = false;
+                notifyListeners();
+              }
+            },
+          );
+          notifyListeners();
+        }
       }
+    } catch (e) {
+      log(e.toString());
+      imageLoading = false;
+      notifyListeners();
     }
   }
 
@@ -253,12 +283,11 @@ class EditProfileViewmodel extends BaseViewModel {
     }
   }
 
-  Future<void> doneFun() async {
+  Future<void> doneFun(BuildContext context) async {
     DateFormat format = DateFormat('dd-mm-yyyy');
     if (formKey.currentState!.validate()) {
       List<String> empSkill = [];
       empSkill.addAll(skills.where((element) => element != ""));
-      log(empSkill.toString());
 
       Empoloyee empoloyee = await LocalizationServices().getEmployee();
 
@@ -267,7 +296,7 @@ class EditProfileViewmodel extends BaseViewModel {
           name: nameController.text,
           phoneNo: phoneController.text,
           email: emailAddress.text,
-          birthday: format.parse(birthday ?? "1-1-1880"),
+          birthday: format.parse(birthday ?? "1-1-1880").toString(),
           gender: gender,
           address: addressController.text,
           skills: empSkill);
@@ -276,6 +305,7 @@ class EditProfileViewmodel extends BaseViewModel {
         jobTitle: jobTitleController.text,
         jobDescription: jobDescriptionController.text,
         joining_date: this.profileAll!.profile.joining_date,
+        profile_image: Imgurl,
       );
 
       Experience experience =
@@ -284,7 +314,36 @@ class EditProfileViewmodel extends BaseViewModel {
       ProfileAll profileAll = ProfileAll(
           profile: profile, overview: overview, experience: experience);
 
-      log(profileAll.toJson().toString());
+      try {
+        ProfileRepository profile = ProfileRepository();
+        isLoading = true;
+        notifyListeners();
+        await profile.AddProfile(profileAll).then(
+          (value) {
+            if (value == true) {
+              isLoading = false;
+              LocalizationServices().addempProfile(profileAll);
+              Navigator.pop(context);
+              CommonWidgets().successSnackBar("Profile Updated", context);
+              notifyListeners();
+            } else {
+              isLoading = false;
+              notifyListeners();
+              CommonWidgets().snackBar(value, context);
+            }
+          },
+        );
+      } on TimeoutException {
+        log("time out");
+        isLoading = false;
+        notifyListeners();
+        CommonWidgets().snackBar("Request Timeout", context);
+      } catch (e) {
+        log(e.toString());
+        isLoading = false;
+        notifyListeners();
+        CommonWidgets().snackBar("Something went wrong", context);
+      }
     }
   }
 }

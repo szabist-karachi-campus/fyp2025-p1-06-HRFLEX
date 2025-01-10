@@ -48,6 +48,10 @@ class ProfileView extends StatelessWidget {
                                           topRight: Radius.circular(24))),
                                   child: EditProfileView(
                                     profile: viewModel.profileAll,
+                                    onUpdate: () {
+                                      viewModel.onready();
+                                      viewModel.notifyListeners();
+                                    },
                                   ),
                                 );
                               },
@@ -68,7 +72,7 @@ class ProfileView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             Container(
-                              height: height * 0.1,
+                              height: height * 0.15,
                               decoration: BoxDecoration(
                                 color: Colors.grey.shade300,
                                 shape: BoxShape.circle,
@@ -81,9 +85,31 @@ class ProfileView extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              child: SvgPicture.asset(
-                                "assets/svg/profileImg.svg",
-                              ),
+                              child:
+                                  viewModel.profileAll!.profile.profile_image ==
+                                          ""
+                                      ? SvgPicture.asset(
+                                          "assets/svg/profileImg.svg",
+                                        )
+                                      : Container(
+                                          height: height * 0.14,
+                                          width: height *
+                                              0.14, // Ensure the container is square
+                                          decoration: BoxDecoration(
+                                            color: Colors.grey.shade300,
+                                            shape: BoxShape
+                                                .circle, // Makes the container circular
+                                          ),
+                                          clipBehavior: Clip
+                                              .antiAlias, // Clip the child widget to the container shape
+                                          child: Image.network(viewModel
+                                              .profileAll!
+                                              .profile
+                                              .profile_image!),
+
+                                          // : Image.network(viewModel
+                                          //     .profileAll!.profile.profile_image!),
+                                        ),
                             ),
                             Padding(
                               padding:

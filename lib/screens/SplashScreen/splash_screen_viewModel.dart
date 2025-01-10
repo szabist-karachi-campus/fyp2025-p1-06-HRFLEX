@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
@@ -43,7 +44,9 @@ class SplashScreenViewmodel extends BaseViewModel {
         }
       } else if (employeeLogin == true) {
         GlobalizationEmployee.employee =
-            await LocalizationServices().getEmployee();
+            await localizationServices.getEmployee();
+        GlobalizationProfile.Empprofile =
+            await localizationServices.getEmpProfile();
         if (role == "hr") {
           Navigator.pushNamedAndRemoveUntil(
               context, '/employee', (route) => false);
