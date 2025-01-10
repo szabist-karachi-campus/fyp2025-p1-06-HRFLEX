@@ -18,7 +18,7 @@ class CompanyDataRepository {
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode(companyInitalData.toJson()),
         )
-        .timeout(Duration(seconds: 15));
+        .timeout(const Duration(seconds: 15));
 
 
     log(jsonEncode(companyInitalData.toJson()));

@@ -338,6 +338,24 @@ class CommonWidgets {
     );
   }
 
+  Widget LOADING(double height, double width) {
+    return Container(
+      height: height * 0.08,
+      width: height * 0.08,
+      decoration: const BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+                blurRadius: 15,
+                offset: Offset(1, 1),
+                spreadRadius: 1,
+                color: Colors.grey),
+          ],
+          borderRadius: BorderRadius.all(Radius.circular(16))),
+      child: LoadingAnimationWidget.hexagonDots(color: Colors.black, size: 40),
+    );
+  }
+
   Widget bottomSheetTextWidget(
       BuildContext context,
       double height,

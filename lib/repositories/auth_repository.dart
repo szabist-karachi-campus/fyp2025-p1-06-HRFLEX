@@ -123,19 +123,20 @@ class AuthRepository {
       GlobalizationEmployee.employee = employee;
 
       final empProfile = data["empProfile"];
-
+      log(empProfile.toString());
       ProfileAll profileAll = ProfileAll(
         profile: Profile(
-          jobTitle: empProfile['profile']['job_title'] ?? "",
-          jobDescription: empProfile['profile']['job_description'] ?? "",
-          joining_date: empProfile['profile']['joining_date'].toString(),
-        ),
+            jobTitle: empProfile['profile']['job_title'] ?? "",
+            jobDescription: empProfile['profile']['job_description'] ?? "",
+            joining_date: empProfile['profile']['joining_date'].toString(),
+            profile_image: empProfile['profile']['joining_date'] ?? ""),
+            
         overview: Overview(
             employee_id: empProfile['overview']['employee_id'] ?? "",
             name: empProfile['overview']["name"] ?? "",
             phoneNo: empProfile['overview']["phone_no"] ?? "",
             email: empProfile['overview']["email"] ?? "",
-            birthday: empProfile['overview']["birthday"] ?? DateTime(0),
+            birthday: empProfile['overview']["birthday"] ?? "",
             gender: empProfile['overview']["gender"] ?? "",
             address: empProfile['overview']["address"] ?? "",
             skills: (empProfile['overview']["skills"] as List<dynamic>?)

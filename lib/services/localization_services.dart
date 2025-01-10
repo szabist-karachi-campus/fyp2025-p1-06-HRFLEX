@@ -146,7 +146,6 @@ class LocalizationServices {
   Future<ProfileAll> getEmpProfile() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     String? profile = _prefs.getString("empProfile");
-    log(profile.toString());
     return ProfileAll.fromJson(jsonDecode(profile!));
   }
 }

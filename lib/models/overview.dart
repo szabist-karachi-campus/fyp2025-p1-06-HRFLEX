@@ -4,7 +4,7 @@ class Overview {
   final String name;
   final String phoneNo;
   final String email;
-  final DateTime birthday;
+  final String birthday;
   final String gender;
   final String address;
   final List<String> skills;
@@ -26,7 +26,7 @@ class Overview {
       name: json['name'],
       phoneNo: json['phone_no'],
       email: json['email'],
-      birthday: DateTime.parse(json['birthday']),
+      birthday: json['birthday'],
       gender: json['gender'],
       address: json['address'],
       skills: List<String>.from(json['skills']),
@@ -39,7 +39,7 @@ class Overview {
       'name': name,
       'phone_no': phoneNo,
       'email': email,
-      'birthday': birthday.toIso8601String(),
+      'birthday': birthday,
       'gender': gender,
       'address': address,
       'skills': skills,

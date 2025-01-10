@@ -94,7 +94,8 @@ class DashboardWidget {
 
   Widget taskWidget(double height, double width, String title) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: width * 0.06, vertical: 10),
+      // margin: EdgeInsets.symmetric(horizontal: width * 0.06, vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: height * 0.012),
       width: width,
       decoration: BoxDecoration(
           color: Colors.white,
