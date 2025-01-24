@@ -103,7 +103,9 @@ class DashboardView extends StatelessWidget {
                                 fontweight: FontWeight.w600,
                                 color: Colors.black),
                             CommonWidgets().text(
-                                text: GlobalizationCompany.company!.Companyname,
+                                text:
+                                    GlobalizationCompany.company?.Companyname ??
+                                        "",
                                 fontSize: 26,
                                 fontweight: FontWeight.w700,
                                 color: Colors.black),

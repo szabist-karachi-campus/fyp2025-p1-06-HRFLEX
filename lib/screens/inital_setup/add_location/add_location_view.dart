@@ -5,7 +5,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/Company_Intial_data.dart';
+import 'package:hrflex/models/company_profile.dart';
 import 'package:hrflex/screens/inital_setup/add_location/add_location_viewModel.dart';
 import 'package:hrflex/screens/inital_setup/add_location/widgets.dart';
 import 'package:stacked/stacked.dart';
@@ -107,9 +109,37 @@ class AddLocationView extends StatelessWidget {
                           companyInfo: GlobalizationCompany.companyInfo!,
                           locations: GlobalizationCompany.locations);
 
-                      viewModel.completeFun(context, companyInitalData);
+                      CompanyProfile companyProfile = CompanyProfile(
+                          companyId: GlobalizationCompany.company!.id,
+                          companyName:
+                              GlobalizationCompany.company!.Companyname,
+                          companySlogan: "",
+                          companyCreatedAt: GlobalizationCompany
+                              .companyInfo!.startingDate
+                              .toString(),
+                          companyOverview: "",
+                          companyWebsite: "",
+                          companyPhone: "",
+                          email: GlobalizationCompanyprofile
+                                  .companyProfile?.email ??
+                              "as",
+                          company_industry:
+                              GlobalizationCompany.companyInfo!.industry,
+                          companySizeMin: "",
+                          companySizeMax: "",
+                          headQuarters: "",
+                          companyLinkedinLink: "",
+                          companyGithubLink: "",
+                          companyFacebookLink: "",
+                          companyTwitterLink: "",
+                          companyInstagramLink: "",
+                          companyLocation: GlobalizationCompany.locations);
 
-                      log(companyInitalData.toJson().toString());
+                      viewModel.completeFun(
+                          context, companyInitalData, companyProfile);
+
+                      // log(companyInitalData.toJson().toString());
+                      log(companyProfile.toJson().toString());
                     }
                   },
                 ),

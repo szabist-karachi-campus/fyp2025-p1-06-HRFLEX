@@ -4,9 +4,9 @@ import 'package:hrflex/screens/message/message_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class MessageView extends StatelessWidget {
-  MessageView({super.key});
+  String role;
+  MessageView(this.role);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
@@ -18,10 +18,12 @@ class MessageView extends StatelessWidget {
         return Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
-          appBar: PreferredSize(
-              preferredSize: Size(width, appBarHeight),
-              child: CommonWidgets()
-                  .appBarProfile(width, height, scaffoldKey, "")),
+          appBar: role == "emp"
+              ? PreferredSize(
+                  preferredSize: Size(width, appBarHeight),
+                  child: CommonWidgets()
+                      .appBarProfile(width, height, scaffoldKey, ""))
+              : AppBar(),
         );
       },
     );

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
-import 'package:hrflex/screens/company_home/profile/overview/overview_viewModel.dart';
-import 'package:hrflex/screens/company_home/profile/widget/widget.dart';
+import 'package:hrflex/screens/Profiles/profile/overview/overview_viewModel.dart';
+import 'package:hrflex/screens/Profiles/profile/widget/widget.dart';
 import 'package:stacked/stacked.dart';
 
 class OverviewView extends StatelessWidget {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
-import 'package:hrflex/screens/company_home/profile/profileTab/profileTab_viewModel.dart';
+import 'package:hrflex/screens/Profiles/profile/profileTab/profileTab_viewModel.dart';
 import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 

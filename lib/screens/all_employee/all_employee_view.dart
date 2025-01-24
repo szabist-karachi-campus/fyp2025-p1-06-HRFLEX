@@ -4,7 +4,8 @@ import 'package:hrflex/screens/all_employee/all_employee_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class AllEmployeeView extends StatelessWidget {
-  AllEmployeeView({super.key});
+  String role;
+  AllEmployeeView(this.role);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -18,11 +19,13 @@ class AllEmployeeView extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           key: scaffoldKey,
-          appBar: PreferredSize(
-              preferredSize: Size(width, appBarHeight),
-              child: CommonWidgets()
-                  .appBarProfile(width, height, scaffoldKey, "")),
-          drawer: Drawer(), 
+          appBar: role == "emp"
+              ? PreferredSize(
+                  preferredSize: Size(width, appBarHeight),
+                  child: CommonWidgets()
+                      .appBarProfile(width, height, scaffoldKey, ""))
+              : AppBar(),
+          drawer: Drawer(),
         );
       },
     );

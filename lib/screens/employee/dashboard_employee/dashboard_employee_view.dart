@@ -29,12 +29,7 @@ class DashboardEmployeeView extends StatelessWidget {
               preferredSize: Size(width, appBarHeight),
               child: CommonWidgets().appBarProfile(
                   width, height, scaffoldKey, "DashboardEmployeeView")),
-          drawer: Drawer(
-            backgroundColor: Colors.white,
-            width: width * 0.7,
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.zero)),
-          ),
+          drawer: CommonWidgets().drawerWidget(width, height, context),
           body: SingleChildScrollView(
             child: Container(
               margin: EdgeInsets.symmetric(horizontal: width * 0.06),
@@ -63,25 +58,26 @@ class DashboardEmployeeView extends StatelessWidget {
                     child: Column(
                       children: [
                         SizedBox(height: height * 0.01),
-                        StreamBuilder<String>(
-                          stream: viewModel.timeController.stream,
-                          builder: (context, snapshot) {
-                            if (snapshot.hasData) {
-                              return CommonWidgets().text(
-                                  text: snapshot.data,
-                                  fontSize: 32,
-                                  fontweight: FontWeight.w700,
-                                  color: Colors.black);
-                            }
-                            return CircularProgressIndicator();
-                          },
-                        ),
-                        // SizedBox(height: height * 0.01),
-                        // CommonWidgets().text(
-                        //     text: "08:00 AM",
-                        //     fontSize: 28,
-                        //     fontweight: FontWeight.w700,
-                        //     color: Colors.black),
+                        // StreamBuilder<String>(
+                        //   stream: viewModel.timeController.stream,
+                        //   builder: (context, snapshot) {
+                        //     if (snapshot.hasData) {
+                        //       return CommonWidgets().text(
+                        //           text: snapshot.data,
+                        //           fontSize: 32,
+                        //           fontweight: FontWeight.w700,
+                        //           color: Colors.black);
+                        //     }
+                        //     return CircularProgressIndicator();
+                        //   },
+                        // ),
+
+                        SizedBox(height: height * 0.01),
+                        CommonWidgets().text(
+                            text: "08:00 AM",
+                            fontSize: 28,
+                            fontweight: FontWeight.w700,
+                            color: Colors.black),
 
                         CommonWidgets().text(
                             text: viewModel.getCurrentDate(),

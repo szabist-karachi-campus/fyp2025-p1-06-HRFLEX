@@ -7,7 +7,7 @@ import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/education.dart';
 import 'package:hrflex/models/work_experience.dart';
-import 'package:hrflex/screens/company_home/profile/experience/experince_widget.dart';
+import 'package:hrflex/screens/Profiles/profile/experience/experince_widget.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_viewModel.dart';
 import 'package:hrflex/screens/edit_profile/edit_profile_widget.dart';
 import 'package:intl/intl.dart';

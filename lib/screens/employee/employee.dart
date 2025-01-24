@@ -23,8 +23,8 @@ class _EmployeeState extends State<Employee> {
     double height = MediaQuery.of(context).size.height;
     List<Widget> _widgetOptions = <Widget>[
       DashboardEmployeeView(),
-      AllEmployeeView(),
-      MessageView(),
+      AllEmployeeView('emp'),
+      MessageView('emp'),
       const ProfileView(),
     ];
 

@@ -1,8 +1,15 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
+import 'package:hrflex/services/localization_services.dart';
+import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'apptheme.dart';
 
@@ -23,10 +30,11 @@ class CommonWidgets {
       {required text,
       required double fontSize,
       required FontWeight fontweight,
-      required Color color}) {
+      required Color color,
+      int maxLine = 1}) {
     return Text(
       text,
-      maxLines: 1,
+      maxLines: maxLine,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: fontSize,
@@ -90,6 +98,7 @@ class CommonWidgets {
     required String icon,
     required double height,
     required double width,
+    double? suffixIconheight,
     required String? Function(String?) fun,
     required TextEditingController controller,
     required String hintText,
@@ -107,7 +116,8 @@ class CommonWidgets {
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
-        decoration: inputDecoration(hintText, icon, verticalPadding, 15),
+        decoration: inputDecoration(
+            hintText, icon, suffixIconheight, verticalPadding, 15),
       ),
     );
   }
@@ -116,6 +126,7 @@ class CommonWidgets {
     required String icon,
     required double height,
     required double width,
+    double? prefixIconHeight,
     required String? Function(String?) fun,
     required TextEditingController controller,
     required String hintText,
@@ -133,13 +144,14 @@ class CommonWidgets {
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
-        decoration: inputDecoration(hintText, icon, verticalPadding, 15),
+        decoration: inputDecoration(
+            hintText, icon, prefixIconHeight, verticalPadding, 15),
       ),
     );
   }
 
-  InputDecoration inputDecoration(
-      String hintText, String icon, double vertical, double horizontal) {
+  InputDecoration inputDecoration(String hintText, String icon, double? height,
+      double vertical, double horizontal) {
     return InputDecoration(
       hintStyle: TextStyle(color: Colors.black38),
       contentPadding:
@@ -150,8 +162,11 @@ class CommonWidgets {
       prefixIcon: icon == ""
           ? null
           : Container(
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset("assets/svg/$icon"),
+              padding: const EdgeInsets.all(10),
+              child: SvgPicture.asset(
+                "assets/svg/$icon",
+                height: height,
+              ),
             ),
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(color: Colors.grey.shade200),
@@ -656,6 +671,235 @@ class CommonWidgets {
               ],
             )
           : Container(),
+    );
+  }
+
+  Widget drawerWidget(double width, double height, BuildContext context) {
+    return Drawer(
+        backgroundColor: Colors.white,
+        width: width * 0.7,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.zero)),
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: height * 0.02),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: InkWell(
+                  onTap: () => log(
+                      GlobalizationProfile.Empprofile!.profile.joining_date!),
+                  child: Container(
+                    height: height * 0.15,
+                    width: width * 0.3,
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    child: ClipOval(
+                      child: CachedNetworkImage(
+                        imageUrl: GlobalizationProfile
+                                .Empprofile!.profile.profile_image ??
+                            "",
+                        placeholder: (context, url) =>
+                            const CircularProgressIndicator(),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: height * 0.01,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: CommonWidgets().text(
+                    text: GlobalizationProfile.Empprofile!.overview.name,
+                    fontSize: 20,
+                    fontweight: FontWeight.w600,
+                    color: Colors.black),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: CommonWidgets().text(
+                    text: GlobalizationProfile.Empprofile!.overview.email,
+                    fontSize: 14,
+                    fontweight: FontWeight.w500,
+                    color: Colors.black),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: Row(
+                  children: [
+                    CommonWidgets().text(
+                        text: GlobalizationProfile.Empprofile!.profile.jobTitle,
+                        fontSize: 14,
+                        fontweight: FontWeight.w500,
+                        color: Colors.black),
+                    CommonWidgets().text(
+                        text: " at ",
+                        fontSize: 14,
+                        fontweight: FontWeight.w500,
+                        color: Colors.black),
+                    CommonWidgets().text(
+                        text: GlobalizationProfile
+                            .Empprofile!.profile.jobDescription,
+                        fontSize: 14,
+                        fontweight: FontWeight.w500,
+                        color: Colors.black),
+                  ],
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                child: CommonWidgets().text(
+                    text:
+                        "Joined at: ${DateFormat('dd-MMMM-yyyy').format(DateTime.parse(GlobalizationProfile.Empprofile!.profile.joining_date!))}",
+                    fontSize: 14,
+                    fontweight: FontWeight.w500,
+                    color: Colors.black),
+              ),
+              SizedBox(height: height * 0.01),
+              Divider(),
+              SizedBox(height: height * 0.01),
+              drawerButtons(
+                width: width,
+                height: height,
+                leadingSvg: "recruitment",
+                title: "New Recruitment",
+                ontap: () {},
+              ),
+              drawerButtons(
+                width: width,
+                height: height,
+                svgheight: height * 0.029,
+                leadingSvg: "request1",
+                title: "Leave Requests",
+                ontap: () {},
+              ),
+              drawerButtons(
+                width: width,
+                height: height,
+                svgheight: height * 0.032,
+                leadingSvg: "ticket",
+                title: "Tickets",
+                ontap: () {},
+              ),
+              drawerButtons(
+                width: width,
+                height: height,
+                svgheight: height * 0.032,
+                leadingSvg: "attendance",
+                title: "Attendance",
+                ontap: () {},
+              ),
+              drawerButtons(
+                width: width,
+                height: height,
+                svgheight: height * 0.032,
+                leadingSvg: "noti",
+                title: "Notifications",
+                ontap: () {},
+              ),
+              drawerButtons(
+                width: width,
+                height: height,
+                svgheight: height * 0.032,
+                leadingSvg: "logout",
+                title: "Logout",
+                ontap: () {
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: const Text('Confirm Logout'),
+                        content:
+                            const Text('Are you sure you want to log out?'),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: const Text('Cancel'),
+                          ),
+                          ElevatedButton(
+                            onPressed: () async {
+                              SharedPreferences _prefs =
+                                  await SharedPreferences.getInstance();
+
+                              _prefs.remove('employeeLogIn');
+                              Navigator.of(context).pop();
+                              // logout
+                              GlobalizationCompany
+                                  .globalizationCompanyInfoRemove();
+                              GlobalizationCompany.globalizationCompanyRemove();
+                              GlobalizationProfile
+                                  .removeGlobalizationProfileEmp();
+                              GlobalizationEmployee
+                                  .globalizationEmployeeRemove();
+
+                              LocalizationServices().removeEmpProfile();
+                              LocalizationServices().removeCompanyInitalInfo();
+                              LocalizationServices().removeEmployee();
+                              LocalizationServices().removeCompany();
+
+                              Navigator.pushNamedAndRemoveUntil(
+                                  context, "/welcome", (route) => false);
+                            },
+                            child: const Text('Logout'),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ));
+  }
+
+  Widget drawerButtons(
+      {required double width,
+      required double height,
+      double? svgheight,
+      IconData? leadingIcon,
+      String? leadingSvg,
+      required String title,
+      required VoidCallback ontap}) {
+    return InkWell(
+      onTap: ontap,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                leadingIcon != null
+                    ? Icon(
+                        leadingIcon,
+                        color: Colors.grey.shade700,
+                      )
+                    : SvgPicture.asset(
+                        "assets/svg/$leadingSvg.svg",
+                        height: svgheight,
+                      ),
+                SizedBox(width: width * 0.05),
+                CommonWidgets().text(
+                    text: title,
+                    fontSize: 17,
+                    fontweight: FontWeight.w500,
+                    color: Colors.grey.shade700),
+              ],
+            ),
+            SizedBox(
+              height: height * 0.03,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

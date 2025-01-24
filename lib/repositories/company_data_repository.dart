@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/models/Company_Intial_data.dart';
+import 'package:hrflex/models/company_profile.dart';
 import 'package:http/http.dart' as http;
 
 class CompanyDataRepository {
@@ -20,8 +21,28 @@ class CompanyDataRepository {
         )
         .timeout(const Duration(seconds: 15));
 
-
     log(jsonEncode(companyInitalData.toJson()));
+
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      log("-----------------${response.body}");
+      return "Something went wrong";
+    }
+  }
+
+  Future<dynamic> companyProfile(CompanyProfile companyProfile) async {
+    var uri = Uri.parse("$_baseurl/company_profile");
+
+    final response = await http
+        .post(
+          uri,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(companyProfile.toJson()),
+        )
+        .timeout(const Duration(seconds: 15));
+
+    log(jsonEncode(companyProfile.toJson()));
 
     if (response.statusCode == 200) {
       return true;
