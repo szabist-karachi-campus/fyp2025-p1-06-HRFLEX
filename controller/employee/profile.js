@@ -28,9 +28,6 @@ module.exports.empProfile = async (req, res) => {
         } else {
             res.status(404).json({ error: "User Not Found" });
         }
-
-
-
     } catch (e) {
         res.status(500).json({ error: e.message });
     }

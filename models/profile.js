@@ -1,9 +1,11 @@
 const mongoose = require("mongoose");
 
+
 const ProfileSchema = new mongoose.Schema({
     job_title: { type: String, required: true, trim: true },
     job_description: { type: String, trim: true },
-    joining_date: { type: Date, required: true }
+    joining_date: { type: Date, required: true },
+    profile_image: { type: String, trim: true },
 });
 
 const OverviewSchema = new mongoose.Schema({

@@ -1,11 +1,13 @@
 
 const User = require("../../models/company");
+const companyProfile = require("../../models/company_profile");
 const bcryptjs = require("bcryptjs");
 const nodemailer = require("nodemailer")
 const dotenv = require("dotenv");
 const transporter = require("../../config/nodemailer");
 const IP = process.env.IP;
 const jwt = require("jsonwebtoken")
+const mongoose = require("mongoose");
 const { OAuth2Client } = require("google-auth-library")
 
 dotenv.config();
@@ -109,8 +111,10 @@ module.exports.signIn = async (req, res) => {
                         msg: "you are not verified",
                     })
                 }
+                const companypro = await companyProfile.findOne({ company_id: new mongoose.Types.ObjectId(existingUser._id) });
                 return res.status(200).json({
                     data: existingUser,
+                    profile: companypro,
                     msg: "You are logedIn"
                 })
             } else {
@@ -176,7 +180,8 @@ module.exports.googleAuthSignIn = async (req, res) => {
         let user = await User.findOne({ email, googleId });
 
         if (user) {
-            res.status(200).json({ message: "success", user: user });
+            const companypro = await companyProfile.findOne({ company_id: new mongoose.Types.ObjectId(user._id) });
+            res.status(200).json({ message: "success", user: user, profile: companypro });
         } else if (!user) {
             res.status(400).json({ message: 'user not found' });
         } else {
