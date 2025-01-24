@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/services/localization_services.dart';
@@ -28,6 +29,9 @@ class SplashScreenViewmodel extends BaseViewModel {
       if (isLoggedIn == true) {
         GlobalizationCompany.company = await localizationServices.getCompany();
         await localizationServices.addCompanyInfotoGlobal();
+
+        GlobalizationCompanyprofile.companyProfile =
+            await localizationServices.getCompanyProfile();
 
         if (initalSetup == true) {
           Navigator.pushNamedAndRemoveUntil(

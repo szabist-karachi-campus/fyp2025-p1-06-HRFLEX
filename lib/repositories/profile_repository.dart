@@ -48,7 +48,6 @@ class ProfileRepository {
         final responseBody = await response.stream.bytesToString();
         final jsonResponse = json.decode(responseBody);
         final url = jsonResponse['url'];
-
         return [true, url];
       } else if (response.statusCode == 400) {
         return ["Incorrect Image Format must be (jpeg, png, jpg)"];

@@ -1,9 +1,12 @@
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hrflex/screens/Profiles/Company_Profile/company_profile_view.dart';
 import 'package:hrflex/common/apptheme.dart';
+import 'package:hrflex/screens/all_employee/all_employee_view.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
 import 'package:hrflex/screens/employee/profile/profile_view.dart';
+import 'package:hrflex/screens/message/message_view.dart';
 
 class CompanyHome extends StatefulWidget {
   const CompanyHome({super.key});
@@ -22,9 +25,9 @@ class _CompanyHomeState extends State<CompanyHome> {
     double height = MediaQuery.of(context).size.height;
     List<Widget> _widgetOptions = <Widget>[
       const DashboardView(),
-      Container(),
-      Container(),
-      ProfileView(),
+      AllEmployeeView('company'),
+      MessageView('company'),
+      CompanyProfileView(),
     ];
 
     return Scaffold(

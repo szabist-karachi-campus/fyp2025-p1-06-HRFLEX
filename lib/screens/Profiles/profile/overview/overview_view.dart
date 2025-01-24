@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
-import 'package:hrflex/screens/company_home/profile/overview/overview_viewModel.dart';
-import 'package:hrflex/screens/company_home/profile/widget/widget.dart';
+import 'package:hrflex/screens/Profiles/profile/overview/overview_viewModel.dart';
+import 'package:hrflex/screens/Profiles/profile/widget/widget.dart';
 import 'package:stacked/stacked.dart';
 
 class OverviewView extends StatelessWidget {
-  ProfileAll profileAll;
-  OverviewView({super.key, required this.profileAll});
+  OverviewView({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
-        viewModelBuilder: () => OverviewViewmodel(profileAll),
+        viewModelBuilder: () => OverviewViewmodel(),
         onViewModelReady: (viewModel) => viewModel.onready(),
         builder: (context, viewModel, child) {
           return SingleChildScrollView(
@@ -31,23 +33,34 @@ class OverviewView extends StatelessWidget {
                     children: [
                       ProfileWidget().overViewtitle(
                           height, width, "Employee ID", "SY-12345"),
-                      ProfileWidget().overViewtitle(height, width, "Phone",
-                          viewModel.profileAll?.overview.phoneNo ?? ""),
-                      ProfileWidget().overViewtitle(height, width, "Email",
-                          viewModel.profileAll?.overview.email ?? ""),
+                      ProfileWidget().overViewtitle(
+                          height,
+                          width,
+                          "Phone",
+                          GlobalizationProfile.Empprofile!.overview.phoneNo ??
+                              ""),
+                      ProfileWidget().overViewtitle(
+                          height,
+                          width,
+                          "Email",
+                          GlobalizationProfile.Empprofile!.overview.email ??
+                              ""),
                       ProfileWidget().overViewtitle(
                           height,
                           width,
                           "Birthday",
-                          viewModel.profileAll!.overview.birthday == ""
+                          GlobalizationProfile.Empprofile!.overview.birthday ==
+                                  ""
                               ? ""
                               : viewModel.format.format(DateTime.parse(
-                                  viewModel.profileAll!.overview.birthday))),
+                                  GlobalizationProfile
+                                      .Empprofile!.overview.birthday))),
                       ProfileWidget().overViewtitle(
                           height,
                           width,
                           "Gender",
-                          viewModel.profileAll?.overview.gender.toUpperCase() ??
+                          GlobalizationProfile.Empprofile!.overview.gender
+                                  .toUpperCase() ??
                               ""),
                     ],
                   ),
@@ -74,7 +87,7 @@ class OverviewView extends StatelessWidget {
                       Text(
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        viewModel.profileAll?.overview.address ?? "",
+                        GlobalizationProfile.Empprofile!.overview.address ?? "",
                         style: TextStyle(
                           color: Colors.grey.shade500,
                           fontFamily: "urbanist",
@@ -114,8 +127,8 @@ class OverviewView extends StatelessWidget {
                                     return ProfileWidget().profileChip(
                                         height,
                                         width,
-                                        viewModel.profileAll?.overview
-                                                .skills[index] ??
+                                        GlobalizationProfile.Empprofile!
+                                                .overview.skills[index] ??
                                             "");
                                   },
                                 )

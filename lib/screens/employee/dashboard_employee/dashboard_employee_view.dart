@@ -26,83 +26,10 @@ class DashboardEmployeeView extends StatelessWidget {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: PreferredSize(
-            preferredSize: Size(width, appBarHeight),
-            child: AppBar(
-              backgroundColor: Colors.white,
-              elevation: 15,
-              shadowColor: Colors.grey.withOpacity(0.1),
-              surfaceTintColor: Colors.white,
-              leading: Row(
-                children: [
-                  SizedBox(
-                    width: width * 0.03,
-                  ),
-                  Container(
-                    height: height * 0.05,
-                    width: height * 0.05,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(100),
-                      onTap: () => scaffoldKey.currentState?.openDrawer(),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.grey.shade300,
-                        ),
-                        child: ClipOval(
-                          child: CachedNetworkImage(
-                            imageUrl: GlobalizationProfile
-                                    .Empprofile!.profile.profile_image ??
-                                "",
-                            placeholder: (context, url) =>
-                                const CircularProgressIndicator(),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                Container(
-                  height: height * 0.045,
-                  width: height * 0.045,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.black54,
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(5.0),
-                    child: SvgPicture.asset("assets/svg/notification.svg"),
-                  ),
-                ),
-                SizedBox(width: width * 0.04),
-              ],
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CommonWidgets().text(
-                      text: GlobalizationProfile.Empprofile!.overview.name,
-                      fontSize: 18,
-                      fontweight: FontWeight.w600,
-                      color: Colors.black),
-                  CommonWidgets().text(
-                      text: GlobalizationProfile.Empprofile!.profile.jobTitle,
-                      fontSize: 14,
-                      fontweight: FontWeight.w400,
-                      color: Colors.black)
-                ],
-              ),
-            ),
-          ),
-          drawer: Drawer(
-            backgroundColor: Colors.white,
-            width: width * 0.7,
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.zero)),
-          ),
+              preferredSize: Size(width, appBarHeight),
+              child: CommonWidgets().appBarProfile(
+                  width, height, scaffoldKey, "DashboardEmployeeView")),
+          drawer: CommonWidgets().drawerWidget(width, height, context),
           body: SingleChildScrollView(
             child: Container(
               margin: EdgeInsets.symmetric(horizontal: width * 0.06),
@@ -130,7 +57,7 @@ class DashboardEmployeeView extends StatelessWidget {
                         boxShadow: [CommonWidgets().shadowBorder()]),
                     child: Column(
                       children: [
-                        // SizedBox(height: height * 0.01),
+                        SizedBox(height: height * 0.01),
                         // StreamBuilder<String>(
                         //   stream: viewModel.timeController.stream,
                         //   builder: (context, snapshot) {
@@ -144,6 +71,7 @@ class DashboardEmployeeView extends StatelessWidget {
                         //     return CircularProgressIndicator();
                         //   },
                         // ),
+
                         SizedBox(height: height * 0.01),
                         CommonWidgets().text(
                             text: "08:00 AM",
@@ -201,7 +129,7 @@ class DashboardEmployeeView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: height * 0.02),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -217,6 +145,7 @@ class DashboardEmployeeView extends StatelessWidget {
                           color: primaryLinear2)
                     ],
                   ),
+                  SizedBox(height: height * 0.01),
                   DashboardWidget().taskWidget(height, width, "aaa")
                 ],
               ),

@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/education.dart';
@@ -59,7 +60,6 @@ class AuthRepository {
           email: user["email"],
           isInitalSetup: user['isInitalSetup']);
       LocalizationServices().addCompany(company);
-
       GlobalizationCompany.company = company;
       return true;
     } else if (response.statusCode == 401) {
@@ -107,7 +107,8 @@ class AuthRepository {
       LocalizationServices localizationServices = LocalizationServices();
       final data = jsonDecode(response.body);
       final user = data['employee'];
-      // log(user.toString());
+      final profile = data['profile'];
+      log(profile.toString());
       Empoloyee employee = Empoloyee(
           id: user["_id"],
           employeeName: user['employeeName'],
@@ -129,8 +130,7 @@ class AuthRepository {
             jobTitle: empProfile['profile']['job_title'] ?? "",
             jobDescription: empProfile['profile']['job_description'] ?? "",
             joining_date: empProfile['profile']['joining_date'].toString(),
-            profile_image: empProfile['profile']['joining_date'] ?? ""),
-            
+            profile_image: empProfile['profile']['profile_image'] ?? ""),
         overview: Overview(
             employee_id: empProfile['overview']['employee_id'] ?? "",
             name: empProfile['overview']["name"] ?? "",
@@ -154,6 +154,7 @@ class AuthRepository {
       );
 
       localizationServices.addempProfile(profileAll);
+      GlobalizationProfile.Empprofile = profileAll;
 
       return [true, employee.role];
     } else if (response.statusCode == 401) {

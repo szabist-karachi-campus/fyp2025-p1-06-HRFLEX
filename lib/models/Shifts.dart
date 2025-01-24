@@ -34,10 +34,10 @@ class Shift {
   factory Shift.fromJson(Map<String, dynamic> json) {
     return Shift(
       shiftTitle: json['shift_title'] as String,
-      startAt: json['start_at'],
-      endAt: json['end_at'],
-      breakStartAt: json['break_start_at'],
-      breakEndAt: json['break_end_at'],
+      startAt: DateTime.parse(json['start_at']),
+      endAt: DateTime.parse(json['end_at']),
+      breakStartAt: DateTime.parse(json['break_start_at']),
+      breakEndAt: DateTime.parse(json['break_end_at']),
       totalWorkingHours: json['total_working_hours'] as String,
       totalBreakTime: json['total_break_time'] as String,
     );
