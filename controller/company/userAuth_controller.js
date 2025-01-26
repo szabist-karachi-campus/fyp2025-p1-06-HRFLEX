@@ -57,7 +57,7 @@ module.exports.signUp = async (req, res) => {
             created = await user.save();
             if (created) {
                 sendVerificationEmail(Companyname, email, user._id);
-                res.json(user);
+                return res.status(200).json({ status: "success", data: user });
             }
 
         }

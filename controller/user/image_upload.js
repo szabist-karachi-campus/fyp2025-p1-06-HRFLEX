@@ -2,6 +2,7 @@ const Profile = require('../../models/profile');
 const cloudinary = require('../../utils/cloudinary');
 const Employee = require('../../models/employee');
 const User = require('../../models/company');
+const CompanyProfile = require("../../models/company_profile");
 
 // Profile Image Upload Controller
 exports.uploadProfileImage = async (req, res) => {
@@ -14,7 +15,7 @@ exports.uploadProfileImage = async (req, res) => {
     }
 
     const employee = await Employee.findOne({ '_id': userId });
-    const company = await User.findOne({ userId });
+    const company = await User.findOne({ '_id': userId });
 
     if (employee) {
       const folderPath = `hrflex/${employee.company}/employees`;
@@ -53,9 +54,9 @@ exports.uploadProfileImage = async (req, res) => {
       });
 
       // Update the user's profile image in the database
-      const user = await Profile.findByIdAndUpdate(
-        userId,
-        { 'profile.profile_image': result.secure_url }, // Update the nested field
+      const user = await CompanyProfile.findOneAndUpdate(
+        { 'company_id': userId },
+        { 'company_image_url': result.secure_url }, // Update the nested field
         { new: true }// Save the Cloudinary URL in the database
 
       );

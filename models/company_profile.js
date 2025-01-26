@@ -79,6 +79,9 @@ const companyprofileschema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  company_image_url: {
+    type: String,
+  },
   company_slogan: {
     type: String,
     default: '',
@@ -138,7 +141,7 @@ const companyprofileschema = new mongoose.Schema({
     type: String,
     default: '',
   },
-  company_location: {
+  locations: {
     type: [locationSchema],
     default: [],
   },
