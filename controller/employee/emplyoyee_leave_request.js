@@ -111,3 +111,25 @@ module.exports.leave_request = async (req, res) => {
         return res.status(500).send({ error: 'Internal Server Error', details: error.message });
     }
 };
+
+
+module.exports.get_all_leaves = async (req, res) => {
+    const { employee_id } = req.body; // Get the employee_id from the URL parameters
+  
+    try {
+      // Query the LeaveStatus model to find all leave statuses for the employee
+      const leaveStatuses = await LeaveStatus.find({
+        sender_employee_id: employee_id, // Find all leave statuses with the given employee ID
+      });
+  
+      if (!leaveStatuses || leaveStatuses.length === 0) {
+        return res.status(404).json({ message: 'No leave statuses found for this employee' });
+      }
+  
+      // Send the leave status data as the response
+      res.status(200).json(leaveStatuses);
+    } catch (error) {
+      console.error('Error fetching leave statuses:', error);
+      res.status(500).json({ message: 'Error fetching leave statuses', error: error.message });
+    }
+  };
