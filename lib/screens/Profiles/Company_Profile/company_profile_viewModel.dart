@@ -4,10 +4,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
+import 'package:hrflex/models/company_profile.dart';
+import 'package:hrflex/repositories/company_data_repository.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stacked/stacked.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../repositories/profile_repository.dart';
 
 class CompanyProfileViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
@@ -60,6 +66,8 @@ class CompanyProfileViewmodel extends BaseViewModel {
   bool isLoading = false;
   bool isImageLoading = false;
   File? image;
+  String Imgurl = "";
+  bool imageLoading = false;
   String? selectedIndustry;
   final imagePicker = ImagePicker();
 
@@ -144,31 +152,33 @@ class CompanyProfileViewmodel extends BaseViewModel {
           source: ImageSource.gallery);
 
       if (pickedImage != null) {
-        isImageLoading = true;
+        imageLoading = true;
         notifyListeners();
         File? croppedImage = await _cropImage(File(pickedImage.path));
         if (croppedImage != null) {
           image = croppedImage;
           log("Image uploaded locally");
 
-          // await ProfileRepository()
-          //     .AddProfileImage(
-          //         GlobalizationProfile.Empprofile!.overview.employee_id, image!)
-          //     .then(
-          //   (value) {
-          //     if (value[0] == true) {
-          //       Imgurl = value[1];
-          //       imageLoading = false;
-          //       notifyListeners();
-          //     } else {
-          //       CommonWidgets().snackBar(value[0], context);
-          //       imageLoading = false;
-          //       notifyListeners();
-          //     }
-          //   },
-          // );
+          await ProfileRepository()
+              .AddProfileImage(
+                  GlobalizationCompanyprofile.companyProfile!.companyId, image!)
+              .then(
+            (value) {
+              if (value[0] == true) {
+                Imgurl = value[1];
+                imageLoading = false;
+                notifyListeners();
+              } else {
+                CommonWidgets().snackBar(value[0], context);
+                imageLoading = false;
+                notifyListeners();
+              }
+            },
+          );
+          log(Imgurl.toString());
           notifyListeners();
         }
+        notifyListeners();
       }
     } catch (e) {
       log(e.toString());
@@ -298,5 +308,55 @@ class CompanyProfileViewmodel extends BaseViewModel {
 
   String? validateInstagram(String? value) {
     return validateUrl(value);
+  }
+
+  void doneFun(BuildContext context) {
+    if (formKey.currentState!.validate()) {
+      CompanyProfile companydata = CompanyProfile(
+          companyId: GlobalizationCompanyprofile.companyProfile!.companyId,
+          companyName: companyName.text,
+          companyImgUrl: Imgurl,
+          companySlogan: companySlogan.text,
+          companyCreatedAt:
+              GlobalizationCompanyprofile.companyProfile!.companyCreatedAt,
+          companyOverview: companyDescription.text,
+          companyWebsite: websiteLinek.text,
+          companyPhone: phone.text,
+          email: email.text,
+          company_industry:
+              GlobalizationCompanyprofile.companyProfile!.company_industry,
+          companySizeMin: minEmployee.text,
+          companySizeMax: maxEmployee.text,
+          headQuarters: headQuaters.text,
+          companyLinkedinLink: linkedInLink.text,
+          companyGithubLink: githubLink.text,
+          companyFacebookLink: facebookLink.text,
+          companyTwitterLink: twitterLink.text,
+          companyInstagramLink: instagramLink.text,
+          companyLocation:
+              GlobalizationCompanyprofile.companyProfile!.companyLocation);
+
+      try {
+        isLoading = true;
+        notifyListeners();
+        CompanyDataRepository().companyProfileUpdate(companydata).then(
+          (value) {
+            if (value == true) {
+              CommonWidgets().successSnackBar("Successfully Added", context);
+              LocalizationServices().addCompanyProfile(companydata);
+              GlobalizationCompanyprofile.companyProfile = companydata;
+
+              isLoading = false;
+              notifyListeners();
+              Navigator.pop(context);
+            } else {}
+          },
+        );
+      } catch (e) {
+        log(e.toString());
+      }
+    } else {
+      log("not done");
+    }
   }
 }

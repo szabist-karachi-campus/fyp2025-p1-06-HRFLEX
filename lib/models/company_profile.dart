@@ -3,6 +3,7 @@ import 'package:hrflex/models/location.dart';
 class CompanyProfile {
   final String companyId;
   final String companyName;
+  final String companyImgUrl;
   final String companySlogan;
   final String companyCreatedAt;
   final String companyOverview;
@@ -23,6 +24,7 @@ class CompanyProfile {
   CompanyProfile({
     required this.companyId,
     required this.companyName,
+    required this.companyImgUrl,
     required this.companySlogan,
     required this.companyCreatedAt,
     required this.companyOverview,
@@ -45,6 +47,7 @@ class CompanyProfile {
     return CompanyProfile(
       companyId: json['company_id'],
       companyName: json['company_name'],
+      companyImgUrl: json["company_image_url"],
       companySlogan: json['company_slogan'],
       companyCreatedAt: json['company_created_at'],
       companyOverview: json['company_overview'],
@@ -60,8 +63,8 @@ class CompanyProfile {
       companyFacebookLink: json['company_facebook_link'],
       companyTwitterLink: json['company_twitter_link'],
       companyInstagramLink: json['company_instagram_link'],
-      companyLocation: (json['company_location'] as List)
-          .map((item) => Location.fromJson(item['company_location']))
+      companyLocation: (json['locations'] as List<dynamic>)
+          .map((item) => Location.fromJson(item))
           .toList(),
     );
   }
@@ -70,6 +73,7 @@ class CompanyProfile {
     return {
       'company_id': companyId,
       'company_name': companyName,
+      'company_image_url':companyImgUrl,
       'company_slogan': companySlogan,
       'company_created_at': companyCreatedAt,
       'company_overview': companyOverview,
@@ -85,9 +89,7 @@ class CompanyProfile {
       'company_facebook_link': companyFacebookLink,
       'company_twitter_link': companyTwitterLink,
       'company_instagram_link': companyInstagramLink,
-      'company_location': companyLocation
-          .map((location) => {'company_location': location.toJson()})
-          .toList(),
+      'locations': companyLocation.map((e) => e.toJson()).toList(),
     };
   }
 }

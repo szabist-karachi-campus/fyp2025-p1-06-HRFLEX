@@ -23,7 +23,7 @@ class ProfileWidget {
                   color: Colors.black),
               CommonWidgets().text(
                   text: subtitle,
-                  fontSize: height * 0.018,
+                  fontSize: height * 0.016,
                   fontweight: FontWeight.w600,
                   color: Colors.grey.shade400),
             ],

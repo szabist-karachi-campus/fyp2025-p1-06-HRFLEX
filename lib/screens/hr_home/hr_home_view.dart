@@ -11,12 +11,12 @@ class HrHomeView extends StatelessWidget {
 
   @override
   Widget build(context) {
+    double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => HrHomeViewmodel(),
       onViewModelReady: (viewModel) async => await viewModel.onready(),
       builder: (context, viewModel, child) {
-        double height = MediaQuery.of(context).size.height;
-        double width = MediaQuery.of(context).size.width;
         return Scaffold(
           appBar: AppBar(),
           drawer: Drawer(

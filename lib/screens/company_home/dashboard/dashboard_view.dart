@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
@@ -98,14 +99,14 @@ class DashboardView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonWidgets().text(
-                                text: "Good Morning",
+                                text: viewModel.getGreetingMessage(),
                                 fontSize: 14,
                                 fontweight: FontWeight.w600,
                                 color: Colors.black),
                             CommonWidgets().text(
-                                text:
-                                    GlobalizationCompany.company?.Companyname ??
-                                        "",
+                                text: GlobalizationCompanyprofile
+                                        .companyProfile?.companyName ??
+                                    "",
                                 fontSize: 26,
                                 fontweight: FontWeight.w700,
                                 color: Colors.black),

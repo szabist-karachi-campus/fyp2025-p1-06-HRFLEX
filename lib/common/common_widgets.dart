@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
+import 'package:hrflex/screens/employee/employee.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -377,6 +378,7 @@ class CommonWidgets {
       BuildContext context,
       double height,
       double width,
+      String bottomSheetTitle,
       List<String> options,
       String selectedValue,
       Function(String) fun) {
@@ -407,8 +409,8 @@ class CommonWidgets {
                               left: width * 0.06,
                               right: width * 0.06,
                               top: height * 0.025),
-                          child: const Text(
-                            "Select Designation",
+                          child: Text(
+                            bottomSheetTitle,
                             style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontFamily: "Urbanist",
@@ -764,98 +766,182 @@ class CommonWidgets {
               SizedBox(height: height * 0.01),
               Divider(),
               SizedBox(height: height * 0.01),
-              drawerButtons(
-                width: width,
-                height: height,
-                leadingSvg: "recruitment",
-                title: "New Recruitment",
-                ontap: () {},
-              ),
-              drawerButtons(
-                width: width,
-                height: height,
-                svgheight: height * 0.029,
-                leadingSvg: "request1",
-                title: "Leave Requests",
-                ontap: () {},
-              ),
-              drawerButtons(
-                width: width,
-                height: height,
-                svgheight: height * 0.032,
-                leadingSvg: "ticket",
-                title: "Tickets",
-                ontap: () {},
-              ),
-              drawerButtons(
-                width: width,
-                height: height,
-                svgheight: height * 0.032,
-                leadingSvg: "attendance",
-                title: "Attendance",
-                ontap: () {},
-              ),
-              drawerButtons(
-                width: width,
-                height: height,
-                svgheight: height * 0.032,
-                leadingSvg: "noti",
-                title: "Notifications",
-                ontap: () {},
-              ),
-              drawerButtons(
-                width: width,
-                height: height,
-                svgheight: height * 0.032,
-                leadingSvg: "logout",
-                title: "Logout",
-                ontap: () {
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return AlertDialog(
-                        title: const Text('Confirm Logout'),
-                        content:
-                            const Text('Are you sure you want to log out?'),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: const Text('Cancel'),
-                          ),
-                          ElevatedButton(
-                            onPressed: () async {
-                              SharedPreferences _prefs =
-                                  await SharedPreferences.getInstance();
+              GlobalizationEmployee.employee!.role == "employee"
+                  ? Column(
+                      children: [
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: 22,
+                          leadingSvg: "leave_request",
+                          title: "Request Leave",
+                          ontap: () {},
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "logout",
+                          title: "Logout",
+                          ontap: () {
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: const Text('Confirm Logout'),
+                                  content: const Text(
+                                      'Are you sure you want to log out?'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: const Text('Cancel'),
+                                    ),
+                                    ElevatedButton(
+                                      onPressed: () async {
+                                        SharedPreferences _prefs =
+                                            await SharedPreferences
+                                                .getInstance();
 
-                              _prefs.remove('employeeLogIn');
-                              Navigator.of(context).pop();
-                              // logout
-                              GlobalizationCompany
-                                  .globalizationCompanyInfoRemove();
-                              GlobalizationCompany.globalizationCompanyRemove();
-                              GlobalizationProfile
-                                  .removeGlobalizationProfileEmp();
-                              GlobalizationEmployee
-                                  .globalizationEmployeeRemove();
+                                        _prefs.remove('employeeLogIn');
+                                        Navigator.of(context).pop();
+                                        // logout
+                                        GlobalizationCompany
+                                            .globalizationCompanyInfoRemove();
+                                        GlobalizationCompany
+                                            .globalizationCompanyRemove();
+                                        GlobalizationProfile
+                                            .removeGlobalizationProfileEmp();
+                                        GlobalizationEmployee
+                                            .globalizationEmployeeRemove();
 
-                              LocalizationServices().removeEmpProfile();
-                              LocalizationServices().removeCompanyInitalInfo();
-                              LocalizationServices().removeEmployee();
-                              LocalizationServices().removeCompany();
+                                        LocalizationServices()
+                                            .removeEmpProfile();
+                                        LocalizationServices()
+                                            .removeCompanyInitalInfo();
+                                        LocalizationServices().removeEmployee();
+                                        LocalizationServices().removeCompany();
 
-                              Navigator.pushNamedAndRemoveUntil(
-                                  context, "/welcome", (route) => false);
-                            },
-                            child: const Text('Logout'),
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-              ),
+                                        Navigator.pushNamedAndRemoveUntil(
+                                            context,
+                                            "/welcome",
+                                            (route) => false);
+                                      },
+                                      child: const Text('Logout'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          leadingSvg: "recruitment",
+                          title: "New Recruitment",
+                          ontap: () {
+                            // Navigator.pushNamed(context, "/new_recruitment");
+                          },
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.029,
+                          leadingSvg: "request1",
+                          title: "Leave Requests",
+                          ontap: () {},
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "ticket",
+                          title: "Tickets",
+                          ontap: () {},
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "attendance",
+                          title: "Attendance",
+                          ontap: () {},
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "noti",
+                          title: "Notifications",
+                          ontap: () {},
+                        ),
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "logout",
+                          title: "Logout",
+                          ontap: () {
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: const Text('Confirm Logout'),
+                                  content: const Text(
+                                      'Are you sure you want to log out?'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: const Text('Cancel'),
+                                    ),
+                                    ElevatedButton(
+                                      onPressed: () async {
+                                        SharedPreferences _prefs =
+                                            await SharedPreferences
+                                                .getInstance();
+
+                                        _prefs.remove('employeeLogIn');
+                                        Navigator.of(context).pop();
+                                        // logout
+                                        GlobalizationCompany
+                                            .globalizationCompanyInfoRemove();
+                                        GlobalizationCompany
+                                            .globalizationCompanyRemove();
+                                        GlobalizationProfile
+                                            .removeGlobalizationProfileEmp();
+                                        GlobalizationEmployee
+                                            .globalizationEmployeeRemove();
+
+                                        LocalizationServices()
+                                            .removeEmpProfile();
+                                        LocalizationServices()
+                                            .removeCompanyInitalInfo();
+                                        LocalizationServices().removeEmployee();
+                                        LocalizationServices().removeCompany();
+
+                                        Navigator.pushNamedAndRemoveUntil(
+                                            context,
+                                            "/welcome",
+                                            (route) => false);
+                                      },
+                                      child: const Text('Logout'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
             ],
           ),
         ));

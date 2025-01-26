@@ -13,11 +13,13 @@ import 'package:stacked/stacked.dart';
 class AddLocationViewmodel extends BaseViewModel {
   bool isLoading = false;
 
-  void completeFun(BuildContext context, CompanyInitalData companyInitalData,
-      CompanyProfile companyProfile) {
+  Future<void> completeFun(
+      BuildContext context,
+      CompanyInitalData companyInitalData,
+      CompanyProfile companyProfile) async {
     isLoading = true;
     notifyListeners();
-
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
     try {
       CompanyDataRepository().addCompanyInitalData(companyInitalData).then(
         (value) {
@@ -29,13 +31,14 @@ class AddLocationViewmodel extends BaseViewModel {
                       LocalizationServices();
                   localizationServices.addCompanyProfile(companyProfile);
                   GlobalizationCompanyprofile.companyProfile = companyProfile;
+                  _prefs.setBool('initalSetup', true);
+                  isLoading = false;
+                  notifyListeners();
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+                      "/company_home", (route) => false);
                 }
               },
             );
-            isLoading = false;
-            notifyListeners();
-            Navigator.of(context)
-                .pushNamedAndRemoveUntil("/company_home", (route) => false);
           } else {
             isLoading = false;
             notifyListeners();

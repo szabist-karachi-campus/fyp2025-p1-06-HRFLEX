@@ -33,10 +33,10 @@ class AddLocationView extends StatelessWidget {
                       .appBar(context, "Company Location", true)),
               body: Column(
                 children: [
-                  GlobalizationCompany.locations.length == 0
+                  GlobalizationCompany.locations.isEmpty
                       ? Container(
                           height: height * 0.04,
-                          child: Text(
+                          child: const Text(
                             "No Location added",
                             style: TextStyle(
                                 fontFamily: "urbanist",
@@ -112,7 +112,8 @@ class AddLocationView extends StatelessWidget {
                       CompanyProfile companyProfile = CompanyProfile(
                           companyId: GlobalizationCompany.company!.id,
                           companyName:
-                              GlobalizationCompany.company!.Companyname,
+                              GlobalizationCompany.companyInfo!.companyName,
+                          companyImgUrl: "",
                           companySlogan: "",
                           companyCreatedAt: GlobalizationCompany
                               .companyInfo!.startingDate
@@ -120,9 +121,7 @@ class AddLocationView extends StatelessWidget {
                           companyOverview: "",
                           companyWebsite: "",
                           companyPhone: "",
-                          email: GlobalizationCompanyprofile
-                                  .companyProfile?.email ??
-                              "as",
+                          email: GlobalizationCompany.company?.email ?? "---",
                           company_industry:
                               GlobalizationCompany.companyInfo!.industry,
                           companySizeMin: "",
@@ -138,7 +137,7 @@ class AddLocationView extends StatelessWidget {
                       viewModel.completeFun(
                           context, companyInitalData, companyProfile);
 
-                      // log(companyInitalData.toJson().toString());
+                      log(companyInitalData.toJson().toString());
                       log(companyProfile.toJson().toString());
                     }
                   },

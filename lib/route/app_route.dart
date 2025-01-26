@@ -25,6 +25,7 @@ import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/hr_home/hr_home_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
+import 'package:hrflex/screens/new_recruitment/new_recruitment_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 
@@ -71,6 +72,9 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const CompanyInfoView());
       case "/add_location":
         return MaterialPageRoute(builder: (_) => const AddLocationView());
+
+      case "/new_recruitment":
+        return MaterialPageRoute(builder: (_) => const NewRecruitmentView());
 
       case "/google_location":
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());

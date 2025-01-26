@@ -33,7 +33,16 @@ class AuthRepository {
         .timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 200) {
-      log(response.body.toString());
+      final data = jsonDecode(response.body);
+      final user = data['user'];
+      Company company = Company(
+          id: user['_id'],
+          Companyname: user["Companyname"],
+          email: user["email"],
+          isInitalSetup: user["isInitalSetup"]);
+
+      LocalizationServices().addCompany(company);
+      GlobalizationCompany.company = company;
       return true;
     } else if (response.statusCode == 400) {
       return "Already registered.";

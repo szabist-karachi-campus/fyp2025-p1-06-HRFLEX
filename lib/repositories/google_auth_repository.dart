@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/company_profile.dart';
 import 'package:hrflex/services/localization_services.dart';
@@ -79,8 +80,6 @@ class GoogleAuth {
           final user = data['user'];
           final profile = data['profile'];
           // CompanyProfile companyProfile = CompanyProfile.fromJson(profile);
-          log(data.toString());
-
           Company company = Company(
               id: user['_id'],
               Companyname: user["Companyname"],
@@ -89,6 +88,9 @@ class GoogleAuth {
 
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
+          LocalizationServices()
+              .addCompanyProfile(CompanyProfile.fromJson(profile));
+          GlobalizationCompanyprofile.companyProfile = profile;
           log(profile.toString());
           _prefs.setBool('Companylogined', true);
           return true;
