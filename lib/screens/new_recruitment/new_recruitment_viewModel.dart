@@ -14,6 +14,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
   bool isLoading = false;
   String gender = "male";
   String? joiningDate;
+  String? joindate;
 
   TextEditingController employeeName = TextEditingController();
   TextEditingController employeeEmail = TextEditingController();
@@ -76,6 +77,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
 
     if (_picketDate != null) {
       var format = DateFormat("dd-MM-yyyy");
+      joindate = _picketDate.toString();
       joiningDate = format.format(_picketDate);
       notifyListeners();
     }
@@ -108,7 +110,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
             employeeName: empName,
             email: empEmail,
             gender: gender,
-            joinedAt: joiningDate!,
+            joinedAt: joindate!,
             designation: empDesignation,
             department: empDepartment,
             company: companyName!,
@@ -126,7 +128,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
                     "Employee Addedd Successfully", context);
               } else {
                 isLoading = false;
-                notifyListeners();  
+                notifyListeners();
                 CommonWidgets().snackBar(value, context);
               }
             },

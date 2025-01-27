@@ -13,6 +13,8 @@ const Color backgroundColor = const Color(0xffFFFFFF);
 
 const Color primaryTextColor = const Color(0xff212121);
 
+const Color lowColor = const Color(0xffCBB834);
+
 const Color secondaryTextColor = const Color(0xff2D9DFF);
 
 const Color secondaryBtnColor = const Color(0xffECE9EC);

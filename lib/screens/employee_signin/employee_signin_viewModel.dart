@@ -19,7 +19,7 @@ class EmployeeSigninViewmodel extends BaseViewModel {
   EmployeeSigninViewmodel() {
     if (kDebugMode) {
       emailController.text = "shaheerprojectsflutter@gmail.com";
-      passwordController.text = "mgj79nsl";
+      passwordController.text = "ba5mwbvv";
     }
   }
 
@@ -68,8 +68,6 @@ class EmployeeSigninViewmodel extends BaseViewModel {
             if (value[1] == "hr") {
               isLoading = false;
               notifyListeners();
-              // Navigator.of(context)
-              //     .pushNamedAndRemoveUntil('/hr_home', (_) => false);
               Navigator.of(context)
                   .pushNamedAndRemoveUntil('/employee', (_) => false);
             } else if (value[1] == "employee") {

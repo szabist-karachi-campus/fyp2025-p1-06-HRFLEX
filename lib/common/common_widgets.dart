@@ -775,7 +775,9 @@ class CommonWidgets {
                           svgheight: 22,
                           leadingSvg: "leave_request",
                           title: "Request Leave",
-                          ontap: () {},
+                          ontap: () {
+                            Navigator.pushNamed(context, "/all_request_leave");
+                          },
                         ),
                         drawerButtons(
                           width: width,
@@ -846,7 +848,7 @@ class CommonWidgets {
                           leadingSvg: "recruitment",
                           title: "New Recruitment",
                           ontap: () {
-                            // Navigator.pushNamed(context, "/new_recruitment");
+                            Navigator.pushNamed(context, "/new_recruitment");
                           },
                         ),
                         drawerButtons(
@@ -855,7 +857,9 @@ class CommonWidgets {
                           svgheight: height * 0.029,
                           leadingSvg: "request1",
                           title: "Leave Requests",
-                          ontap: () {},
+                          ontap: () {
+                            Navigator.pushNamed(context, "/all_leaves");
+                          },
                         ),
                         drawerButtons(
                           width: width,

@@ -26,6 +26,7 @@ class AddLocationWidgets {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Container(
+            margin: EdgeInsets.only(left: 4),
             height: height * 0.07,
             width: height * 0.07,
             decoration: const BoxDecoration(
@@ -43,52 +44,56 @@ class AddLocationWidgets {
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                children: [
-                  CommonWidgets().text(
-                      text: title,
-                      fontSize: 14,
-                      fontweight: FontWeight.w600,
-                      color: Colors.black),
-                  isDefault == true
-                      ? Container(
-                          height: height * 0.035,
-                          width: width * 0.16,
-                          margin: EdgeInsets.only(left: 12),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            color: Color.fromRGBO(27, 172, 75, 0.1),
-                          ),
-                          child: Center(
-                            child: CommonWidgets().text(
-                                text: "Default",
-                                fontSize: 10,
-                                fontweight: FontWeight.w600,
-                                color: primaryLinear1),
-                          ),
-                        )
-                      : Container(),
-                ],
-              ),
-              CommonWidgets().text(
-                  text: address,
-                  fontSize: 14,
-                  fontweight: FontWeight.w400,
-                  color: Color.fromRGBO(97, 97, 97, 1)),
-            ],
-          ),
-          const Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Icon(
-              Icons.edit,
-              color: primaryLinear1,
-              size: 25,
+          Container(
+            width: width * 0.65,
+            padding: EdgeInsets.only(left: 5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    CommonWidgets().text(
+                        text: title,
+                        fontSize: 14,
+                        fontweight: FontWeight.w600,
+                        color: Colors.black),
+                    isDefault == true
+                        ? Container(
+                            height: height * 0.035,
+                            width: width * 0.16,
+                            margin: EdgeInsets.only(left: 12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: Color.fromRGBO(27, 172, 75, 0.1),
+                            ),
+                            child: Center(
+                              child: CommonWidgets().text(
+                                  text: "Default",
+                                  fontSize: 10,
+                                  fontweight: FontWeight.w600,
+                                  color: primaryLinear1),
+                            ),
+                          )
+                        : Container(),
+                  ],
+                ),
+                CommonWidgets().text(
+                    text: address,
+                    fontSize: 14,
+                    fontweight: FontWeight.w400,
+                    color: Color.fromRGBO(97, 97, 97, 1)),
+              ],
             ),
-          )
+          ),
+          // const Padding(
+          //   padding: const EdgeInsets.all(12.0),
+          //   child: Icon(
+          //     Icons.edit,
+          //     color: primaryLinear1,
+          //     size: 25,
+          //   ),
+          // )
         ],
       ),
     );

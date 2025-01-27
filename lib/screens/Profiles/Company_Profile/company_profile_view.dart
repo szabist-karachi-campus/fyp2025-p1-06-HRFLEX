@@ -1,11 +1,8 @@
-import 'dart:developer';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
-import 'package:hrflex/models/company_profile.dart';
 import 'package:hrflex/screens/Profiles/Company_Profile/company_profile_viewModel.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/screens/Profiles/Company_Profile/company_profile_widgets.dart';

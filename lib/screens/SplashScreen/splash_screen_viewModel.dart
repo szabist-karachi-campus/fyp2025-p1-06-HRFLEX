@@ -56,7 +56,7 @@ class SplashScreenViewmodel extends BaseViewModel {
               context, '/employee', (route) => false);
         } else if (role == "employee") {
           Navigator.pushNamedAndRemoveUntil(
-              context, '/employee_home', (route) => false);
+              context, '/employee', (route) => false);
         }
       } else {
         Navigator.of(context).pushReplacementNamed(

@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/Leave_Request/add_leave_request/add_leave_request_view.dart';
+import 'package:hrflex/screens/Leave_Request/all_leaves/all_leaves_view.dart';
 import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
 import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
 import 'package:hrflex/screens/PopScreens/skill_popUp/skill_popUp_view.dart';
@@ -19,15 +21,14 @@ import 'package:hrflex/screens/inital_setup/inital_setup_screen/company_inital_s
 import 'package:hrflex/screens/company_signIn/company_signIn_view.dart';
 import 'package:hrflex/screens/company_signUp/company_signUp_view.dart';
 import 'package:hrflex/screens/defaultScreen/default_view.dart';
-import 'package:hrflex/screens/employee_home/employee_home_view.dart';
 import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
-import 'package:hrflex/screens/hr_home/hr_home_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
 import 'package:hrflex/screens/new_recruitment/new_recruitment_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
+import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -61,13 +62,16 @@ class AppRoute {
       case "/company_inital_setup":
         return MaterialPageRoute(
             builder: (_) => const CompanyInitalSetupView());
-      case "/hr_home":
-        return MaterialPageRoute(builder: (_) => const HrHomeView());
+
       case "/add_employee":
         return MaterialPageRoute(builder: (_) => const AddEmployeeView());
 
-      case "/employee_home":
-        return MaterialPageRoute(builder: (_) => const EmployeeHomeView());
+      case "/all_request_leave":
+        return MaterialPageRoute(builder: (_) => const AllRequestLeaveView());
+
+      case "/add_request_leave":
+        return MaterialPageRoute(builder: (_) => const AddLeaveRequestView());
+
       case "/company_info":
         return MaterialPageRoute(builder: (_) => const CompanyInfoView());
       case "/add_location":
@@ -80,6 +84,8 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());
       case "/employee":
         return MaterialPageRoute(builder: (_) => const Employee());
+              case "/all_leaves":
+        return MaterialPageRoute(builder: (_) => const AllLeavesView());
 
       case "/location_detail":
         Map<String, dynamic> message =

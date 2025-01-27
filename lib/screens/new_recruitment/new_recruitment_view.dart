@@ -316,7 +316,7 @@ class NewRecruitmentView extends StatelessWidget {
                         viewModel.employeeName.text,
                         viewModel.employeeEmail.text,
                         viewModel.gender,
-                        viewModel.joiningDate ?? "",
+                        viewModel.joiningDate!,
                         viewModel.employeeDesignation.text,
                         viewModel.selectedDepartment);
                   },
