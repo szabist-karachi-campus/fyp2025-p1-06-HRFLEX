@@ -69,7 +69,7 @@ class AddLocationWidgets {
                             ),
                             child: Center(
                               child: CommonWidgets().text(
-                                  text: "Default",
+                                  text: "Primary",
                                   fontSize: 10,
                                   fontweight: FontWeight.w600,
                                   color: primaryLinear1),

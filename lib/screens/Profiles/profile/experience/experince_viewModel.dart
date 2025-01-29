@@ -1,11 +1,20 @@
+import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class ExperinceViewmodel extends BaseViewModel {
-  int educationlength = 0;
-  int experiencelength = 0;
+  int? educationlength;
+  int? experiencelength;
+
+  void onready() {
+    educationlength =
+        GlobalizationProfile.Empprofile?.experience?.education.length ?? 0;
+    experiencelength =
+        GlobalizationProfile.Empprofile?.experience?.workExperience.length ?? 0;
+  }
 
   String calculateDuration(String startDateStr, String endDateStr) {
     DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss.SSS");

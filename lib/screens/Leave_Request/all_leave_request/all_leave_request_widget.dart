@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:intl/intl.dart';
 
 class AllLeaveRequestWidget {
   Widget LeaveWidget(
@@ -36,7 +37,8 @@ class AllLeaveRequestWidget {
                   color: Colors.black,
                 ),
                 CommonWidgets().text(
-                  text: "Applied at: $date",
+                  text:
+                      "Applied at: ${DateFormat("DD-MMM-yyyy").format(DateTime.parse(date))}",
                   fontSize: 14,
                   fontweight: FontWeight.w500,
                   color: Colors.black,
@@ -54,7 +56,11 @@ class AllLeaveRequestWidget {
             width: width * 0.18,
             height: height * 0.03,
             decoration: BoxDecoration(
-              color: lowColor.withOpacity(0.24),
+              color: status == "approved"
+                  ? Colors.green.withOpacity(0.2)
+                  : status == "rejected"
+                      ? Colors.red.withOpacity(0.2)
+                      : lowColor.withOpacity(0.2),
               borderRadius: BorderRadius.circular(4),
             ),
             child: Center(
@@ -62,7 +68,11 @@ class AllLeaveRequestWidget {
                   text: status,
                   fontSize: 12,
                   fontweight: FontWeight.w500,
-                  color: lowColor),
+                  color: status == "approved"
+                      ? Colors.green
+                      : status == "rejected"
+                          ? Colors.red
+                          : lowColor),
             ),
           )
         ],

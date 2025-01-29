@@ -8,7 +8,7 @@ class DashboardWidget {
     return Container(
       height: 40,
       width: 40,
-      margin: EdgeInsets.symmetric(horizontal: 20),
+      margin: EdgeInsets.only(left: 80),
       decoration: BoxDecoration(
           shape: BoxShape.circle,
           border:
@@ -96,6 +96,7 @@ class DashboardWidget {
     return Container(
       // margin: EdgeInsets.symmetric(horizontal: width * 0.06, vertical: 10),
       padding: EdgeInsets.symmetric(vertical: height * 0.012),
+      margin: EdgeInsets.symmetric(horizontal: width * 0.06),
       width: width,
       decoration: BoxDecoration(
           color: Colors.white,

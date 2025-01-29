@@ -49,11 +49,13 @@ class AllRequestLeaveView extends StatelessWidget {
                       } else if (snapshot.hasError) {
                         return Center(child: Text('Error: ${snapshot.error}'));
                       } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                        return CommonWidgets().italicText(
-                            text: "No Leave Requests",
-                            fontSize: 16,
-                            fontweight: FontWeight.w500,
-                            color: Colors.black);
+                        return Center(
+                          child: CommonWidgets().italicText(
+                              text: "No Leave Requests",
+                              fontSize: 16,
+                              fontweight: FontWeight.w500,
+                              color: Colors.black),
+                        );
                       } else {
                         List<LeaveRequest> leaveRequests = snapshot.data!;
                         return ListView.builder(
@@ -62,9 +64,8 @@ class AllRequestLeaveView extends StatelessWidget {
                             return AllLeaveRequestWidget().LeaveWidget(
                                 width,
                                 height,
-                                DateFormat("DD-MMM-yyyy").format(DateTime.parse(
                                     viewModel
-                                        .leaveRequests[index].requestSentAt)),
+                                        .leaveRequests[index].requestSentAt,
                                 viewModel.leaveRequests[index].receiverHrEmail,
                                 viewModel.leaveRequests[index].leaveStatus);
                           },

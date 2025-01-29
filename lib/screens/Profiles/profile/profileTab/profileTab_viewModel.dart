@@ -10,7 +10,7 @@ class ProfiletabViewmodel extends BaseViewModel {
   String? joinedAt;
 
   ProfiletabViewmodel() {
-    String? joingDate = GlobalizationProfile.Empprofile!.profile.joining_date;
+    String? joingDate = GlobalizationProfile.Empprofile!.profile!.joining_date;
 
     DateFormat format = DateFormat("DD-MMM-yyyy");
     joinedAt = format.format(DateTime.parse(joingDate!));

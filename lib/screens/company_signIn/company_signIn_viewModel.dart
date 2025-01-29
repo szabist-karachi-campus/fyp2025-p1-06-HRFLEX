@@ -22,7 +22,7 @@ class CompanySigninViewmodel extends BaseViewModel {
   CompanySigninViewmodel() {
     if (kDebugMode) {
       companyEmail.text = "m.shaheershahid12@gmail.com";
-      companyPassword.text = "123456aA";
+      companyPassword.text = "c0o17kpk";
     }
   }
 

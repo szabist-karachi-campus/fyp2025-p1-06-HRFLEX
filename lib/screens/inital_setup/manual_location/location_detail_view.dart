@@ -74,7 +74,7 @@ class LocationDetailView extends StatelessWidget {
                       width: width,
                       fun: viewModel.validateAddressTitle,
                       controller: viewModel.title,
-                      hintText: "E.g. Head Branch",
+                      hintText: "E.g. Head Branch Location",
                       keyboardType: TextInputType.streetAddress,
                       verticalPadding: height * 0.02,
                     ),
@@ -198,7 +198,7 @@ class LocationDetailView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         CommonWidgets().text(
-                            text: "Set as Default",
+                            text: "Set as Primary Location",
                             fontSize: 14,
                             fontweight: FontWeight.w500,
                             color: Colors.black),

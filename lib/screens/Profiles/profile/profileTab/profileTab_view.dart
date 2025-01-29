@@ -7,7 +7,7 @@ import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfiletabView extends StatelessWidget {
-  const  ProfiletabView({super.key});
+  const ProfiletabView({super.key});
 
   @override
   Widget build(context) {
@@ -41,7 +41,9 @@ class ProfiletabView extends StatelessWidget {
                           color: Colors.black),
                       Spacer(),
                       CommonWidgets().text(
-                          text: GlobalizationProfile.Empprofile!.profile.jobTitle ?? "",
+                          text: GlobalizationProfile
+                                  .Empprofile!.profile!.jobTitle ??
+                              "",
                           fontSize: height * 0.022,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
@@ -65,13 +67,15 @@ class ProfiletabView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CommonWidgets().text( 
+                      CommonWidgets().text(
                           text: "Job Description:",
                           fontSize: height * 0.02,
                           fontweight: FontWeight.w500,
                           color: Colors.black),
                       Text(
-                         GlobalizationProfile.Empprofile!.profile.jobDescription ?? "",
+                        GlobalizationProfile
+                                .Empprofile!.profile!.jobDescription ??
+                            "",
                         style: TextStyle(
                             fontSize: height * 0.02,
                             fontFamily: "urbanist",

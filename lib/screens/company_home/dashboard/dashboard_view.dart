@@ -10,7 +10,8 @@ import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardView extends StatelessWidget {
-  const DashboardView({super.key});
+  DashboardView({super.key});
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context) {
@@ -21,69 +22,19 @@ class DashboardView extends StatelessWidget {
       viewModelBuilder: () => DashboardViewmodel(),
       builder: (context, viewModel, child) {
         return Scaffold(
+          key: scaffoldKey,
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            title: const Text(
-              "Dashboard",
-              style: TextStyle(
-                  fontFamily: "urbanist",
-                  color: primaryLinear2,
-                  fontWeight: FontWeight.w700),
-            ),
-            actions: [
-              DashboardWidget().appBarActionIcon(height, "notification"),
-            ],
-          ),
-          drawer: Drawer(
-            child: Column(
-              children: [
-                SizedBox(height: height * 0.7),
-                InkWell(
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: const Text('Logout Confirmation'),
-                          content:
-                              const Text('Are you sure you want to logout?'),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                              child: const Text('Cancel'),
-                            ),
-                            ElevatedButton(
-                              onPressed: () {
-                                viewModel.logoutFun(context);
-                              },
-                              child: const Text('Logout'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  child: Container(
-                    height: 40,
-                    width: 100,
-                    decoration: const BoxDecoration(color: primaryLinear2),
-                    child: const Center(
-                      child: Text(
-                        "Logout",
-                        style: TextStyle(
-                            fontFamily: "Urbanist",
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                  ),
-                )
-              ],
-            ),
+          appBar: PreferredSize(
+              preferredSize: Size(width, appBatHeight),
+              child: CommonWidgets()
+                  .appBarProfile(width, height, scaffoldKey, "company")),
+          drawer: CommonWidgets().companyDrawerWidget(
+            width,
+            height,
+            context,
+            () {
+              viewModel.logoutFun(context);
+            },
           ),
           body: Stack(
             children: [

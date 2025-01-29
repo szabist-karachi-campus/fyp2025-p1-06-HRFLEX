@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/http.dart';
 
 class ProfileRepository {
   final String? _baseurl = dotenv.env['BASEURL'];
@@ -58,6 +57,41 @@ class ProfileRepository {
     } catch (e) {
       log('error: $e');
       return ["Server Error"];
+    }
+  }
+
+  Future<List<ProfileAll>> getEmployeeProfiles(String companyId) async {
+    final url =
+        Uri.parse('$_baseurl/get_all_profiles/$companyId'); // API endpoint
+
+    try {
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+
+        log(data['profiles'].toString());
+
+        if (data['success'] == true && data['profiles'] != null) {
+          List<ProfileAll> profileAllList = [];
+          for (var item in data["profiles"]) {
+            profileAllList
+                .add(ProfileAll.fromJson(item as Map<String, dynamic>));
+          }
+
+          log(profileAllList.toString());
+          return profileAllList;
+        } else {
+          throw Exception('No profiles found for company_id: $companyId');
+        }
+      } else if (response.statusCode == 404) {
+        return [];
+      } else {
+        return [];
+      }
+    } catch (e) {
+      log(e.toString());
+      throw Exception('Error occurred: $e');
     }
   }
 }

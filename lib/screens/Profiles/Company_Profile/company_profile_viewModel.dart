@@ -41,13 +41,17 @@ class CompanyProfileViewmodel extends BaseViewModel {
     websiteLinek.text =
         GlobalizationCompanyprofile.companyProfile?.companyWebsite ?? "";
     phone.text = GlobalizationCompanyprofile.companyProfile?.companyPhone ?? "";
+    companyDescription.text =
+        GlobalizationCompanyprofile.companyProfile?.companyOverview ?? "";
 
     // email
     email.text = GlobalizationCompanyprofile.companyProfile?.email ?? "";
     minEmployee.text =
         GlobalizationCompanyprofile.companyProfile?.companySizeMin ?? "";
-    headQuaters.text =
+    maxEmployee.text =
         GlobalizationCompanyprofile.companyProfile?.companySizeMax ?? "";
+    headQuaters.text =
+        GlobalizationCompanyprofile.companyProfile?.headQuarters ?? "";
     linkedInLink.text =
         GlobalizationCompanyprofile.companyProfile?.companyLinkedinLink ?? "";
     githubLink.text =
@@ -61,6 +65,8 @@ class CompanyProfileViewmodel extends BaseViewModel {
 
     // industry
     // location
+
+    Imgurl = GlobalizationCompanyprofile.companyProfile?.companyImgUrl ?? "";
   }
 
   bool isLoading = false;
@@ -130,18 +136,23 @@ class CompanyProfileViewmodel extends BaseViewModel {
   }
 
   // Function to open a URL
+
   Future<void> openURL(String url, BuildContext context) async {
-    if (url != "") {
-      final Uri uri = Uri.parse(url);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri,
-            mode: LaunchMode
-                .externalApplication); // Opens in the device's browser
-      } else {
-        CommonWidgets().snackBar("Can not lauch url", context);
-      }
+    final Uri? uri = Uri.parse(url);
+
+    log(uri.toString());
+
+    if (uri == null || !uri.hasAbsolutePath) {
+      // Show error if URL is invalid
+      CommonWidgets().snackBar("Invalid url", context);
+      return;
+    }
+
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
-      CommonWidgets().snackBar("Can not lauch url", context);
+      // Handle case where the URL can not  be launched
+      print('Could not launch URL: $url');
     }
   }
 

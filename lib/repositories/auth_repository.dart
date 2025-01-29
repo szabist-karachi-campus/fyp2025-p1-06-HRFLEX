@@ -4,10 +4,12 @@ import 'dart:async';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/company_profile.dart';
 import 'package:hrflex/models/education.dart';
 import 'package:hrflex/models/experience.dart';
 import 'package:hrflex/models/overview.dart';
@@ -62,6 +64,7 @@ class AuthRepository {
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       final user = data['data'];
+      final profile = data['profile'];
       log(user.toString());
       Company company = Company(
           id: user['_id'],
@@ -70,6 +73,10 @@ class AuthRepository {
           isInitalSetup: user['isInitalSetup']);
       LocalizationServices().addCompany(company);
       GlobalizationCompany.company = company;
+      LocalizationServices()
+          .addCompanyProfile(CompanyProfile.fromJson(profile));
+      GlobalizationCompanyprofile.companyProfile =
+          CompanyProfile.fromJson(profile);
       return true;
     } else if (response.statusCode == 401) {
       return "wrong credentials";
@@ -117,7 +124,8 @@ class AuthRepository {
       final data = jsonDecode(response.body);
       final user = data['employee'];
       final profile = data['profile'];
-      log(profile.toString());
+      // log(profile.toString());
+
       Empoloyee employee = Empoloyee(
           id: user["_id"],
           employeeName: user['employeeName'],
@@ -133,7 +141,9 @@ class AuthRepository {
       GlobalizationEmployee.employee = employee;
 
       final empProfile = data["empProfile"];
-      log(empProfile.toString());
+
+      log("employee Profile data ${empProfile.toString()}");
+
       ProfileAll profileAll = ProfileAll(
         profile: Profile(
             jobTitle: empProfile['profile']['job_title'] ?? "",
@@ -153,12 +163,12 @@ class AuthRepository {
                 []),
         experience: Experience(
           workExperience:
-              (empProfile['experience']?["work_experience"] as List<dynamic>?)
-                      ?.cast<WorkExperience>() ??
-                  [],
-          education: (empProfile['experience']?["education"] as List<dynamic>?)
-                  ?.cast<Education>() ??
-              [],
+              (empProfile['experience']['work_experience'] as List<dynamic>?)!
+                  .map((item) => WorkExperience.fromJson(item))
+                  .toList(),
+          education: (empProfile['experience']['education'] as List<dynamic>?)!
+              .map((item) => Education.fromJson(item))
+              .toList(),
         ),
       );
 

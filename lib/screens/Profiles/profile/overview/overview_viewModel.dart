@@ -7,14 +7,13 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class OverviewViewmodel extends BaseViewModel {
-
   int skillsLength = 0;
-  DateFormat format = DateFormat("MMM-yyyy");
+  DateFormat format = DateFormat("DD-MMM-yyyy");
 
   OverviewViewmodel() {
     // this.profileAll = profile;
     // notifyListeners();
-    skillsLength = GlobalizationProfile.Empprofile!.overview.skills.length;
+    skillsLength = GlobalizationProfile.Empprofile!.overview!.skills!.length;
   }
 
   Future<void> onready() async {

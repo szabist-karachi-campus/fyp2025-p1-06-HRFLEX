@@ -20,7 +20,7 @@ class ExperiencePopupViewmodel extends BaseViewModel {
     'Part-time',
     'Self-employed',
     'Freelance',
-    'Contrace',
+    'Contract',
     'Internship',
     'Apprenticeship',
     'Seasonal'

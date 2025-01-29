@@ -90,7 +90,8 @@ class GoogleAuth {
           GlobalizationCompany.company = company;
           LocalizationServices()
               .addCompanyProfile(CompanyProfile.fromJson(profile));
-          GlobalizationCompanyprofile.companyProfile = profile;
+          GlobalizationCompanyprofile.companyProfile =
+              CompanyProfile.fromJson(profile);
           log(profile.toString());
           _prefs.setBool('Companylogined', true);
           return true;

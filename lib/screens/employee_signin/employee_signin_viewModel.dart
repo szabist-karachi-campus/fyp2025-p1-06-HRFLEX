@@ -18,8 +18,11 @@ class EmployeeSigninViewmodel extends BaseViewModel {
 
   EmployeeSigninViewmodel() {
     if (kDebugMode) {
-      emailController.text = "shaheerprojectsflutter@gmail.com";
-      passwordController.text = "ba5mwbvv";
+      // emailController.text = "shaheerprojectsflutter@gmail.com";
+      // passwordController.text = "ba5mwbvv";
+
+      emailController.text = "m.shaheershahid12@gmail.com";
+      passwordController.text = "27f1y3st";
     }
   }
 

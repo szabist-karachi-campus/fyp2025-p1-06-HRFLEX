@@ -14,8 +14,12 @@ class ExperinceView extends StatelessWidget {
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
-    return ViewModelBuilder.nonReactive(
+    return ViewModelBuilder.reactive(
       viewModelBuilder: () => ExperinceViewmodel(),
+      onViewModelReady: (viewModel) {
+        viewModel.onready();
+        viewModel.notifyListeners();
+      },
       builder: (context, viewModel, child) {
         return SingleChildScrollView(
           child: Column(
@@ -24,7 +28,7 @@ class ExperinceView extends StatelessWidget {
               SizedBox(height: height * 0.02),
               ExperinceWidget()
                   .experinceTitleWidget(height, width, "Experience"),
-              viewModel.educationlength == 0
+              viewModel.experiencelength == 0
                   ? Center(
                       child: CommonWidgets().italicText(
                           text: "No Expereience Added",
@@ -46,40 +50,42 @@ class ExperinceView extends StatelessWidget {
                       child: Column(
                         children: [
                           ...List.generate(
-                            viewModel.experiencelength,
+                            GlobalizationProfile.Empprofile?.experience
+                                    ?.workExperience.length ??
+                                0,
                             (index) {
                               DateFormat format = DateFormat("MMM-yyyy");
                               return ExperinceWidget().experinceWidget(
                                 height,
                                 width,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .workExperience[index].title,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .workExperience[index].company,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .workExperience[index].jobType,
                                 format
                                     .format(GlobalizationProfile
                                         .Empprofile!
-                                        .experience
+                                        .experience!
                                         .workExperience[index]
                                         .startingDate)
                                     .toString(),
                                 format
                                     .format(GlobalizationProfile
                                         .Empprofile!
-                                        .experience
+                                        .experience!
                                         .workExperience[index]
                                         .endingDate)
                                     .toString(),
                                 viewModel.calculateDuration(
-                                    GlobalizationProfile.Empprofile!.experience
+                                    GlobalizationProfile.Empprofile!.experience!
                                         .workExperience[index].startingDate
                                         .toString(),
-                                    GlobalizationProfile.Empprofile!.experience
+                                    GlobalizationProfile.Empprofile!.experience!
                                         .workExperience[index].endingDate
                                         .toString()),
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .workExperience[index].jobLocation,
                               );
                             },
@@ -111,20 +117,22 @@ class ExperinceView extends StatelessWidget {
                       child: Column(
                         children: [
                           ...List.generate(
-                            viewModel.educationlength,
+                            GlobalizationProfile
+                                    .Empprofile?.experience?.education.length ??
+                                0,
                             (index) {
                               return ExperinceWidget().experinceEduWidget(
                                 height,
                                 width,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .education[index].institute,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .education[index].degreeName,
-                                GlobalizationProfile.Empprofile!.experience
+                                GlobalizationProfile.Empprofile!.experience!
                                     .education[index].startingDate
                                     .toString(),
                                 GlobalizationProfile
-                                    .Empprofile!.experience.education[index]
+                                    .Empprofile!.experience!.education[index]
                                     .toString(),
                               );
                             },

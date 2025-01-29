@@ -18,11 +18,11 @@ class WorkExperience {
   factory WorkExperience.fromJson(Map<String, dynamic> json) {
     return WorkExperience(
       title: json['title'],
-      company: json['company'],
+      company: json['company'] ,
       jobType: json['job_type'],
       startingDate: DateTime.parse(json['starting_date']),
       endingDate: DateTime.parse(json['ending_date']),
-      jobLocation: json['job_location'],
+      jobLocation: json['job_location'] ,
     );
   }
 

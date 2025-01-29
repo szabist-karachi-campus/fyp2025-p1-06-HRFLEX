@@ -24,8 +24,9 @@ class _CompanyHomeState extends State<CompanyHome> {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     List<Widget> _widgetOptions = <Widget>[
-      const DashboardView(),
+      DashboardView(),
       AllEmployeeView('company'),
+      // Scaffold(backgroundColor: Colors.white),
       MessageView('company'),
       CompanyProfileView(),
     ];

@@ -46,8 +46,7 @@ class AddLeaveRequestView extends StatelessWidget {
                             padding:
                                 EdgeInsets.symmetric(horizontal: width * 0.04),
                             child: CommonWidgets().text(
-                                text:
-                                    "To: ${GlobalizationEmployee.employee!.company}'s HR",
+                                text: "To: HR",
                                 fontSize: 16,
                                 fontweight: FontWeight.w600,
                                 color: Colors.black),

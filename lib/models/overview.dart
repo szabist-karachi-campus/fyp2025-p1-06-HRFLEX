@@ -1,13 +1,13 @@
 // Overview Model
 class Overview {
   final employee_id;
-  final String name;
-  final String phoneNo;
-  final String email;
-  final String birthday;
-  final String gender;
-  final String address;
-  final List<String> skills;
+  final String? name;
+  final String? phoneNo;
+  final String? email;
+  final String? birthday;
+  final String? gender;
+  final String? address;
+  final List<String>? skills;
 
   Overview({
     required this.employee_id,

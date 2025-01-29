@@ -37,14 +37,14 @@ class EmployeeSigninView extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.045),
                       CommonWidgets().Input(
-                        controller: viewModel.emailController,
-                        hintText: "Email",
-                        icon: "Profile.svg",
-                        keyboardType: TextInputType.emailAddress,
-                        width: width,
-                        height: 60,
-                        fun: viewModel.validateEmail,verticalPadding: 18
-                      ),
+                          controller: viewModel.emailController,
+                          hintText: "Email",
+                          icon: "Profile.svg",
+                          keyboardType: TextInputType.emailAddress,
+                          width: width,
+                          height: 60,
+                          fun: viewModel.validateEmail,
+                          verticalPadding: 18),
                       SizedBox(height: height * 0.025),
                       CommonWidgets().Passwordnput(
                         height: height,

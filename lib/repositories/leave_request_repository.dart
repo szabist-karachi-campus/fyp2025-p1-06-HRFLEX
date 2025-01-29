@@ -85,4 +85,55 @@ class LeaveRequestRepository {
       return [];
     }
   }
+
+  Future<List<LeaveRequest>> getAllLeavesRequests(
+      String company_id, hr_id) async {
+    final uri = Uri.parse("$_baseurl/get_all_requests");
+
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        // Convert the map to a JSON string
+        "company_id": company_id,
+        "hr_id": hr_id,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => LeaveRequest.fromJson(json)).toList();
+    } else if (response.statusCode == 404) {
+      log("no data");
+      return [];
+    } else {
+      throw Exception('Failed to load leave requests');
+    }
+  }
+
+  Future<dynamic> approveRejectLeave(
+      {required String leave_id,
+      required String leave_status,
+      required String hr_id}) async {
+    final data = jsonEncode({
+      "leave_id": leave_id,
+      "leave_status": leave_status,
+      "hr_id": hr_id,
+    });
+
+    log(data);
+
+    final uri = Uri.parse("$_baseurl/approve_or_reject_leave");
+
+    final response = await http.post(uri,
+        headers: {'Content-Type': 'application/json'}, body: data);
+
+    if (response.statusCode == 200) {
+      return true;
+    } else if (response.statusCode == 400) {
+      return "Invalid leave status";
+    } else {
+      return "something went wrong";
+    }
+  }
 }

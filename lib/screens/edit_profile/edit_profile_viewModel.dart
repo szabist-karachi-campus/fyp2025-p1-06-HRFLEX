@@ -37,15 +37,15 @@ class EditProfileViewmodel extends BaseViewModel {
   TextEditingController jobDescriptionController = TextEditingController();
 
   EditProfileViewmodel() {
-    nameController.text = GlobalizationProfile.Empprofile!.overview.name;
-    phoneController.text = GlobalizationProfile.Empprofile!.overview.phoneNo;
-    emailAddress.text = GlobalizationProfile.Empprofile!.overview.email;
-    addressController.text = GlobalizationProfile.Empprofile!.overview.address;
+    nameController.text = GlobalizationProfile.Empprofile!.overview!.name!;
+    phoneController.text = GlobalizationProfile.Empprofile!.overview!.phoneNo!;
+    emailAddress.text = GlobalizationProfile.Empprofile!.overview!.email!;
+    addressController.text = GlobalizationProfile.Empprofile!.overview!.address!;
     jobTitleController.text =
-        GlobalizationProfile.Empprofile!.profile.jobTitle!;
+        GlobalizationProfile.Empprofile!.profile!.jobTitle!;
     jobDescriptionController.text =
-        GlobalizationProfile.Empprofile!.profile.jobDescription!;
-    Imgurl = GlobalizationProfile.Empprofile!.profile.profile_image!;
+        GlobalizationProfile.Empprofile!.profile!.jobDescription!;
+    Imgurl = GlobalizationProfile.Empprofile!.profile!.profile_image!;
   }
 
   List<String> skills = [""];
@@ -117,7 +117,7 @@ class EditProfileViewmodel extends BaseViewModel {
 
           await ProfileRepository()
               .AddProfileImage(
-                  GlobalizationProfile.Empprofile!.overview.employee_id, image!)
+                  GlobalizationProfile.Empprofile!.overview!.employee_id, image!)
               .then(
             (value) {
               if (value[0] == true) {
@@ -306,7 +306,7 @@ class EditProfileViewmodel extends BaseViewModel {
       Profile profile = Profile(
         jobTitle: jobTitleController.text,
         jobDescription: jobDescriptionController.text,
-        joining_date: GlobalizationProfile.Empprofile!.profile.joining_date,
+        joining_date: GlobalizationProfile.Empprofile!.profile!.joining_date,
         profile_image: Imgurl,
       );
 

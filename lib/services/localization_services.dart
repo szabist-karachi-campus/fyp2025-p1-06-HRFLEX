@@ -148,7 +148,7 @@ class LocalizationServices {
     String profile = jsonEncode(profileAll.toJson());
     _prefs.setString("empProfile", profile);
 
-    log(_prefs.getString("empProfile").toString());
+    log("sharedpreferences data: ${_prefs.getString("empProfile").toString()}");
   }
 
   Future<void> removeEmpProfile() async {
@@ -162,7 +162,7 @@ class LocalizationServices {
     return ProfileAll.fromJson(jsonDecode(profile!));
   }
 
-    Future<CompanyProfile> getCompanyProfile() async {
+  Future<CompanyProfile> getCompanyProfile() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     String? companyProfile = _prefs.getString("companyProfile");
     return CompanyProfile.fromJson(jsonDecode(companyProfile!));

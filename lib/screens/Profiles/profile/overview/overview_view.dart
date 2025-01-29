@@ -37,13 +37,13 @@ class OverviewView extends StatelessWidget {
                           height,
                           width,
                           "Phone",
-                          GlobalizationProfile.Empprofile!.overview.phoneNo ??
+                          GlobalizationProfile.Empprofile!.overview?.phoneNo ??
                               ""),
                       ProfileWidget().overViewtitle(
                           height,
                           width,
                           "Email",
-                          GlobalizationProfile.Empprofile!.overview.email ??
+                          GlobalizationProfile.Empprofile!.overview?.email ??
                               ""),
                       ProfileWidget().overViewtitle(
                           height,
@@ -54,12 +54,12 @@ class OverviewView extends StatelessWidget {
                               ? ""
                               : viewModel.format.format(DateTime.parse(
                                   GlobalizationProfile
-                                      .Empprofile!.overview.birthday))),
+                                      .Empprofile!.overview!.birthday!))),
                       ProfileWidget().overViewtitle(
                           height,
                           width,
                           "Gender",
-                          GlobalizationProfile.Empprofile!.overview.gender
+                          GlobalizationProfile.Empprofile!.overview?.gender!
                                   .toUpperCase() ??
                               ""),
                     ],
@@ -87,7 +87,8 @@ class OverviewView extends StatelessWidget {
                       Text(
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        GlobalizationProfile.Empprofile!.overview.address ?? "",
+                        GlobalizationProfile.Empprofile!.overview!.address ??
+                            "",
                         style: TextStyle(
                           color: Colors.grey.shade500,
                           fontFamily: "urbanist",
@@ -128,7 +129,7 @@ class OverviewView extends StatelessWidget {
                                         height,
                                         width,
                                         GlobalizationProfile.Empprofile!
-                                                .overview.skills[index] ??
+                                                .overview!.skills?[index] ??
                                             "");
                                   },
                                 )

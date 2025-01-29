@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
@@ -36,16 +38,26 @@ class ProfileView extends StatelessWidget {
                         isScrollControlled: true,
                         context: context,
                         builder: (context) {
-                          return Container(
-                            height: height - appBatHeight,
-                            width: width,
-                            decoration: const BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(24),
-                                    topRight: Radius.circular(24))),
-                            child: EditProfileView(),
-                          );
+                          double keyboardHeight =
+                              MediaQuery.of(context).viewInsets.bottom;
+                          return StatefulBuilder(builder: (context, setState) {
+                            return Container(
+                              height: height - appBatHeight,
+                              width: width,
+                              decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(24),
+                                      topRight: Radius.circular(24))),
+                              child: EditProfileView(
+                                () {
+                                  log("updated");
+                                  viewModel.notifyListeners();
+                                },
+                                keyboardHeight
+                              ),
+                            );
+                          });
                         },
                       );
                     },
@@ -78,7 +90,7 @@ class ProfileView extends StatelessWidget {
                           ],
                         ),
                         child: GlobalizationProfile
-                                    .Empprofile!.profile.profile_image ==
+                                    .Empprofile!.profile!.profile_image ==
                                 ""
                             ? SvgPicture.asset(
                                 "assets/svg/profileImg.svg",
@@ -95,7 +107,7 @@ class ProfileView extends StatelessWidget {
                                 clipBehavior: Clip
                                     .antiAlias, // Clip the child widget to the container shape
                                 child: Image.network(GlobalizationProfile
-                                    .Empprofile!.profile.profile_image!),
+                                    .Empprofile!.profile!.profile_image!),
 
                                 // : Image.network(viewModel
                                 //     .profileAll!.profile.profile_image!),
@@ -105,7 +117,7 @@ class ProfileView extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: height * 0.01),
                         child: CommonWidgets().text(
                             text:
-                                GlobalizationProfile.Empprofile!.overview.name,
+                                GlobalizationProfile.Empprofile!.overview!.name,
                             fontSize: height * 0.025,
                             fontweight: FontWeight.w600,
                             color: Colors.black),

@@ -31,106 +31,113 @@ class DashboardEmployeeView extends StatelessWidget {
                   width, height, scaffoldKey, "DashboardEmployeeView")),
           drawer: CommonWidgets().drawerWidget(width, height, context),
           body: SingleChildScrollView(
-            child: Container(
-              margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: height * 0.015),
-                  CommonWidgets().text(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: height * 0.015),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: CommonWidgets().text(
                       text: viewModel.getGreetingMessage(),
                       fontSize: 14,
                       fontweight: FontWeight.w600,
                       color: Colors.black),
-                  CommonWidgets().text(
+                ),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: CommonWidgets().text(
                       text: GlobalizationProfile.Empprofile!.overview.name,
                       fontSize: 20,
                       fontweight: FontWeight.w600,
                       color: Colors.black),
-                  SizedBox(height: height * 0.015),
-                  Container(
-                    height: height * 0.4,
-                    width: width,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Colors.white,
-                        boxShadow: [CommonWidgets().shadowBorder()]),
-                    child: Column(
-                      children: [
-                        SizedBox(height: height * 0.01),
-                        // StreamBuilder<String>(
-                        //   stream: viewModel.timeController.stream,
-                        //   builder: (context, snapshot) {
-                        //     if (snapshot.hasData) {
-                        //       return CommonWidgets().text(
-                        //           text: snapshot.data,
-                        //           fontSize: 32,
-                        //           fontweight: FontWeight.w700,
-                        //           color: Colors.black);
-                        //     }
-                        //     return CircularProgressIndicator();
-                        //   },
-                        // ),
+                ),
+                SizedBox(height: height * 0.015),
+                Container(
+                  height: height * 0.4,
+                  width: width,
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: Colors.white,
+                      boxShadow: [CommonWidgets().shadowBorder()]),
+                  child: Column(
+                    children: [
+                      // SizedBox(height: height * 0.01),
+                      // StreamBuilder<String>(
+                      //   stream: viewModel.timeController.stream,
+                      //   builder: (context, snapshot) {
+                      //     if (snapshot.hasData) {
+                      //       return CommonWidgets().text(
+                      //           text: snapshot.data,
+                      //           fontSize: 32,
+                      //           fontweight: FontWeight.w700,
+                      //           color: Colors.black);
+                      //     }
+                      //     return CircularProgressIndicator();
+                      //   },
+                      // ),
 
-                        SizedBox(height: height * 0.01),
-                        CommonWidgets().text(
-                            text: "08:00 AM",
-                            fontSize: 28,
-                            fontweight: FontWeight.w700,
-                            color: Colors.black),
+                      SizedBox(height: height * 0.01),
+                      CommonWidgets().text(
+                          text: "08:00 AM",
+                          fontSize: 28,
+                          fontweight: FontWeight.w700,
+                          color: Colors.black),
 
-                        CommonWidgets().text(
-                            text: viewModel.getCurrentDate(),
-                            fontSize: 16,
-                            fontweight: FontWeight.w500,
-                            color: Colors.grey.shade400),
-                        SizedBox(height: height * 0.01),
-                        Container(
-                          height: height * 0.17,
-                          width: height * 0.17,
-                          decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                  colors: [primaryLinear1, primaryLinear2],
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter),
-                              shape: BoxShape.circle),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  SizedBox(
-                                    width: width * 0.095,
-                                  ),
-                                  SvgPicture.asset("assets/svg/tap.svg",
-                                      height: height * 0.09),
-                                ],
-                              ),
-                              CommonWidgets().text(
-                                  text: "CLOCK-IN",
-                                  fontSize: 14,
-                                  fontweight: FontWeight.w600,
-                                  color: Colors.white)
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: height * 0.025),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      CommonWidgets().text(
+                          text: viewModel.getCurrentDate(),
+                          fontSize: 16,
+                          fontweight: FontWeight.w500,
+                          color: Colors.grey.shade400),
+                      SizedBox(height: height * 0.01),
+                      Container(
+                        height: height * 0.17,
+                        width: height * 0.17,
+                        decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                                colors: [primaryLinear1, primaryLinear2],
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter),
+                            shape: BoxShape.circle),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            DashboardEmployeeWidget().statusWidget(
-                                height, "08:00 AM", "in", "Clock-In"),
-                            DashboardEmployeeWidget().statusWidget(
-                                height, "-- / --", "out", "Clock-Out"),
-                            DashboardEmployeeWidget().statusWidget(
-                                height, "7 hours", "total", "Total Time"),
+                            Row(
+                              children: [
+                                SizedBox(
+                                  width: width * 0.095,
+                                ),
+                                SvgPicture.asset("assets/svg/tap.svg",
+                                    height: height * 0.09),
+                              ],
+                            ),
+                            CommonWidgets().text(
+                                text: "CLOCK-IN",
+                                fontSize: 14,
+                                fontweight: FontWeight.w600,
+                                color: Colors.white)
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: height * 0.025),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          DashboardEmployeeWidget().statusWidget(
+                              height, "08:00 AM", "in", "Clock-In"),
+                          DashboardEmployeeWidget().statusWidget(
+                              height, "-- / --", "out", "Clock-Out"),
+                          DashboardEmployeeWidget().statusWidget(
+                              height, "7 hours", "total", "Total Time"),
+                        ],
+                      ),
+                    ],
                   ),
-                  SizedBox(height: height * 0.02),
-                  Row(
+                ),
+                SizedBox(height: height * 0.02),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonWidgets().text(
@@ -145,10 +152,10 @@ class DashboardEmployeeView extends StatelessWidget {
                           color: primaryLinear2)
                     ],
                   ),
-                  SizedBox(height: height * 0.01),
-                  DashboardWidget().taskWidget(height, width, "aaa")
-                ],
-              ),
+                ),
+                SizedBox(height: height * 0.01),
+                DashboardWidget().taskWidget(height, width, "aaa")
+              ],
             ),
           ),
         );
