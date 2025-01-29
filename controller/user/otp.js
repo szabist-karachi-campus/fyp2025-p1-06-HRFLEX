@@ -55,7 +55,7 @@ const passwordAfterOtpVerfication = (email, name, password, res) => {
             subject: `Email Verified`,
             text: `Dear ${name},
 
-Congratulations! Your email verification was successful. To access your account, use the following auto-generated password:
+Congratulations! Your password has been reset. To access your account, use the following auto-generated password:
 
 Password: ${password}
 

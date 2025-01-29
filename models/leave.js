@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
 let leaveStatusSchema = new mongoose.Schema({
+    "request_sent_at": {
+        type: String,
+        required: true
+    },
     "company_id": {
         type: String,
         required: true
@@ -22,6 +26,14 @@ let leaveStatusSchema = new mongoose.Schema({
         required: true
     },
     "receiver_hr_email": {
+        type: String,
+        required: true
+    },
+    "sender_employee_name": {
+        type: String,
+        required: true
+    },
+    "leave_details": {
         type: String,
         required: true
     },

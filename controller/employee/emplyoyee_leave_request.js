@@ -57,7 +57,7 @@ module.exports = { sendLeaveRequestEmail };
 
 module.exports.leave_request = async (req, res) => {
     try {
-        const { employeeId, leaveDetails } = req.body;
+        const { employeeId, leaveDetails, time } = req.body;
 
         // Validate input
         if (!employeeId || !leaveDetails) {
@@ -88,12 +88,15 @@ module.exports.leave_request = async (req, res) => {
 
         // Create leave status document
         const leaveStatus = new LeaveStatus({
+            request_sent_at: time,
             sender_employee_id: employee._id,
             sender_employee_email: employee.email,
             company_id: company._id,
             company_email: company.email,
             receiver_hr_email: hr.email,
             receiver_hr_id: hr._id,
+            sender_employee_name: employee.employeeName,
+            leave_details: leaveDetails,
             leave_status: 'pending', // Default leave status
         });
 
@@ -114,22 +117,95 @@ module.exports.leave_request = async (req, res) => {
 
 
 module.exports.get_all_leaves = async (req, res) => {
-    const { employee_id } = req.body; // Get the employee_id from the URL parameters
-  
+    const { company_id, hr_id } = req.body; // Get the employee_id from the URL parameters
+
     try {
-      // Query the LeaveStatus model to find all leave statuses for the employee
-      const leaveStatuses = await LeaveStatus.find({
-        sender_employee_id: employee_id, // Find all leave statuses with the given employee ID
-      });
-  
-      if (!leaveStatuses || leaveStatuses.length === 0) {
-        return res.status(404).json({ message: 'No leave statuses found for this employee' });
-      }
-  
-      // Send the leave status data as the response
-      res.status(200).json(leaveStatuses);
+        // Query the LeaveStatus model to find all leave statuses for the employee
+        const leaveStatuses = await LeaveStatus.find({
+            company_id: company_id,
+            receiver_hr_id: hr_id, // Find all leave statuses with the given employee ID
+        });
+
+        if (!leaveStatuses || leaveStatuses.length === 0) {
+            return res.status(404).json({ message: 'No leaves Request' });
+        }
+
+        // Send the leave status data as the response
+        return res.status(200).json(leaveStatuses);
     } catch (error) {
-      console.error('Error fetching leave statuses:', error);
-      res.status(500).json({ message: 'Error fetching leave statuses', error: error.message });
+        console.error('Error fetching leave statuses:', error);
+        res.status(500).json({ message: 'Error fetching leave statuses', error: error.message });
     }
-  };
+};
+
+
+module.exports.get_specific_employee_requests = async (req, res) => {
+    const { employee_id, company_id } = req.body;
+
+    try {
+        // Await the query to get the actual data
+        const leaveRequests = await LeaveStatus.find({
+            company_id: company_id,
+            sender_employee_id: employee_id,
+        });
+
+        // Check if no leave requests were found
+        if (leaveRequests.length === 0) {
+            return res.status(404).json({ message: 'No leave requests found' });
+        }
+
+        // Return the leave requests
+        return res.status(200).json(leaveRequests);
+
+    } catch (e) {
+        console.error('Error:', e); // Log the error for debugging
+        res.status(500).json({ message: 'Server error', error: e.message }); // Use `e.message` here
+    }
+};
+
+module.exports.approve_or_reject_leave = async (req, res) => {
+    const { leave_id, leave_status, hr_id } = req.body; // Get leave_id, leave_status (approved/rejected), and hr_id
+
+    // Validate that the leave status is either 'approved' or 'rejected'
+    if (!['approved', 'rejected'].includes(leave_status)) {
+        return res.status(400).json({ message: 'Invalid leave status. It should be either "approved" or "rejected".' });
+    }
+
+    try {
+        // Find the leave request by its ID and update the leave status
+        const updatedLeave = await LeaveStatus.findOneAndUpdate(
+            { _id: leave_id, receiver_hr_id: hr_id }, // Find by leave_id and hr_id
+            { leave_status: leave_status }, // Update the leave status
+            { new: true } // Return the updated document
+        );
+
+        if (!updatedLeave) {
+            return res.status(404).json({ message: 'Leave request not found or HR does not have permission to update this leave.' });
+        }
+
+                // Find the employee's email using the leave_id or related employee ID
+                const employee = await Employee.findById({_id:updatedLeave.sender_employee_id});
+                if (!employee) {
+                    return res.status(404).json({ message: 'Employee not found.' });
+                }
+        
+                const employeeEmail = employee.email;
+
+                const mailOptions = {
+                    from: process.env.EMAIL_USER,
+                    to: employeeEmail,
+                    subject: `Leave Request ${leave_status === 'approved' ? 'Approved' : 'Rejected'}`,
+                    text: `Dear ${employee.employeeName},\n\nYour leave request has been ${leave_status}.\n\nThank you,\nHR Team`
+                };
+        
+                // Send the email
+                await transporter.sendMail(mailOptions);
+
+        // Send the updated leave request back as the response
+        return res.status(200).json(updatedLeave);
+    } catch (error) {
+        console.error('Error updating leave status:', error);
+        return res.status(500).json({ message: 'Error updating leave status', error: error.message });
+    }
+};
+
