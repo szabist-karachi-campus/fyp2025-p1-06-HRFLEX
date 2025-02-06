@@ -2,7 +2,8 @@ const nodemailer = require('nodemailer');
 const Employee = require('../../models/employee');
 const transporter = require("../../config/nodemailer");
 const LeaveStatus = require("../../models/leave");
-const Company = require("../../models/company")
+const Company = require("../../models/company");
+const {clients} = require("../../utils/websocket");
 
 // Function to send leave request email
 const sendLeaveRequestEmail = async (employeeId, leaveDetails) => {
@@ -102,8 +103,29 @@ module.exports.leave_request = async (req, res) => {
 
         // Save the leave status and send an email
         const created = await leaveStatus.save();
+        
+
+        hrId = (hr._id).toString();
         if (created) {
             await sendLeaveRequestEmail(employeeId, leaveDetails);
+
+
+            console.log(clients[hrId]);
+
+            if (clients[hrId]) {
+                clients[hrId].send(
+                    JSON.stringify({
+                        type: "leave_request",
+                        message: `New leave request from ${employee.employeeName}`,
+                        leaveDetails,
+                        senderId: employee._id,
+                        senderName: employee.employeeName,
+                    })
+                );
+            } else {
+                console.log("ws not running");
+
+            }
             return res.status(200).send({ message: 'Leave request email sent successfully' });
         }
 
@@ -183,23 +205,23 @@ module.exports.approve_or_reject_leave = async (req, res) => {
             return res.status(404).json({ message: 'Leave request not found or HR does not have permission to update this leave.' });
         }
 
-                // Find the employee's email using the leave_id or related employee ID
-                const employee = await Employee.findById({_id:updatedLeave.sender_employee_id});
-                if (!employee) {
-                    return res.status(404).json({ message: 'Employee not found.' });
-                }
-        
-                const employeeEmail = employee.email;
+        // Find the employee's email using the leave_id or related employee ID
+        const employee = await Employee.findById({ _id: updatedLeave.sender_employee_id });
+        if (!employee) {
+            return res.status(404).json({ message: 'Employee not found.' });
+        }
 
-                const mailOptions = {
-                    from: process.env.EMAIL_USER,
-                    to: employeeEmail,
-                    subject: `Leave Request ${leave_status === 'approved' ? 'Approved' : 'Rejected'}`,
-                    text: `Dear ${employee.employeeName},\n\nYour leave request has been ${leave_status}.\n\nThank you,\nHR Team`
-                };
-        
-                // Send the email
-                await transporter.sendMail(mailOptions);
+        const employeeEmail = employee.email;
+
+        const mailOptions = {
+            from: process.env.EMAIL_USER,
+            to: employeeEmail,
+            subject: `Leave Request ${leave_status === 'approved' ? 'Approved' : 'Rejected'}`,
+            text: `Dear ${employee.employeeName},\n\nYour leave request has been ${leave_status}.\n\nThank you,\nHR Team`
+        };
+
+        // Send the email
+        await transporter.sendMail(mailOptions);
 
         // Send the updated leave request back as the response
         return res.status(200).json(updatedLeave);
