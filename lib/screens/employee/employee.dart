@@ -25,7 +25,7 @@ class _EmployeeState extends State<Employee> {
       DashboardEmployeeView(),
       AllEmployeeView('emp'),
       MessageView('emp'),
-      const ProfileView(),
+      ProfileView('self'),
     ];
 
     return Scaffold(

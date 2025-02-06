@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:developer';
 
+import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/services/websocket_service.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
@@ -7,6 +10,12 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
 
   Future<void> onready() async {
+    if (GlobalizationEmployee.employee?.role == "hr") {
+      startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
+
+      log(GlobalizationEmployee.employee?.id ?? "");
+    }
+
     timeController = StreamController<String>();
     _emitCurrentTime();
 

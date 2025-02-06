@@ -13,15 +13,17 @@ import 'package:hrflex/screens/edit_profile/edit_profile_view.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key});
+  String callingPage;
+  ProfileView(this.callingPage, {super.key});
 
   @override
   Widget build(context) {
+    log("callingPage: ${callingPage}");
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     double appBatHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => ProfileViewmodel(),
+      viewModelBuilder: () => ProfileViewmodel(callingPage),
       builder: (context, viewModel, child) {
         return Scaffold(
           backgroundColor: Colors.white,
@@ -31,40 +33,44 @@ class ProfileView extends StatelessWidget {
                 context,
                 "Profile",
                 IconButton(
-                    onPressed: () {}, icon: const Icon(Icons.arrow_back)),
-                IconButton(
-                    onPressed: () async {
-                      showModalBottomSheet(
-                        isScrollControlled: true,
-                        context: context,
-                        builder: (context) {
-                          double keyboardHeight =
-                              MediaQuery.of(context).viewInsets.bottom;
-                          return StatefulBuilder(builder: (context, setState) {
-                            return Container(
-                              height: height - appBatHeight,
-                              width: width,
-                              decoration: const BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(24),
-                                      topRight: Radius.circular(24))),
-                              child: EditProfileView(
-                                () {
-                                  log("updated");
-                                  viewModel.notifyListeners();
-                                },
-                                keyboardHeight
-                              ),
-                            );
-                          });
-                        },
-                      );
+                    onPressed: () {
+                      callingPage == "view" ? Navigator.pop(context) : null;
+                      GlobalizationProfile.removeViewProfile();
                     },
-                    icon: const Icon(
-                      Icons.edit,
-                      color: primaryLinear2,
-                    )),
+                    icon: const Icon(Icons.arrow_back)),
+                callingPage == "self"
+                    ? IconButton(
+                        onPressed: () async {
+                          showModalBottomSheet(
+                            isScrollControlled: true,
+                            context: context,
+                            builder: (context) {
+                              double keyboardHeight =
+                                  MediaQuery.of(context).viewInsets.bottom;
+                              return StatefulBuilder(
+                                  builder: (context, setState) {
+                                return Container(
+                                  height: height - appBatHeight,
+                                  width: width,
+                                  decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(24),
+                                          topRight: Radius.circular(24))),
+                                  child: EditProfileView(() {
+                                    log("updated");
+                                    viewModel.notifyListeners();
+                                  }, keyboardHeight),
+                                );
+                              });
+                            },
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.edit,
+                          color: primaryLinear2,
+                        ))
+                    : Container(),
               )),
           body: DefaultTabController(
             length: 3,
@@ -89,9 +95,7 @@ class ProfileView extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: GlobalizationProfile
-                                    .Empprofile!.profile!.profile_image ==
-                                ""
+                        child: viewModel.profile!.profile.profile_image == ""
                             ? SvgPicture.asset(
                                 "assets/svg/profileImg.svg",
                               )
@@ -106,8 +110,8 @@ class ProfileView extends StatelessWidget {
                                 ),
                                 clipBehavior: Clip
                                     .antiAlias, // Clip the child widget to the container shape
-                                child: Image.network(GlobalizationProfile
-                                    .Empprofile!.profile!.profile_image!),
+                                child: Image.network(
+                                    viewModel.profile!.profile.profile_image!),
 
                                 // : Image.network(viewModel
                                 //     .profileAll!.profile.profile_image!),
@@ -116,8 +120,7 @@ class ProfileView extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: height * 0.01),
                         child: CommonWidgets().text(
-                            text:
-                                GlobalizationProfile.Empprofile!.overview!.name,
+                            text: viewModel.profile!.overview.name,
                             fontSize: height * 0.025,
                             fontweight: FontWeight.w600,
                             color: Colors.black),
@@ -137,9 +140,9 @@ class ProfileView extends StatelessWidget {
                   child: TabBarView(
                     children: [
                       // overview tab
-                      OverviewView(),
-                      ProfiletabView(),
-                      ExperinceView(),
+                      OverviewView(callingPage),
+                      ProfiletabView(callingPage),
+                      ExperinceView(callingPage),
                     ],
                   ),
                 ),
