@@ -49,7 +49,7 @@ module.exports.allEmpProfile = async (req, res) => {
         }
 
         res.status(200).json({
-            success: "success",
+            success: true,
             data: employees
         })
 

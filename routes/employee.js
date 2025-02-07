@@ -14,7 +14,7 @@ employee.post('/api/leave_request', leaveRequest.leave_request);
 employee.post('/api/get_specific_employee_requests', leaveRequest.get_specific_employee_requests);
 employee.post('/api/get_all_requests', leaveRequest.get_all_leaves);
 employee.post('/api/approve_or_reject_leave', leaveRequest.approve_or_reject_leave);
-employee.post('/api/all_employee/:companyId',empProfile.allEmpProfile );
+employee.get('/api/all_employee/:companyId',empProfile.allEmpProfile );
 
 
 module.exports = employee;
