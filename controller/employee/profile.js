@@ -1,6 +1,7 @@
 const { Mongoose } = require("mongoose");
 const empprofile = require("../../models/profile");
 const employee = require("../../models/employee");
+const Employee = require("../../models/employee");
 
 
 module.exports.empProfile = async (req, res) => {
@@ -28,6 +29,33 @@ module.exports.empProfile = async (req, res) => {
         } else {
             res.status(404).json({ error: "User Not Found" });
         }
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+}
+
+module.exports.allEmpProfile = async (req, res) => {
+
+    const { companyId } = req.params;
+
+    try {
+
+        const employees = await Employee.find({ company_id: companyId });
+
+        if (employees.length === 0) {
+            return res.status(404).json({
+                message: `No employees found for company_id: ${companyId}`,
+            });
+        }
+
+        res.status(200).json({
+            success: "success",
+            data: employees
+        })
+
+
+
+
     } catch (e) {
         res.status(500).json({ error: e.message });
     }

@@ -2,10 +2,11 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const cors = require("cors")
-
 const authRouter = require("./routes/emailAuth");
 const company = require("./routes/company");
 const employee = require("./routes/employee");
+const http = require("http");
+const {setupWebSocket} = require("./utils/websocket");
 
 
 const PORT = process.env.PORT;
@@ -35,6 +36,14 @@ mongoose.connect(DB).then((req, res) => {
     console.log("error", error);
 });
 
-app.listen(PORT, () => {
+
+const server = http.createServer(app);
+setupWebSocket(server);
+
+server.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
 })
+
+// app.listen(PORT, () => {
+//     console.log(`server started at ${PORT}`);
+// })
