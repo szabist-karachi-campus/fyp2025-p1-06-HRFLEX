@@ -8,16 +8,16 @@ import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class ExperinceView extends StatelessWidget {
-  ExperinceView({super.key});
+  String calling;
+  ExperinceView(this.calling, {super.key});
 
   @override
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => ExperinceViewmodel(),
+      viewModelBuilder: () => ExperinceViewmodel(calling),
       onViewModelReady: (viewModel) {
-        viewModel.onready();
         viewModel.notifyListeners();
       },
       builder: (context, viewModel, child) {
@@ -50,42 +50,34 @@ class ExperinceView extends StatelessWidget {
                       child: Column(
                         children: [
                           ...List.generate(
-                            GlobalizationProfile.Empprofile?.experience
-                                    ?.workExperience.length ??
-                                0,
+                            viewModel.experiencelength!,
                             (index) {
                               DateFormat format = DateFormat("MMM-yyyy");
                               return ExperinceWidget().experinceWidget(
                                 height,
                                 width,
-                                GlobalizationProfile.Empprofile!.experience!
+                                viewModel.profile!.experience
                                     .workExperience[index].title,
-                                GlobalizationProfile.Empprofile!.experience!
+                                viewModel.profile!.experience
                                     .workExperience[index].company,
-                                GlobalizationProfile.Empprofile!.experience!
+                                viewModel.profile!.experience
                                     .workExperience[index].jobType,
                                 format
-                                    .format(GlobalizationProfile
-                                        .Empprofile!
-                                        .experience!
-                                        .workExperience[index]
-                                        .startingDate)
+                                    .format(viewModel.profile!.experience
+                                        .workExperience[index].startingDate)
                                     .toString(),
                                 format
-                                    .format(GlobalizationProfile
-                                        .Empprofile!
-                                        .experience!
-                                        .workExperience[index]
-                                        .endingDate)
+                                    .format(viewModel.profile!.experience
+                                        .workExperience[index].endingDate)
                                     .toString(),
                                 viewModel.calculateDuration(
-                                    GlobalizationProfile.Empprofile!.experience!
+                                    viewModel.profile!.experience
                                         .workExperience[index].startingDate
                                         .toString(),
-                                    GlobalizationProfile.Empprofile!.experience!
+                                    viewModel.profile!.experience
                                         .workExperience[index].endingDate
                                         .toString()),
-                                GlobalizationProfile.Empprofile!.experience!
+                                viewModel.profile!.experience
                                     .workExperience[index].jobLocation,
                               );
                             },
@@ -124,15 +116,14 @@ class ExperinceView extends StatelessWidget {
                               return ExperinceWidget().experinceEduWidget(
                                 height,
                                 width,
-                                GlobalizationProfile.Empprofile!.experience!
-                                    .education[index].institute,
-                                GlobalizationProfile.Empprofile!.experience!
-                                    .education[index].degreeName,
-                                GlobalizationProfile.Empprofile!.experience!
-                                    .education[index].startingDate
+                                viewModel.profile!.experience.education[index]
+                                    .institute,
+                                viewModel.profile!.experience.education[index]
+                                    .degreeName,
+                                viewModel.profile!.experience.education[index]
+                                    .startingDate
                                     .toString(),
-                                GlobalizationProfile
-                                    .Empprofile!.experience!.education[index]
+                                viewModel.profile!.experience.education[index]
                                     .toString(),
                               );
                             },

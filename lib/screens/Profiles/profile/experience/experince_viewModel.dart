@@ -8,12 +8,23 @@ import 'package:stacked/stacked.dart';
 class ExperinceViewmodel extends BaseViewModel {
   int? educationlength;
   int? experiencelength;
+  ProfileAll? profile;
 
-  void onready() {
-    educationlength =
-        GlobalizationProfile.Empprofile?.experience?.education.length ?? 0;
-    experiencelength =
-        GlobalizationProfile.Empprofile?.experience?.workExperience.length ?? 0;
+  ExperinceViewmodel(String calling) {
+    educationlength = calling == "view"
+        ? GlobalizationProfile.viewProfile?.experience.education.length ?? 0
+        : GlobalizationProfile.Empprofile?.experience.education.length ?? 0;
+
+    experiencelength = calling == "view"
+        ? GlobalizationProfile.viewProfile?.experience.workExperience.length ??
+            0
+        : GlobalizationProfile.Empprofile?.experience.workExperience.length ??
+            0;
+
+    profile = calling == "view"
+        ? GlobalizationProfile.viewProfile
+        : GlobalizationProfile.Empprofile;
+    notifyListeners();
   }
 
   String calculateDuration(String startDateStr, String endDateStr) {

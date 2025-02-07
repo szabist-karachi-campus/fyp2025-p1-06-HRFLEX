@@ -7,14 +7,15 @@ import 'package:hrflex/screens/employee/profile/profile_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class ProfiletabView extends StatelessWidget {
-  const ProfiletabView({super.key});
+  String callingPage;
+  ProfiletabView(this.callingPage, {super.key});
 
   @override
   Widget build(context) {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     return ViewModelBuilder.nonReactive(
-      viewModelBuilder: () => ProfiletabViewmodel(),
+      viewModelBuilder: () => ProfiletabViewmodel(callingPage),
       builder: (context, viewModel, child) {
         return SingleChildScrollView(
           child: Container(
@@ -41,9 +42,7 @@ class ProfiletabView extends StatelessWidget {
                           color: Colors.black),
                       Spacer(),
                       CommonWidgets().text(
-                          text: GlobalizationProfile
-                                  .Empprofile!.profile!.jobTitle ??
-                              "",
+                          text: viewModel.profile!.profile.jobTitle ?? "",
                           fontSize: height * 0.022,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
@@ -73,9 +72,7 @@ class ProfiletabView extends StatelessWidget {
                           fontweight: FontWeight.w500,
                           color: Colors.black),
                       Text(
-                        GlobalizationProfile
-                                .Empprofile!.profile!.jobDescription ??
-                            "",
+                        viewModel.profile!.profile.jobDescription ?? "",
                         style: TextStyle(
                             fontSize: height * 0.02,
                             fontFamily: "urbanist",

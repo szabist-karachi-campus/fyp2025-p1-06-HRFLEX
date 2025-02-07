@@ -27,7 +27,7 @@ class DashboardView extends StatelessWidget {
           appBar: PreferredSize(
               preferredSize: Size(width, appBatHeight),
               child: CommonWidgets()
-                  .appBarProfile(width, height, scaffoldKey, "company")),
+                  .appBarProfile(width, height, scaffoldKey, "company","Dashboard")),
           drawer: CommonWidgets().companyDrawerWidget(
             width,
             height,

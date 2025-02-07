@@ -84,7 +84,7 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());
       case "/employee":
         return MaterialPageRoute(builder: (_) => const Employee());
-              case "/all_leaves":
+      case "/all_leaves":
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
 
       case "/location_detail":

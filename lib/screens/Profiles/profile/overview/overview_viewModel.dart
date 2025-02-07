@@ -9,18 +9,17 @@ import 'package:stacked/stacked.dart';
 class OverviewViewmodel extends BaseViewModel {
   int skillsLength = 0;
   DateFormat format = DateFormat("DD-MMM-yyyy");
+  ProfileAll? profile;
 
-  OverviewViewmodel() {
-    // this.profileAll = profile;
-    // notifyListeners();
-    skillsLength = GlobalizationProfile.Empprofile!.overview!.skills!.length;
-  }
-
-  Future<void> onready() async {
-    // log("checking for onready that its running from navigator.pop");
-    // profileAll = await LocalizationServices().getEmpProfile();
-    // notifyListeners();
-    log("updated");
+  OverviewViewmodel(String callingPage) {
+    log(GlobalizationProfile.Empprofile!.overview.skills!.length.toString());
+    skillsLength = callingPage == "view"
+        ? GlobalizationProfile.viewProfile!.overview.skills!.length
+        : GlobalizationProfile.Empprofile!.overview.skills!.length;
+    profile = callingPage == "view"
+        ? GlobalizationProfile.viewProfile
+        : GlobalizationProfile.Empprofile;
     notifyListeners();
+    log("updated");
   }
 }

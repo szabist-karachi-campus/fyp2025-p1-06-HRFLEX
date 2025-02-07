@@ -28,7 +28,7 @@ class DashboardEmployeeView extends StatelessWidget {
           appBar: PreferredSize(
               preferredSize: Size(width, appBarHeight),
               child: CommonWidgets().appBarProfile(
-                  width, height, scaffoldKey, "DashboardEmployeeView")),
+                  width, height, scaffoldKey, "DashboardEmployeeView","")),
           drawer: CommonWidgets().drawerWidget(width, height, context),
           body: SingleChildScrollView(
             child: Column(
