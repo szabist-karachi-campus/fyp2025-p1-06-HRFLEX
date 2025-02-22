@@ -10,11 +10,11 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
 
   Future<void> onready() async {
-    if (GlobalizationEmployee.employee?.role == "hr") {
-      startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
+    // if (GlobalizationEmployee.employee?.role == "hr") {
+    //   // startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
 
-      log(GlobalizationEmployee.employee?.id ?? "");
-    }
+    //   // log(GlobalizationEmployee.employee?.id ?? "");
+    // }
 
     timeController = StreamController<String>();
     _emitCurrentTime();

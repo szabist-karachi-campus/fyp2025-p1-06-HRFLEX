@@ -47,6 +47,7 @@ dependencies:
   permission_handler: ^11.3.1
   shared_preferences: ^2.3.2
   skeletonizer: ^1.4.3
+  socket_io_client: ^3.0.2
   stacked: ^3.4.3
   url_launcher: ^6.3.1
   web_socket_channel: ^3.0.2
