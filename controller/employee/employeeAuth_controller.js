@@ -54,7 +54,23 @@ HRFlex Support Team`
 module.exports.employeeCreate = async (req, res) => {
     try {
 
-        const { employeeName, email, gender, joinedAt, designation, department, company, company_id, role } = req.body;
+        const {
+            employeeName,
+            email,
+            password,
+            gender,
+            joinedAt,
+            designation,
+            department,
+            company,
+            company_id,
+            role,
+            assigned_location_name,
+            assigned_location_id,
+            coordinates,
+            assigned_shift_name,
+            assigned_shift_id
+        } = req.body;
 
         const isEmployeeExist = await Employee.findOne({ email });
         const isOwnerExist = await Company.findOne({ company_id });
@@ -76,7 +92,13 @@ module.exports.employeeCreate = async (req, res) => {
                 department: department,
                 company: company,
                 company_id: company_id,
-                role: role
+                role: role,
+                assigned_location_name: assigned_location_name,
+                assigned_location_id: assigned_location_id,
+                coordinates: coordinates,
+                assigned_shift_name: assigned_shift_name,
+                assigned_shift_id: assigned_shift_id
+
             });
 
             created = await newEmployee.save();
@@ -99,14 +121,14 @@ module.exports.employeeCreate = async (req, res) => {
 
 
                 employeePasswordtoEmail(employeeName, email, generatePassword, designation, company);
-                res.status(200).json({ msg: "Employee Created" });
+                return res.status(200).json({ msg: "Employee Created" });
             }
 
 
         }
 
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        return res.status(500).json({ error: e.message });
     }
 }
 

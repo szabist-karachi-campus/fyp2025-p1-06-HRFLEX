@@ -3,7 +3,8 @@ const Employee = require('../../models/employee');
 const transporter = require("../../config/nodemailer");
 const LeaveStatus = require("../../models/leave");
 const Company = require("../../models/company");
-const {clients} = require("../../utils/websocket");
+const { clients } = require("../../utils/websocket");
+const { sendNotification } = require("../user/notification");
 
 // Function to send leave request email
 const sendLeaveRequestEmail = async (employeeId, leaveDetails) => {
@@ -103,7 +104,7 @@ module.exports.leave_request = async (req, res) => {
 
         // Save the leave status and send an email
         const created = await leaveStatus.save();
-        
+
 
         hrId = (hr._id).toString();
         if (created) {
@@ -124,12 +125,38 @@ module.exports.leave_request = async (req, res) => {
                 );
             } else {
                 console.log("ws not running");
-
             }
+
+
+
+            // Send OneSignal notification to HR
+            const hrPlayerId = hr.playerId;  // Assuming `playerId` is stored for the HR user in your system
+            
+            console.log(` this is my player id ${hrPlayerId}`);
+
+            if (hrPlayerId) {
+                const message = `New leave request from ${employee.employeeName}`;
+                const additionalData = {
+                    type: 'leave_request',
+                    leaveDetails,
+                    senderId: employee._id,
+                    senderName: employee.employeeName,
+                };
+
+                // Send the notification
+                await sendNotification(message, hrPlayerId, additionalData);
+            } else {
+                console.log('HR does not have a valid playerId for OneSignal notification');
+            }
+
+
+
             return res.status(200).send({ message: 'Leave request email sent successfully' });
         }
 
-        // If for some reason save fails without throwing an error
+
+
+
         return res.status(500).send({ error: 'Failed to create leave request' });
     } catch (error) {
         console.error('Error in leave_request:', error);
@@ -222,6 +249,17 @@ module.exports.approve_or_reject_leave = async (req, res) => {
 
         // Send the email
         await transporter.sendMail(mailOptions);
+
+        await sendNotification({
+            playerId: employee.playerId,
+            title: 'Leave Approved',
+            message: `Hi ${employee.name}, your leave request has been approved.`,
+            subtitle: 'Tap to view details',
+            data: {
+                type: 'leave_approved'
+            },
+            // largeIcon: 'https://your-server.com/employee-photos/' + employee.photo // optional
+        });
 
         // Send the updated leave request back as the response
         return res.status(200).json(updatedLeave);

@@ -14,11 +14,13 @@ module.exports.companyInitalData = async (req, res) => {
             locations,
         });
 
+        console.log(locations.shifts);
+
         const savedCompanyData = await newcompanyData.save();
         const isupdated = await company.updateOne({ _id: company_id }, { $set: { isInitalSetup: true } });
 
         if (savedCompanyData && isupdated) {
-            res.status(200).json({ message: "success", data: savedCompanyData });
+            res.status(200).json({ message: "success" });
         } else {
             res.status(400).json({ message: `something went wrong : ${e}` });
         }

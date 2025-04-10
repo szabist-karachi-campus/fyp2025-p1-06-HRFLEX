@@ -30,6 +30,14 @@ let shiftSchema = mongoose.Schema({
         type: String,
         required: true,
     },
+    isStarted: {
+        type: Boolean,
+        default: false,
+    },
+    starting_date: {
+        type: Date,
+        
+    }
 });
 
 // Location Schema
@@ -98,4 +106,6 @@ let companyDataSchema = mongoose.Schema({
 });
 
 module.exports = mongoose.model("CompanyInfo", companyDataSchema);
+
+
 
