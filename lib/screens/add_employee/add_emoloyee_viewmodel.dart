@@ -91,16 +91,22 @@ class AddEmoloyeeViewmodel extends BaseViewModel {
       String? companyName = _prefs.getString("compName");
       String? company_id = _prefs.getString("company_id");
       final employee = Empoloyee(
-          id: "null",
-          employeeName: employeeName,
-          email: employeeEmail,
-          gender: gender,
-          joinedAt: DateTime.now().toString(),
-          designation: "Developer",
-          department: "Development",
-          company: companyName!,
-          company_id: company_id!,
-          role: "employee");
+        id: "null",
+        employeeName: employeeName,
+        email: employeeEmail,
+        gender: gender,
+        joinedAt: DateTime.now().toString(),
+        designation: "Developer",
+        department: "Development",
+        company: companyName!,
+        company_id: company_id!,
+        role: "employee",
+        assignedLocationId: "",
+        assignedLocationName: "",
+        assignedShiftId: "",
+        assignedShiftName: "",
+        coordinates: Coordinates(longitude: 1, latitude: 0),
+      );
 
       await AuthRepository().createEmployee(employee).then(
         (value) {

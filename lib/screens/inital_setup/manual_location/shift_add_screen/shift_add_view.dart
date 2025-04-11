@@ -143,7 +143,6 @@ class ShiftAddView extends StatelessWidget {
                     onTap: () {
                       final value = viewModel.fun();
                       if (value == true) {
-                        log(value.toString());
                         Navigator.of(context).pop(viewModel.shift);
                       } else {
                         CommonWidgets().snackBar(value, context);

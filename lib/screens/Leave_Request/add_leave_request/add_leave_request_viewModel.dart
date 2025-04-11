@@ -33,14 +33,14 @@ class AddLeaveRequestViewmodel extends BaseViewModel {
     if (formKey.currentState!.validate()) {
       log(emailContent);
       log(DateTime.now().toString());
-      log(GlobalizationEmployee.employee!.id);
+      
     }
 
     try {
       isLoading = true;
       notifyListeners();
       LeaveRequestRepository()
-          .sentLeaveRequest(GlobalizationEmployee.employee!.id, emailContent,
+          .sentLeaveRequest(GlobalizationEmployee.employee?.id ?? "", emailContent,
               DateTime.now().toString())
           .then(
         (value) {

@@ -19,7 +19,7 @@ class AddLocationWidgets {
           left: width * 0.06, right: width * 0.06, top: width * 0.04),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [CommonWidgets().shadowBorder()],
       ),
       child: Row(

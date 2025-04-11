@@ -79,6 +79,7 @@ class GoogleAuth {
           final data = jsonDecode(response.body);
           final user = data['user'];
           final profile = data['profile'];
+
           // CompanyProfile companyProfile = CompanyProfile.fromJson(profile);
           Company company = Company(
               id: user['_id'],
@@ -90,6 +91,7 @@ class GoogleAuth {
           GlobalizationCompany.company = company;
           LocalizationServices()
               .addCompanyProfile(CompanyProfile.fromJson(profile));
+
           GlobalizationCompanyprofile.companyProfile =
               CompanyProfile.fromJson(profile);
           log(profile.toString());

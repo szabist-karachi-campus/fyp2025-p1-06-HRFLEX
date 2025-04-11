@@ -5,7 +5,6 @@ import 'package:hrflex/screens/Profiles/Company_Profile/company_profile_view.dar
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/screens/all_employee/all_employee_view.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
-import 'package:hrflex/screens/employee/profile/profile_view.dart';
 import 'package:hrflex/screens/message/message_view.dart';
 
 class CompanyHome extends StatefulWidget {

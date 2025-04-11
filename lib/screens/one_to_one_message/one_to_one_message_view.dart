@@ -21,7 +21,7 @@ class OneToOneMessageView extends StatelessWidget {
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => OneToOneMessageViewmodel(ChatSocketService()),
       onViewModelReady: (viewModel) =>
-          viewModel.connectUser(GlobalizationEmployee.employee!.id),
+          viewModel.connectUser(GlobalizationEmployee.employee?.id  ?? ""),
       builder: (context, viewModel, child) {
         return Scaffold(
           backgroundColor: Colors.white,
@@ -79,8 +79,8 @@ class OneToOneMessageView extends StatelessWidget {
                           child: InkWell(
                               onTap: () {
                                 viewModel.sendMessage(
-                                    GlobalizationEmployee.employee!.id,
-                                    receiver.id,
+                                    GlobalizationEmployee.employee?.id ?? "",
+                                    receiver.id ?? "",
                                     viewModel.msgController.text);
                                 viewModel.isFocus = false;
                                 viewModel.notifyListeners();

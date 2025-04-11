@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/models/Shifts.dart';
@@ -13,6 +14,12 @@ class ShiftAddViewmodel extends BaseViewModel {
   TimeOfDay? STRTime;
   TimeOfDay? ENDTime;
   Shift? shift;
+
+  ShiftAddViewmodel() {
+    if (kDebugMode) {
+      shiftTitle.text = "Day";
+    }
+  }
 
   Future<TimeOfDay> addTime(BuildContext context) async {
     final pickedTime =
@@ -68,17 +75,20 @@ class ShiftAddViewmodel extends BaseViewModel {
       DateTime break_In = DateTime(1970, 1, 1, STRTime!.hour, STRTime!.minute);
       DateTime break_Out = DateTime(1970, 1, 1, ENDTime!.hour, ENDTime!.minute);
 
-      log(clock_In.toString());
+      // log(clock_In.toString());
+      // log(clock_Out.toString());
+      // log(break_In.toString());
+      // log(break_Out.toString());
 
       shift = Shift(
-        shiftTitle: shiftTitle.text,
-        startAt: clock_In,
-        endAt: clock_Out,
-        breakStartAt: break_In,
-        breakEndAt: break_Out,
-        totalWorkingHours: totalWorkingHours,
-        totalBreakTime: totalBreakTime,
-      );
+          shiftTitle: shiftTitle.text,
+          startAt: clock_In,
+          endAt: clock_Out,
+          breakStartAt: break_In,
+          breakEndAt: break_Out,
+          totalWorkingHours: totalWorkingHours,
+          totalBreakTime: totalBreakTime,
+          isStarted: false);
       return true;
     }
   }

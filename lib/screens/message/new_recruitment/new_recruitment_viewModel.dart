@@ -1,9 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/location.dart';
+import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,9 +20,21 @@ class NewRecruitmentViewmodel extends BaseViewModel {
   String? joiningDate;
   String? joindate;
 
+  List<Location> allLocations = [];
+  String? selectedLocation;
+  String? selectedShift;
+
   TextEditingController employeeName = TextEditingController();
   TextEditingController employeeEmail = TextEditingController();
   TextEditingController employeeDesignation = TextEditingController();
+
+  NewRecruitmentViewmodel() {
+    if (kDebugMode) {
+      employeeName.text = "Hassan";
+      employeeEmail.text = "shaheerprojectsflutter@gmail.com";
+      employeeDesignation.text = "WordPress Developer";
+    }
+  }
 
   List<String> departments = [
     "Accounting",
@@ -67,6 +83,26 @@ class NewRecruitmentViewmodel extends BaseViewModel {
 
   String selectedDepartment = "Select Department";
 
+  Future<void> onReady(BuildContext context) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    try {
+      String? company_id = _prefs.getString("company_id");
+
+      await AttendanceRepository().getlocations(company_id ?? "").then((value) {
+        if (value[1] == true) {
+          allLocations.clear(); // Clear old data before adding new data
+          allLocations.addAll(value[0]); // Add new data
+          notifyListeners(); // Notify UI after updating the list
+        } else {
+          CommonWidgets().snackBar("Something went wrong", context);
+        }
+      });
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
   Future<void> selectDate(BuildContext context) async {
     DateTime? _picketDate = await showDatePicker(
       context: context,
@@ -92,6 +128,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
       String empDesignation,
       String empDepartment) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
+
     CommonWidgets commonWidgets = CommonWidgets();
     if (formKey.currentState!.validate()) {
       if (joiningDate == "" || joiningDate == null) {
@@ -103,20 +140,38 @@ class NewRecruitmentViewmodel extends BaseViewModel {
         try {
           isLoading = true;
           notifyListeners();
-          String? companyName = _prefs.getString("compName");
-          String? company_id = _prefs.getString("company_id");
-          final employee = Empoloyee(
-            id: "null",
-            employeeName: empName,
-            email: empEmail,
-            gender: gender,
-            joinedAt: joindate!,
-            designation: empDesignation,
-            department: empDepartment,
-            company: companyName!,
-            company_id: company_id!,
-            role: "employee",
+          // String? companyName = _prefs.getString("compName");
+          // String? company_id = _prefs.getString("company_id");
+
+          String? emp = _prefs.getString("EMPLOYEE");
+
+          Empoloyee hr = Empoloyee.fromJson(jsonDecode(emp!));
+
+          Location currLocation = allLocations.firstWhere(
+            (loc) => loc.addressTitle == selectedLocation,
           );
+
+          final employee = Empoloyee(
+              employeeName: empName,
+              email: empEmail,
+              gender: gender,
+              joinedAt: joindate!,
+              designation: empDesignation,
+              department: empDepartment,
+              company: hr.company,
+              company_id: hr.company_id,
+              role: "employee",
+              assignedLocationId: currLocation.id ?? "",
+              assignedLocationName: selectedLocation!,
+              assignedShiftId: currLocation.shifts
+                  .firstWhere(
+                    (shift) => shift.shiftTitle == selectedShift,
+                  )
+                  .id!,
+              assignedShiftName: selectedShift!,
+              coordinates: Coordinates(
+                  latitude: currLocation.coordinates.latitude,
+                  longitude: currLocation.coordinates.longitude));
 
           await AuthRepository().createEmployee(employee).then(
             (value) {

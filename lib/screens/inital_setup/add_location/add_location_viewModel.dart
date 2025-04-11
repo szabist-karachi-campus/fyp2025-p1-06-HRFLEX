@@ -31,11 +31,14 @@ class AddLocationViewmodel extends BaseViewModel {
                       LocalizationServices();
                   localizationServices.addCompanyProfile(companyProfile);
                   GlobalizationCompanyprofile.companyProfile = companyProfile;
-                  _prefs.setBool('initalSetup', true);
+                  
+                  _prefs.setBool('location_added', true);
+
                   isLoading = false;
                   notifyListeners();
+
                   Navigator.of(context).pushNamedAndRemoveUntil(
-                      "/company_home", (route) => false);
+                      "/company_inital_setup", (route) => false);
                 }
               },
             );

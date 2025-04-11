@@ -250,6 +250,30 @@ class CommonWidgets {
     );
   }
 
+  Widget shadowAppBar(BuildContext context, String title) {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 15,
+      shadowColor: Colors.grey.withOpacity(0.1),
+      surfaceTintColor: Colors.white,
+      leading: IconButton(
+        onPressed: () => Navigator.of(context).pop(),
+        icon: const Icon(
+          Icons.arrow_back_rounded,
+          color: Colors.black,
+        ),
+      ),
+      title: Text(
+        title,
+        style: const TextStyle(
+            color: primaryLinear2,
+            fontFamily: "Urbanist",
+            fontWeight: FontWeight.w700,
+            fontSize: 24),
+      ),
+    );
+  }
+
   Widget appBar(BuildContext context, String title, bool isLeading) {
     return AppBar(
       surfaceTintColor: Colors.white,
@@ -413,7 +437,7 @@ class CommonWidgets {
                               top: height * 0.025),
                           child: Text(
                             bottomSheetTitle,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontFamily: "Urbanist",
                                 fontSize: 18,
@@ -627,12 +651,13 @@ class CommonWidgets {
                   child: ClipOval(
                     child: page == "company"
                         ? GlobalizationCompanyprofile
-                                    .companyProfile!.companyImgUrl ==
+                                    .companyProfile?.companyImgUrl ==
                                 ""
                             ? SvgPicture.asset("assets/svg/profileImg.svg")
                             : CachedNetworkImage(
                                 imageUrl: GlobalizationCompanyprofile
-                                    .companyProfile!.companyImgUrl,
+                                        .companyProfile?.companyImgUrl ??
+                                    "",
                                 placeholder: (context, url) =>
                                     const CircularProgressIndicator(),
                                 fit: BoxFit.cover,
@@ -696,7 +721,7 @@ class CommonWidgets {
               )
             : text(
                 text: title,
-                fontSize: 24,
+                fontSize: 22,
                 fontweight: FontWeight.w600,
                 color: primaryLinear2));
   }
@@ -767,6 +792,16 @@ class CommonWidgets {
               Divider(),
               SizedBox(height: height * 0.01),
               Column(children: [
+                drawerButtons(
+                  width: width,
+                  height: height,
+                  svgheight: 22,
+                  leadingSvg: "attendance",
+                  title: "Attendance",
+                  ontap: () {
+                    Navigator.pushNamed(context, "/edit_attendance");
+                  },
+                ),
                 drawerButtons(
                   width: width,
                   height: height,

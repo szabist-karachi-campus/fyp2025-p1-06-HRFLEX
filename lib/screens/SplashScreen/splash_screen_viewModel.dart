@@ -14,6 +14,8 @@ class SplashScreenViewmodel extends BaseViewModel {
   bool? employeeLogin;
   bool? hrAdded;
   bool? Company_Info;
+  bool? CompanyInfoAdded;
+  bool? locationAdded;
   Future<void> onReady(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isOnBoarding = prefs.getBool("isOnBoard") ?? false;
@@ -23,29 +25,56 @@ class SplashScreenViewmodel extends BaseViewModel {
     initalSetup = prefs.getBool('initalSetup') ?? false;
     employeeLogin = prefs.getBool("employeeLogIn") ?? false;
     final role = prefs.getString("role");
+    CompanyInfoAdded = prefs.getBool("Company_info_added");
+    locationAdded = prefs.getBool("location_added");
 
     await Future.delayed(const Duration(seconds: 3), () async {
       LocalizationServices localizationServices = LocalizationServices();
       if (isLoggedIn == true) {
-        GlobalizationCompany.company = await localizationServices.getCompany();
-        await localizationServices.addCompanyInfotoGlobal();
-
-        GlobalizationCompanyprofile.companyProfile =
-            await localizationServices.getCompanyProfile();
-
         if (initalSetup == true) {
+          GlobalizationCompany.company =
+              await localizationServices.getCompany();
+
+          await localizationServices.addCompanyInfotoGlobal();
+
+          GlobalizationCompanyprofile.companyProfile =
+              await localizationServices.getCompanyProfile();
+
           Navigator.pushNamedAndRemoveUntil(
               context, '/company_home', (route) => false);
-        } else {
+        } else if (CompanyInfoAdded != true) {
           Navigator.pushNamedAndRemoveUntil(
-              context,
-              hrAdded != true
-                  ? '/company_inital_setup'
-                  : Company_Info != true
-                      ? '/company_info'
-                      : '/add_location',
-              (route) => false);
+              context, '/company_info', (route) => false);
+        } else if (locationAdded != true) {
+          GlobalizationCompany.company =
+              await localizationServices.getCompany();
+
+          await localizationServices.addCompanyInfotoGlobal();
+
+          Navigator.pushNamedAndRemoveUntil(
+              context, '/add_location', (route) => false);
+        } else {
+          GlobalizationCompany.company =
+              await localizationServices.getCompany();
+          await localizationServices.addCompanyInfotoGlobal();
+
+          GlobalizationCompanyprofile.companyProfile =
+              await localizationServices.getCompanyProfile();
+
+          Navigator.pushNamedAndRemoveUntil(
+              context, '/company_inital_setup', (route) => false);
         }
+
+        // else {
+        //   Navigator.pushNamedAndRemoveUntil(
+        //       context,
+        //       CompanyInfoAdded != true
+        //           ? '/company_info'
+        //           : locationAdded != true
+        //               ? '/add_location'
+        //               : '/company_inital_setup',
+        //       (route) => false);
+        // }
       } else if (employeeLogin == true) {
         GlobalizationEmployee.employee =
             await localizationServices.getEmployee();

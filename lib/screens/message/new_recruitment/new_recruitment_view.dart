@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/screens/new_recruitment/new_recruitment_viewModel.dart';
+import 'package:hrflex/screens/message/new_recruitment/new_recruitment_viewModel.dart';
 import 'package:stacked/stacked.dart';
 
 class NewRecruitmentView extends StatelessWidget {
@@ -17,6 +17,7 @@ class NewRecruitmentView extends StatelessWidget {
     double appBarHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => NewRecruitmentViewmodel(),
+      onViewModelReady: (viewModel) => viewModel.onReady(context),
       builder: (context, viewModel, child) {
         return Stack(
           children: [
@@ -295,6 +296,49 @@ class NewRecruitmentView extends StatelessWidget {
                               log(option);
                             },
                           ),
+
+                          // select in which branch this employee will work.
+                          SizedBox(height: height * 0.02),
+                          CommonWidgets().bottomSheetTextWidget(
+                            context,
+                            height,
+                            width,
+                            "Select Location",
+                            viewModel.allLocations
+                                .map((e) => e.addressTitle)
+                                .toList(),
+                            viewModel.selectedLocation ?? "Choose a location",
+                            (value) {
+                              viewModel.selectedLocation = value;
+                              viewModel.selectedShift =
+                                  null; // Reset shift when location changes
+                              Navigator.pop(context);
+                              viewModel.notifyListeners();
+                            },
+                          ),
+
+                          // select in which shift on which employee will work.
+                          SizedBox(height: height * 0.02),  
+                          if (viewModel.selectedLocation != null)
+                            CommonWidgets().bottomSheetTextWidget(
+                              context,
+                              height,
+                              width,
+                              "Select Shift",
+                              viewModel.allLocations
+                                  .firstWhere((loc) =>
+                                      loc.addressTitle ==
+                                      viewModel.selectedLocation)
+                                  .shifts
+                                  .map((shift) => shift.shiftTitle)
+                                  .toList(),
+                              viewModel.selectedShift ?? "Choose a Shift",
+                              (value) {
+                                viewModel.selectedShift = value;
+                                Navigator.pop(context);
+                                viewModel.notifyListeners();
+                              },
+                            ),
                         ],
                       ),
                     ),

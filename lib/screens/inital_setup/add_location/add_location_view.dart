@@ -17,12 +17,12 @@ class AddLocationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
+    double appBatHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => AddLocationViewmodel(),
       builder: (context, viewModel, child) {
-        double height = MediaQuery.of(context).size.height;
-        double width = MediaQuery.of(context).size.width;
-        double appBatHeight = AppBar().preferredSize.height;
         return Stack(
           children: [
             Scaffold(
@@ -136,9 +136,6 @@ class AddLocationView extends StatelessWidget {
 
                       viewModel.completeFun(
                           context, companyInitalData, companyProfile);
-
-                      log(companyInitalData.toJson().toString());
-                      log(companyProfile.toJson().toString());
                     }
                   },
                 ),

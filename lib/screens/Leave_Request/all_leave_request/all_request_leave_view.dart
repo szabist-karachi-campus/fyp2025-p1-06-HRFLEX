@@ -38,7 +38,7 @@ class AllRequestLeaveView extends StatelessWidget {
                   child: FutureBuilder<List<LeaveRequest>>(
                     future: LeaveRequestRepository().getEmployeeleavesRequests(
                         GlobalizationEmployee.employee!.company_id,
-                        GlobalizationEmployee.employee!.id),
+                        GlobalizationEmployee.employee?.id ?? ""),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(
