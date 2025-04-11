@@ -39,8 +39,8 @@ class CompanySignupViewmodel extends BaseViewModel {
     try {
       isLoading = true;
       notifyListeners();
-      Company company =
-          Company(id: "null",Companyname: name, email: email, password: password);
+      Company company = Company(
+          id: "null", Companyname: name, email: email, password: password);
 
       await AuthRepository().companySignUp(company).then(
         (value) {
@@ -186,8 +186,10 @@ class CompanySignupViewmodel extends BaseViewModel {
             isLoading = false;
             notifyListeners();
             if (GlobalizationCompany.company!.isInitalSetup != true) {
+              // Navigator.pushNamedAndRemoveUntil(
+              //     context, "/company_inital_setup", (route) => false);
               Navigator.pushNamedAndRemoveUntil(
-                  context, "/company_inital_setup", (route) => false);
+                  context, "/company_info", (route) => false);
             } else {
               Navigator.pushNamedAndRemoveUntil(
                   context, "/company_home", (route) => false);

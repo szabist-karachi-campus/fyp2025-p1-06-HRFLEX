@@ -17,6 +17,7 @@ import 'package:hrflex/models/profile.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/models/work_experience.dart';
 import 'package:hrflex/services/localization_services.dart';
+import 'package:hrflex/services/notification_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,6 +93,9 @@ class AuthRepository {
   Future<dynamic> createEmployee(Empoloyee employee) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     var uri = Uri.parse("$_baseurl/employeeCreate");
+
+    log(jsonEncode(employee).toString());
+
     final response = await http
         .post(
           uri,
@@ -101,7 +105,6 @@ class AuthRepository {
         .timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 200) {
-      log("Loged in");
       return true;
     } else if (response.statusCode == 400) {
       return "User Already Exists";
@@ -124,19 +127,31 @@ class AuthRepository {
       final data = jsonDecode(response.body);
       final user = data['employee'];
       final profile = data['profile'];
-      // log(profile.toString());
+
+      String? playerId = await OneSignalNotificationServices().setupOneSignal();
+
+      await updateNotificationId(user["_id"] ?? "", playerId!);
 
       Empoloyee employee = Empoloyee(
-          id: user["_id"],
-          employeeName: user['employeeName'],
-          email: user["email"],
-          gender: user["gender"],
-          joinedAt: user["joinedAt"],
-          designation: user["designation"],
-          department: user["department"],
-          company: user["company"],
-          company_id: user["company_id"],
-          role: user['role']);
+        id: user["_id"],
+        employeeName: user['employeeName'],
+        email: user["email"],
+        gender: user["gender"],
+        joinedAt: user["joinedAt"],
+        designation: user["designation"],
+        department: user["department"],
+        company: user["company"],
+        company_id: user["company_id"],
+        role: user['role'],
+        assignedLocationId: user['assigned_location_id'],
+        assignedLocationName: user['assigned_location_name'],
+        assignedShiftId: user['assigned_shift_id'],
+        assignedShiftName: user['assigned_shift_name'],
+        coordinates: Coordinates(
+            longitude: user['coordinates']['longitude'],
+            latitude: user['coordinates']['latitude']),
+        playerId: "playerId",
+      );
       localizationServices.addEmployee(employee);
       GlobalizationEmployee.employee = employee;
 
@@ -240,6 +255,29 @@ class AuthRepository {
       return ["Server error"];
     } else {
       return ["Unknown Error"];
+    }
+  }
+
+  Future<bool> updateNotificationId(String id, String playerId) async {
+    final uri = Uri.parse("$_baseurl/setNotificationId");
+    try {
+      final response = await http.put(
+        uri,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          "userId": id,
+          "playerId": playerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log("error : $e");
+      return false;
     }
   }
 }

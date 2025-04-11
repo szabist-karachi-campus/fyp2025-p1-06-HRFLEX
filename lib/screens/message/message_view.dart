@@ -60,7 +60,7 @@ class MessageView extends StatelessWidget {
                             final employee = snapshot.data![index];
                             DateFormat format = DateFormat("DD/MMM/yyyy");
                             return MessageWidgets().messageWidget(
-                                width, height, context, employee);
+                                width, height, context , employee);
                           },
                         ),
                       ),

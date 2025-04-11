@@ -32,16 +32,11 @@ class LocalizationServices {
 
   Future<void> addEmployee(Empoloyee employee) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-    _prefs.setString("employee_id", employee.id);
-    _prefs.setString("employeeName", employee.employeeName);
-    _prefs.setString("employeeEmail", employee.email);
-    _prefs.setString('gender', employee.gender);
-    _prefs.setString('joinedAt', employee.joinedAt);
-    _prefs.setString('designation', employee.designation);
-    _prefs.setString('department', employee.department);
-    _prefs.setString("compName", employee.company);
-    _prefs.setString(("company_id"), employee.company_id);
+
     _prefs.setString('role', employee.role);
+
+    String emp = jsonEncode(employee.toJson());
+    _prefs.setString("EMPLOYEE", emp);
   }
 
   Future<void> removeEmployee() async {
@@ -79,30 +74,38 @@ class LocalizationServices {
   Future<Empoloyee> getEmployee() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
-    String? empId = _prefs.getString('employee_id');
-    String? employeeName = _prefs.getString('employeeName');
-    String? employeeEmail = _prefs.getString('employeeEmail');
-    String? gender = _prefs.getString('gender');
-    String? joinedAt = _prefs.getString('joinedAt');
-    String? designation = _prefs.getString('designation');
-    String? department = _prefs.getString('department');
-    String? company = _prefs.getString("compName");
-    String? company_id = _prefs.getString("company_id");
-    String? role = _prefs.getString("role");
+    // String? empId = _prefs.getString('employee_id');
+    // String? employeeName = _prefs.getString('employeeName');
+    // String? employeeEmail = _prefs.getString('employeeEmail');
+    // String? gender = _prefs.getString('gender');
+    // String? joinedAt = _prefs.getString('joinedAt');
+    // String? designation = _prefs.getString('designation');
+    // String? department = _prefs.getString('department');
+    // String? company = _prefs.getString("compName");
+    // String? company_id = _prefs.getString("company_id");
+    // String? role = _prefs.getString("role");
 
-    Empoloyee employee = Empoloyee(
-        id: empId!,
-        employeeName: employeeName!,
-        email: employeeEmail!,
-        gender: gender!,
-        joinedAt: joinedAt!,
-        designation: designation!,
-        department: department!,
-        company: company!,
-        company_id: company_id!,
-        role: role!);
+    // Empoloyee employee = Empoloyee(
+    //   id: empId!,
+    //   employeeName: employeeName!,
+    //   email: employeeEmail!,
+    //   gender: gender!,
+    //   joinedAt: joinedAt!,
+    //   designation: designation!,
+    //   department: department!,
+    //   company: company!,
+    //   company_id: company_id!,
+    //   role: role!,
+    //   assignedLocationId: "",
+    //   assignedLocationName: "",
+    //   assignedShiftId: "",
+    //   assignedShiftName: "",
+    //   coordinates: Coordinates(longitude: 1, latitude: 0),
+    // );
 
-    return employee;
+    String? EMP = _prefs.getString("EMPLOYEE");
+
+    return Empoloyee.fromJson(jsonDecode(EMP!));
   }
 
   Future<void> addCompanyInitalInfo(CompanyInfo companyInfo) async {

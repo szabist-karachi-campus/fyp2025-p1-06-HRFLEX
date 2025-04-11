@@ -32,60 +32,21 @@ class AllEmployeeView extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           key: scaffoldKey,
-          appBar: role == "emp"
-              ? PreferredSize(
-                  preferredSize: Size(width, appBarHeight),
-                  child: CommonWidgets().appBarProfile(width, height,
-                      scaffoldKey, "AllEmployee", "All Employee"))
-              : AppBar(),
+
+          // appBar: role == "emp"
+          //     ? PreferredSize(
+          //         preferredSize: Size(width, appBarHeight),
+          //         child: CommonWidgets().appBarProfile(width, height,
+          //             scaffoldKey, "AllEmployee", "All Employee"))
+          //     : AppBar(),
+
+          appBar: PreferredSize(
+              preferredSize: Size(width, appBarHeight),
+              child: CommonWidgets().appBarProfile(
+                  width, height, scaffoldKey, "company", "Employee")),
           drawer: Drawer(),
           body: Column(
             children: [
-              SizedBox(height: height * 0.02),
-              // ListTile(
-              //   leading: Container(
-              //     height: height * 0.06,
-              //     width: height * 0.06,
-              //     decoration: BoxDecoration(
-              //       color: Colors.grey.shade300,
-              //       shape: BoxShape.circle,
-              //     ),
-              //   ),
-              //   title: Align(
-              //     alignment: Alignment
-              //         .centerLeft, // Ensures the width constraint applies
-              //     child: Container(
-              //       width: width * 0.6, // Now it will respect this width
-              //       height: height * 0.015,
-              //       decoration: BoxDecoration(
-              //         color: Colors.grey.shade300,
-              //         borderRadius: BorderRadius.circular(12),
-              //       ),
-              //     ),
-              //   ),
-              //   subtitle: Align(
-              //     alignment: Alignment.centerLeft,
-              //     child: Container(
-              //       width: width * 0.5,
-              //       height: height * 0.015,
-              //       decoration: BoxDecoration(
-              //         color: Colors.grey.shade300,
-              //         borderRadius: BorderRadius.circular(12),
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              // Align(
-              //   alignment: Alignment.topRight,
-              //   child: Container(
-              //     width: width * 0.79,
-              //     height: 4,
-              //     decoration: BoxDecoration(
-              //         color: Colors.grey.shade300,
-              //         borderRadius: BorderRadius.circular(6)),
-              //   ),
-              // ),
-
               Flexible(
                 child: FutureBuilder<List<ProfileAll>>(
                   future: role == "emp"
@@ -109,12 +70,10 @@ class AllEmployeeView extends StatelessWidget {
                         itemCount: snapshot.data!.length,
                         itemBuilder: (context, index) {
                           final profile = snapshot.data![index];
-                          log(GlobalizationEmployee.employee!.company_id
-                              .toString());
 
                           return profile.overview.employee_id !=
                                   GlobalizationProfile
-                                      .Empprofile!.overview.employee_id
+                                      .Empprofile?.overview.employee_id
                               ? Container(
                                   padding: EdgeInsets.symmetric(vertical: 10),
                                   child: ListTile(

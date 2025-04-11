@@ -1,7 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
+import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/models/attendace_record.dart';
+import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:hrflex/services/websocket_service.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
@@ -9,12 +13,25 @@ import 'package:stacked/stacked.dart';
 class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
 
+  bool isExpanded = false;
+  AttendanceRecord? attendaceRec;
+  String? clockinTime = "--/--";
+  String? clockoutTime = "--/--";
+  String? totalbreak;
+  bool isAttendaceOpen = false;
+  bool onBreak = false;
+
+  bool isloading = false;
+
   Future<void> onready() async {
     // if (GlobalizationEmployee.employee?.role == "hr") {
     //   // startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
 
     //   // log(GlobalizationEmployee.employee?.id ?? "");
     // }
+
+    isOpen();
+    getAttendace();
 
     timeController = StreamController<String>();
     _emitCurrentTime();
@@ -56,10 +73,210 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
     return dateFormat.format(now);
   }
 
+  Future<void> isOpen() async {
+    try {
+      await AttendanceRepository()
+          .isAttendanceStarted(GlobalizationEmployee.employee!.company_id,
+              GlobalizationEmployee.employee!.assignedShiftId)
+          .then(
+        (value) {
+          if (value == true) {
+            isAttendaceOpen = value;
+            notifyListeners();
+          }
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
   @override
   void dispose() {
     // TODO: implement dispose
     super.dispose();
     timeController.close();
+  }
+
+  Future<void> clickClockIn(
+      String employeeId,
+      String companyId,
+      String locationId,
+      String shiftId,
+      String latitude,
+      String longitude,
+      String checkInTime,
+      BuildContext context) async {
+    try {
+      isloading = true;
+      notifyListeners();
+      await AttendanceRepository()
+          .clockIn(employeeId, companyId, locationId, shiftId, latitude,
+              longitude, checkInTime)
+          .then(
+        (value) {
+          if (value[0] == true) {
+            log(value[1].toString());
+            isExpanded = true;
+            attendaceRec = AttendanceRecord.fromJson(value[1]);
+            clockinTime = formatUtcToLocalTime(attendaceRec?.checkIn ?? "");
+            clockoutTime = formatUtcToLocalTime(attendaceRec?.checkOut ?? "");
+
+            isloading = false;
+            notifyListeners();
+          } else if (value[1] == "You are out of range") {
+            CommonWidgets().snackBar(value[1], context);
+            isloading = false;
+            notifyListeners();
+          } else {
+            isloading = false;
+            notifyListeners();
+            CommonWidgets().snackBar(value[1], context);
+          }
+        },
+      );
+    } catch (e) {
+      isloading = false;
+      notifyListeners();
+      log(e.toString());
+    }
+  }
+
+  Future<void> clickClockOut(BuildContext context) async {
+    try {
+      isloading = true;
+      notifyListeners();
+
+      await AttendanceRepository()
+          .clockOut(GlobalizationEmployee.employee?.id ?? "",
+              DateTime.now().toIso8601String())
+          .then(
+        (value) {
+          if (value == true) {
+            isExpanded = false;
+            clockinTime = "--/--";
+            clockoutTime = "--/--";
+            isloading = false;
+            notifyListeners();
+          } else {
+            CommonWidgets().snackBar(value, context);
+            isloading = false;
+            notifyListeners();
+          }
+        },
+      );
+      isloading = false;
+      notifyListeners();
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
+  Future<void> getAttendace() async {
+    try {
+      isloading = true;
+      notifyListeners();
+      await AttendanceRepository()
+          .getAttendanceRecord(GlobalizationEmployee.employee?.id ?? "")
+          .then(
+        (value) {
+          if (value == 404) {
+            isExpanded = false;
+            isloading = false;
+            notifyListeners();
+          } else {
+            attendaceRec = AttendanceRecord.fromJson(value);
+            clockinTime = formatUtcToLocalTime(attendaceRec?.checkIn ?? "");
+            clockoutTime = formatUtcToLocalTime(attendaceRec?.checkOut ?? "");
+            if (clockinTime != "--/--" && clockoutTime != "--/--") {
+              isExpanded = false;
+              clockinTime = "--/--";
+              clockoutTime = "--/--";
+            } else if (clockinTime != "--/--") {
+              isExpanded = true;
+            } else {
+              isExpanded = false;
+            }
+            isloading = false;
+            notifyListeners();
+          }
+        },
+      );
+    } catch (e) {
+      isloading = false;
+      notifyListeners();
+      log(e.toString());
+    }
+  }
+
+  Future<void> break_in(BuildContext context) async {
+    CommonWidgets commonWidgets = CommonWidgets();
+    try {
+      isloading = true;
+      notifyListeners();
+      await AttendanceRepository()
+          .break_start(GlobalizationEmployee.employee?.id ?? "",
+              DateTime.now().toIso8601String())
+          .then(
+        (value) {
+          if (value == true) {
+            onBreak = true;
+            commonWidgets.successSnackBar("Break Started", context);
+            isloading = false;
+            notifyListeners();
+          } else {
+            isloading = false;
+            notifyListeners();
+            commonWidgets.snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      commonWidgets.snackBar("Server Error!", context);
+      isloading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> break_out(BuildContext context) async {
+    CommonWidgets commonWidgets = CommonWidgets();
+    isloading = true;
+    notifyListeners();
+    try {
+      await AttendanceRepository()
+          .break_end(GlobalizationEmployee.employee?.id ?? "",
+              DateTime.now().toIso8601String())
+          .then(
+        (value) {
+          if (value[0] == true) {
+            onBreak = false;
+            isloading = false;
+            totalbreak = value[1];
+            notifyListeners();
+          } else {
+            isloading = false;
+            notifyListeners();
+            commonWidgets.snackBar(value[0], context);
+          }
+        },
+      );
+    } catch (e) {
+      commonWidgets.snackBar("Server Error!", context);
+      isloading = false;
+      notifyListeners();
+    }
+  }
+
+  String formatUtcToLocalTime(String utcTime) {
+    try {
+      if (utcTime == "") {
+        return "--/--";
+      }
+      DateTime dateTime =
+          DateTime.parse(utcTime).toLocal(); // Convert to local time
+      return DateFormat('h:mm a').format(dateTime); // Format as "8:00 AM"
+    } catch (e) {
+      return "Invalid Date"; // Handle errors
+    }
   }
 }

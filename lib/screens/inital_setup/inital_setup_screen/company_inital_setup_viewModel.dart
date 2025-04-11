@@ -1,11 +1,16 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/location.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
@@ -17,9 +22,12 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
   TextEditingController hrName = TextEditingController();
   TextEditingController hrEmail = TextEditingController();
   String? joiningDate;
+  List<Location> allLocations = [];
 
   String gender = "male";
   String designation = "HR Executive";
+  String? selectedLocation;
+  String? selectedShift;
   bool? isLoading;
 
   CompanyInitalSetupViewmodel() {
@@ -114,31 +122,52 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       String hrName, String hrEmail, BuildContext context) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     try {
+      // onReady(context);
+      // log(GlobalizationCompany.locations.toString());
       isLoading = true;
       notifyListeners();
       String? companyName = _prefs.getString("compName");
       String? company_id = _prefs.getString("company_id");
-      final hr = Empoloyee(
-        id: "null",
-        employeeName: hrName,
-        email: hrEmail,
-        gender: gender,
-        joinedAt: DateTime.now().toString(),
-        designation: designation,
-        department: "HR",
-        company: companyName!,
-        company_id: company_id!,
-        role: "hr",
+
+
+      Location currLocation = allLocations.firstWhere(
+        (loc) => loc.addressTitle == selectedLocation,
       );
+      final hr = Empoloyee(
+          employeeName: hrName,
+          email: hrEmail,
+          gender: gender,
+          joinedAt: DateTime.now().toString(),
+          designation: designation,
+          department: "HR",
+          company: companyName!,
+          company_id: company_id!,
+          role: "hr",
+          assignedLocationId: currLocation.id ?? "",
+          assignedLocationName: selectedLocation!,
+          assignedShiftId: currLocation.shifts
+              .firstWhere(
+                (shift) => shift.shiftTitle == selectedShift,
+              )
+              .id!,
+          assignedShiftName: selectedShift!,
+          coordinates: Coordinates(
+              latitude: currLocation.coordinates.latitude,
+              longitude: currLocation.coordinates.longitude));
+
+  
 
       await AuthRepository().createEmployee(hr).then(
         (value) {
           if (value == true) {
             isLoading = false;
             notifyListeners();
+
+            _prefs.setBool('initalSetup', true);
             _prefs.setBool('hrAdded', true);
+
             Navigator.of(context)
-                .pushNamedAndRemoveUntil('/company_info', (_) => false);
+                .pushNamedAndRemoveUntil("/company_home", (route) => false);
           } else {
             isLoading = false;
             notifyListeners();
@@ -170,6 +199,40 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       var format = DateFormat("dd-MM-yyyy");
       joiningDate = format.format(_picketDate);
       notifyListeners();
+    }
+  }
+
+  Future<void> onReady(BuildContext context) async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
+    try {
+      String? company_id = _prefs.getString("company_id");
+
+      await AttendanceRepository().getlocations(company_id ?? "").then((value) {
+        if (value[1] == true) {
+          allLocations.clear(); // Clear old data before adding new data
+          allLocations.addAll(value[0]); // Add new data
+          notifyListeners(); // Notify UI after updating the list
+        } else {
+          CommonWidgets().snackBar("Something went wrong", context);
+        }
+      });
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
+  void validateAndSubmit(BuildContext context) {
+    CommonWidgets commonWidgets = CommonWidgets();
+    if (joiningDate == "" || joiningDate == null) {
+      return commonWidgets.snackBar("Enter Joining Date", context);
+    } else if (selectedLocation == "" || selectedLocation == null) {
+      return commonWidgets.snackBar(
+          "Enter Employee's Office Location", context);
+    } else if (selectedShift == "" || selectedShift == null) {
+      return commonWidgets.snackBar("Enter Employee's Office Shift", context);
+    } else {
+      createHR(hrName.text, hrEmail.text, context);
     }
   }
 }

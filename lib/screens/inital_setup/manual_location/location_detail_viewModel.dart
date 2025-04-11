@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
@@ -19,9 +20,16 @@ class LocationDetailViewmodel extends BaseViewModel {
   Coordinates? coordinates;
   String? googleAddress;
 
+  List<Shift> shifts = [];
+
   LocationDetailViewmodel(this.coordinates, this.googleAddress) {
     log(coordinates!.toJson().toString());
     log(googleAddress!);
+
+    if (kDebugMode) {
+      address.text = "fission tech office, near teen talwar plot not xyz";
+      title.text = "Head";
+    }
   }
 
   String? validateCompleteAddress(String? value) {
@@ -59,7 +67,7 @@ class LocationDetailViewmodel extends BaseViewModel {
       if (selectedDistance == null) {
         CommonWidgets().snackBar("Select distance", context);
         return;
-      } else if (GlobalizationCompany.shifts!.isEmpty) {
+      } else if (shifts.isEmpty) {
         CommonWidgets().snackBar("Select shift", context);
         return;
       }
@@ -69,7 +77,7 @@ class LocationDetailViewmodel extends BaseViewModel {
           addressTitle: title.text,
           coordinates: coordinates!,
           range: selectedDistance!,
-          shifts: GlobalizationCompany.shifts!,
+          shifts: shifts,
           isDefault: isDefault);
 
       GlobalizationCompany.locations.add(location);
@@ -85,7 +93,7 @@ class LocationDetailViewmodel extends BaseViewModel {
   }
 
   void deleteShift(int index) {
-    GlobalizationCompany.shifts!.removeAt(index);
+    shifts.removeAt(index);
     notifyListeners();
   }
 }

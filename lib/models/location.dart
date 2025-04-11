@@ -2,6 +2,7 @@ import 'package:hrflex/models/Shifts.dart';
 import 'package:hrflex/models/coordinate.dart';
 
 class Location {
+  String? id;
   String googleAddress;
   String address;
   String addressTitle;
@@ -11,6 +12,7 @@ class Location {
   bool isDefault;
 
   Location({
+    this.id,
     required this.googleAddress,
     required this.address,
     required this.addressTitle,
@@ -23,6 +25,7 @@ class Location {
   // From JSON
   factory Location.fromJson(Map<String, dynamic> json) {
     return Location(
+      id: json["_id"] ?? "",
       googleAddress: json['google_address'] as String,
       address: json['address'] as String,
       addressTitle: json['addressTitle'] as String,

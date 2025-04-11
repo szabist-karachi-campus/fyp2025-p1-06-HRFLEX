@@ -1,13 +1,16 @@
 class Shift {
+  String? id;
   String shiftTitle;
   DateTime startAt;
   DateTime endAt;
   DateTime breakStartAt;
   DateTime breakEndAt;
   String totalWorkingHours; // Already calculated
-  String totalBreakTime; // Already calculated
+  String totalBreakTime;
+  bool isStarted;
 
   Shift({
+    this.id,
     required this.shiftTitle,
     required this.startAt,
     required this.endAt,
@@ -15,6 +18,7 @@ class Shift {
     required this.breakEndAt,
     required this.totalWorkingHours,
     required this.totalBreakTime,
+    required this.isStarted,
   });
 
   // // From JSON
@@ -33,6 +37,7 @@ class Shift {
   // From JSON
   factory Shift.fromJson(Map<String, dynamic> json) {
     return Shift(
+      id: json['_id'] ?? "",
       shiftTitle: json['shift_title'] as String,
       startAt: DateTime.parse(json['start_at']),
       endAt: DateTime.parse(json['end_at']),
@@ -40,6 +45,7 @@ class Shift {
       breakEndAt: DateTime.parse(json['break_end_at']),
       totalWorkingHours: json['total_working_hours'] as String,
       totalBreakTime: json['total_break_time'] as String,
+      isStarted: json['isStarted'] ?? false,
     );
   }
 
@@ -65,6 +71,7 @@ class Shift {
       'break_end_at': breakEndAt.toIso8601String(),
       'total_working_hours': totalWorkingHours,
       'total_break_time': totalBreakTime,
+      'isStarted': isStarted,
     };
   }
 

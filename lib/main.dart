@@ -7,12 +7,10 @@ import 'package:hrflex/services/notification_service.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
-
-  // print(dotenv.env['GOOGLE_API_KEY']);
-
   WidgetsFlutterBinding.ensureInitialized();
-  await NotificationService.initialize();
   FlutterForegroundTask.init;
+    final navigatorKey = GlobalKey<NavigatorState>();
+  OneSignalNotificationServices(navigatorKey: navigatorKey).initalOneSignal();
   runApp(const MyApp());
 }
 

@@ -15,7 +15,7 @@ class AllRequestLeaveViewmodel extends BaseViewModel {
       notifyListeners();
       await LeaveRequestRepository()
           .getEmployeeleavesRequests(GlobalizationEmployee.employee!.company_id,
-              GlobalizationEmployee.employee!.id)
+              GlobalizationEmployee.employee?.id ?? "")
           .then(
         (value) {
           if (value.isNotEmpty) {

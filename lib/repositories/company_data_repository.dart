@@ -34,6 +34,8 @@ class CompanyDataRepository {
   Future<dynamic> companyProfile(CompanyProfile companyProfile) async {
     var uri = Uri.parse("$_baseurl/company_profile");
 
+    log("company profile-------- ${jsonEncode(companyProfile).toString()}");
+
     final response = await http
         .post(
           uri,

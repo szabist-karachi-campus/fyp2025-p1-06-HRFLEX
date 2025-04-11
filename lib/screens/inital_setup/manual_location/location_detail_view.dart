@@ -129,20 +129,20 @@ class LocationDetailView extends StatelessWidget {
                         fontweight: FontWeight.w600,
                         color: Colors.black),
 
-                    GlobalizationCompany.shifts!.isNotEmpty
+                    viewModel.shifts.isNotEmpty
                         ? ListView.builder(
                             shrinkWrap:
                                 true, // Allows ListView to take only the necessary height
                             physics:
                                 const NeverScrollableScrollPhysics(), // Prevents internal scrolling
                             scrollDirection: Axis.vertical,
-                            itemCount: GlobalizationCompany.shifts!.length,
+                            itemCount: viewModel.shifts.length,
                             itemBuilder: (context, index) {
                               return LocationDetailWidgets().shiftWidget(
                                 context,
                                 height,
                                 width,
-                                GlobalizationCompany.shifts![index],
+                                 viewModel.shifts[index],
                                 () => viewModel.deleteShift(index),
                               );
                             },
@@ -163,14 +163,17 @@ class LocationDetailView extends StatelessWidget {
                             await Navigator.pushNamed(context, "/sift_add")
                                 as Shift;
 
-                        GlobalizationCompany.shifts!.add(result);
+                        // GlobalizationCompany.shifts!.add(result);
+                        viewModel.shifts.add(result);
                         viewModel.notifyListeners();
                       },
                       child: Container(
                         margin: EdgeInsets.only(top: height * 0.02),
                         height: height * 0.05,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.blue),
+                            border: Border.all(
+                                color:
+                                    const Color.fromARGB(255, 129, 141, 152)),
                             borderRadius: BorderRadius.circular(12)),
                         child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -4,6 +4,7 @@ import 'package:hrflex/models/companyInfo.dart';
 import 'package:hrflex/repositories/location_permission_service.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanyInfoViewmodel extends BaseViewModel {
@@ -59,6 +60,8 @@ class CompanyInfoViewmodel extends BaseViewModel {
     LocationPermissionService locationPermissionService =
         LocationPermissionService();
 
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+
     final isGranded =
         await locationPermissionService.requestLocationPermission(context);
 
@@ -71,6 +74,8 @@ class CompanyInfoViewmodel extends BaseViewModel {
           industry: selectedIndustry!,
           startingDate: startDate,
           registeredIn: country!);
+
+      _prefs.setBool("Company_info_added", true);
 
       // Add company information to static global class
       GlobalizationCompany.companyInfo = companyInfo;

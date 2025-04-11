@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
@@ -6,6 +8,7 @@ import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardView extends StatelessWidget {
@@ -25,8 +28,8 @@ class DashboardView extends StatelessWidget {
           backgroundColor: Colors.white,
           appBar: PreferredSize(
               preferredSize: Size(width, appBatHeight),
-              child: CommonWidgets()
-                  .appBarProfile(width, height, scaffoldKey, "company","Dashboard")),
+              child: CommonWidgets().appBarProfile(
+                  width, height, scaffoldKey, "company", "Dashboard")),
           drawer: CommonWidgets().companyDrawerWidget(
             width,
             height,
@@ -72,12 +75,20 @@ class DashboardView extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                DashboardWidget().dashBoardContiner(
-                                    height,
-                                    width,
-                                    "Total Employee",
-                                    "200",
-                                    "total_employee"),
+                                InkWell(
+                                  onTap: () async {
+                                    SharedPreferences _prefs =
+                                        await SharedPreferences.getInstance();
+                                    bool? init = _prefs.getBool("initalSetup");
+                                    log(init.toString());
+                                  },
+                                  child: DashboardWidget().dashBoardContiner(
+                                      height,
+                                      width,
+                                      "Total Employee",
+                                      "200",
+                                      "total_employee"),
+                                ),
                                 DashboardWidget().dashBoardContiner(height,
                                     width, "Total Leave", "10", "total_leave"),
                               ],

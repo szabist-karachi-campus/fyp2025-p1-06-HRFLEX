@@ -3,6 +3,10 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
+import 'package:hrflex/screens/Attendance/Company_Attendance/all_attendance/all_attendance_view.dart';
+import 'package:hrflex/screens/Attendance/Company_Attendance/view_attendace_Record/view_attedance_record_view.dart';
+import 'package:hrflex/screens/Attendance/Company_Attendance/view_attendance/view_attendance_view.dart';
+import 'package:hrflex/screens/Attendance/Company_Attendance/view_shifts/view_shifts_view.dart';
 import 'package:hrflex/screens/Leave_Request/add_leave_request/add_leave_request_view.dart';
 import 'package:hrflex/screens/Leave_Request/all_leaves/all_leaves_view.dart';
 import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.dart';
@@ -25,7 +29,7 @@ import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
-import 'package:hrflex/screens/new_recruitment/new_recruitment_view.dart';
+import 'package:hrflex/screens/message/new_recruitment/new_recruitment_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave_view.dart';
@@ -51,6 +55,8 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const OnboardView());
       case "/forgot_password":
         return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
+      case "/edit_attendance":
+        return MaterialPageRoute(builder: (_) => const ViewAttendanceView());
 
       case "/otp_verification":
         Map<String, dynamic> message =
@@ -86,6 +92,22 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const Employee());
       case "/all_leaves":
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
+
+      case "/view_record":
+        Map<String, dynamic> employeeAttendance =
+            settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => ViewAttedanceRecordView(
+                employeeAttendance['EmployeeAttendance']));
+
+      case "/view_shifts":
+        Map<String, dynamic> shifts =
+            settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => ViewShiftsView(shifts['shifts']));
+
+      case "/all_attendance":
+        return MaterialPageRoute(builder: (_) => AllAttendanceView());
 
       case "/location_detail":
         Map<String, dynamic> message =
