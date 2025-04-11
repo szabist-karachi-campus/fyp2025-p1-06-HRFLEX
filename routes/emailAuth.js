@@ -45,6 +45,7 @@ authRouter.post("/api/verifyOtp", otpApi.verifyOtp);
 // --------------------------------------------------------------------------------------------------------- 
 authRouter.post("/api/companyData", testApi.companyDataTest);
 authRouter.post("/api/test", testApi.test);
+authRouter.post("/api/testNotification",testApi.notificationTest);
 
 
 
