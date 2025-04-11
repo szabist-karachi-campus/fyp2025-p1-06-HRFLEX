@@ -5,6 +5,8 @@ const LeaveStatus = require("../../models/leave");
 const Company = require("../../models/company");
 const { clients } = require("../../utils/websocket");
 const { sendNotification } = require("../user/notification");
+const { sendProfileNotification } = require("../user/notification");
+const Profile = require("../../models/profile");
 
 // Function to send leave request email
 const sendLeaveRequestEmail = async (employeeId, leaveDetails) => {
@@ -104,59 +106,17 @@ module.exports.leave_request = async (req, res) => {
 
         // Save the leave status and send an email
         const created = await leaveStatus.save();
-
-
         hrId = (hr._id).toString();
+
+        const empProfile = await Profile.findOne({ 'overview.employee_id': employeeId });
+
         if (created) {
             await sendLeaveRequestEmail(employeeId, leaveDetails);
 
-
-            console.log(clients[hrId]);
-
-            if (clients[hrId]) {
-                clients[hrId].send(
-                    JSON.stringify({
-                        type: "leave_request",
-                        message: `New leave request from ${employee.employeeName}`,
-                        leaveDetails,
-                        senderId: employee._id,
-                        senderName: employee.employeeName,
-                    })
-                );
-            } else {
-                console.log("ws not running");
-            }
-
-
-
-            // Send OneSignal notification to HR
-            const hrPlayerId = hr.playerId;  // Assuming `playerId` is stored for the HR user in your system
-            
-            console.log(` this is my player id ${hrPlayerId}`);
-
-            if (hrPlayerId) {
-                const message = `New leave request from ${employee.employeeName}`;
-                const additionalData = {
-                    type: 'leave_request',
-                    leaveDetails,
-                    senderId: employee._id,
-                    senderName: employee.employeeName,
-                };
-
-                // Send the notification
-                await sendNotification(message, hrPlayerId, additionalData);
-            } else {
-                console.log('HR does not have a valid playerId for OneSignal notification');
-            }
-
-
+            await sendProfileNotification(hr.playerId, "New Leave Request", `${leaveDetails}`, empProfile.profile.profile_image, employee.employeeName);
 
             return res.status(200).send({ message: 'Leave request email sent successfully' });
         }
-
-
-
-
         return res.status(500).send({ error: 'Failed to create leave request' });
     } catch (error) {
         console.error('Error in leave_request:', error);
