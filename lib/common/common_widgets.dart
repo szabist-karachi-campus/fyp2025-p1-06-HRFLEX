@@ -7,9 +7,11 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
+import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:hrflex/screens/employee/employee.dart';
 import 'package:hrflex/services/localization_services.dart';
+import 'package:hrflex/services/notification_service.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -629,19 +631,16 @@ class CommonWidgets {
       GlobalKey<ScaffoldState> scaffoldKey, String page, String title) {
     return AppBar(
         backgroundColor: Colors.white,
-        elevation: 15,
+        elevation: 18,
         shadowColor: Colors.grey.withOpacity(0.1),
         surfaceTintColor: Colors.white,
         leading: Row(
           children: [
+            SizedBox(width: width * 0.02),
             SizedBox(
-              width: width * 0.03,
-            ),
-            Container(
               height: height * 0.05,
               width: height * 0.05,
               child: InkWell(
-                borderRadius: BorderRadius.circular(100),
                 onTap: () => scaffoldKey.currentState?.openDrawer(),
                 child: Container(
                   decoration: BoxDecoration(
@@ -792,6 +791,16 @@ class CommonWidgets {
               Divider(),
               SizedBox(height: height * 0.01),
               Column(children: [
+                drawerButtons(
+                  width: width,
+                  height: height,
+                  svgheight: 22,
+                  leadingSvg: "task",
+                  title: "Tasks",
+                  ontap: () {
+                    Navigator.pushNamed(context, "/edit_attendance");
+                  },
+                ),
                 drawerButtons(
                   width: width,
                   height: height,
@@ -1067,6 +1076,9 @@ class CommonWidgets {
                                         SharedPreferences _prefs =
                                             await SharedPreferences
                                                 .getInstance();
+
+                                        OneSignalNotificationServices()
+                                            .OneSignalLogout();
 
                                         _prefs.remove('employeeLogIn');
                                         Navigator.of(context).pop();

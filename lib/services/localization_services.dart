@@ -111,10 +111,8 @@ class LocalizationServices {
   Future<void> addCompanyInitalInfo(CompanyInfo companyInfo) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
-    _prefs.setString('CcompanyName', companyInfo.companyName);
-    _prefs.setString('Cindustry', companyInfo.industry);
-    _prefs.setString('CregisteredIn', companyInfo.registeredIn);
-    _prefs.setString('CstartingDate', companyInfo.startingDate.toString());
+    String compProfile = jsonEncode(companyInfo.toJson());
+    _prefs.setString("CompanyInitalInformation", compProfile);
   }
 
   Future<void> removeCompanyInitalInfo() async {
@@ -169,5 +167,11 @@ class LocalizationServices {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
     String? companyProfile = _prefs.getString("companyProfile");
     return CompanyProfile.fromJson(jsonDecode(companyProfile!));
+  }
+
+  Future<CompanyInfo> getCompanyInitialInformation() async {
+    SharedPreferences _prefs = await SharedPreferences.getInstance();
+    String? compInfo = _prefs.getString("CompanyInitalInformation");
+    return CompanyInfo.fromJson(jsonDecode(compInfo!));
   }
 }

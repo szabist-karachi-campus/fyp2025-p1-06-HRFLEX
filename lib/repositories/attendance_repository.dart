@@ -35,14 +35,11 @@ class AttendanceRepository {
   Future<dynamic> startAttendance(
       String company_id, String shift_id, DateTime starting_date) async {
     var uri = Uri.parse("$_baseurl/start_attendance");
-
-    log(uri.toString());
-
     try {
       final response = await http.post(
         uri,
         headers: {
-          "Content-Type": "application/json", // ✅ Set header for JSON request
+          "Content-Type": "application/json",
         },
         body: jsonEncode({
           "company_id": company_id,

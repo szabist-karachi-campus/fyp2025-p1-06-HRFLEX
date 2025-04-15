@@ -5,6 +5,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
+import 'package:hrflex/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
@@ -16,6 +17,7 @@ class DashboardViewmodel extends BaseViewModel {
     notifyListeners();
     try {
       SharedPreferences _prefs = await SharedPreferences.getInstance();
+      OneSignalNotificationServices().OneSignalLogout();
       _prefs.remove('Companylogined');
       await GoogleAuth(
           googleSignIn: GoogleSignIn(

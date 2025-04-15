@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/screens/inital_setup/inital_setup_screen/company_inital_setup_viewModel.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanyInitalSetupView extends StatelessWidget {
@@ -26,7 +29,7 @@ class CompanyInitalSetupView extends StatelessWidget {
               backgroundColor: Colors.white,
               appBar: PreferredSize(
                   preferredSize: Size(width, appBatHeight),
-                  child: CommonWidgets().titleAppBar(context, "Inital Setup")),
+                  child: CommonWidgets().titleAppBar(context, "Create HR")),
               body: Form(
                 key: viewModel.formKey,
                 child: SingleChildScrollView(

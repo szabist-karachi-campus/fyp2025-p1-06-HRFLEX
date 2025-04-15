@@ -83,8 +83,8 @@ class Break {
 
   factory Break.fromJson(Map<String, dynamic> json) {
     return Break(
-      breakIn: json['breakIn'],
-      breakOut: json['breakOut'],
+      breakIn: json['breakIn'] ?? "",
+      breakOut: json['breakOut'] ?? "",
     );
   }
 

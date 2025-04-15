@@ -7,10 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
+import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
+import 'package:hrflex/models/companyInfo.dart';
 import 'package:hrflex/models/location.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
@@ -129,10 +132,13 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
       String? companyName = _prefs.getString("compName");
       String? company_id = _prefs.getString("company_id");
 
-
       Location currLocation = allLocations.firstWhere(
         (loc) => loc.addressTitle == selectedLocation,
       );
+
+      CompanyInfo companyInfo =
+          await LocalizationServices().getCompanyInitialInformation();
+
       final hr = Empoloyee(
           employeeName: hrName,
           email: hrEmail,
@@ -140,7 +146,7 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
           joinedAt: DateTime.now().toString(),
           designation: designation,
           department: "HR",
-          company: companyName!,
+          company: companyInfo.companyName,
           company_id: company_id!,
           role: "hr",
           assignedLocationId: currLocation.id ?? "",
@@ -154,8 +160,6 @@ class CompanyInitalSetupViewmodel extends BaseViewModel {
           coordinates: Coordinates(
               latitude: currLocation.coordinates.latitude,
               longitude: currLocation.coordinates.longitude));
-
-  
 
       await AuthRepository().createEmployee(hr).then(
         (value) {

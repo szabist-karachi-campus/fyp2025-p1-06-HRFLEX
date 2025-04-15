@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
@@ -10,8 +9,6 @@ import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_viewModel.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_widget.dart';
-import 'package:hrflex/services/notification_service.dart';
-import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeView extends StatelessWidget {
@@ -50,21 +47,13 @@ class DashboardEmployeeView extends StatelessWidget {
                           fontweight: FontWeight.w600,
                           color: Colors.black),
                     ),
-                    InkWell(
-                      onTap: () {
-                        // OneSignalNotificationServices().setupOneSignal();
-                        OneSignalNotificationServices().playerId();
-                        // OneSignalNotificationServices().setupOneSignal();
-                      },
-                      child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-                        child: CommonWidgets().text(
-                            text:
-                                GlobalizationProfile.Empprofile!.overview.name,
-                            fontSize: 20,
-                            fontweight: FontWeight.w600,
-                            color: Colors.black),
-                      ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+                      child: CommonWidgets().text(
+                          text: GlobalizationProfile.Empprofile!.overview.name,
+                          fontSize: 20,
+                          fontweight: FontWeight.w600,
+                          color: Colors.black),
                     ),
                     SizedBox(height: height * 0.015),
                     Container(
@@ -108,11 +97,6 @@ class DashboardEmployeeView extends StatelessWidget {
 
                           InkWell(
                             onTap: () {
-                              // viewModel.isExpanded = !viewModel.isExpanded;
-                              // viewModel.notifyListeners();
-
-                              log(viewModel.isAttendaceOpen.toString());
-                              log(viewModel.isExpanded.toString());
                               if (viewModel.isAttendaceOpen == true &&
                                   viewModel.isExpanded == false) {
                                 viewModel.clickClockIn(
@@ -135,9 +119,6 @@ class DashboardEmployeeView extends StatelessWidget {
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 500),
                               curve: Curves.easeInOut,
-                              width: viewModel.isExpanded
-                                  ? 240
-                                  : 240, // Expands width
                               height: viewModel.isExpanded
                                   ? 120
                                   : 140, // Adjust height
@@ -167,8 +148,7 @@ class DashboardEmployeeView extends StatelessWidget {
                                           opacity:
                                               viewModel.isExpanded ? 1.0 : 0.0,
                                           child: Container(
-                                            width:
-                                                height * 0.14, // Smaller size
+                                            width: height * 0.14,
                                             height: height * 0.14,
                                             decoration: const BoxDecoration(
                                               gradient: LinearGradient(
@@ -251,8 +231,9 @@ class DashboardEmployeeView extends StatelessWidget {
                                             MainAxisAlignment.center,
                                         children: [
                                           Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: [
-                                              SizedBox(width: width * 0.23),
                                               SvgPicture.asset(
                                                   "assets/svg/tap.svg",
                                                   height: height * 0.09),
@@ -299,7 +280,7 @@ class DashboardEmployeeView extends StatelessWidget {
                           //   ),
                           // ),
 
-                          SizedBox(height: height * 0.025),
+                          SizedBox(height: height * 0.04),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [

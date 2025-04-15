@@ -17,8 +17,10 @@
 
     <application
         android:label="HRFlex"
-        android:icon="@mipmap/ic_launcher"
-        android:usesCleartextTraffic="true">
+        android:icon="@mipmap/hrflex"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/LaunchTheme">
+        
 
         <!-- Foreground Service -->
         <service 

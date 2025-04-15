@@ -9,6 +9,7 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanySignupViewmodel extends BaseViewModel {
@@ -41,6 +42,9 @@ class CompanySignupViewmodel extends BaseViewModel {
       notifyListeners();
       Company company = Company(
           id: "null", Companyname: name, email: email, password: password);
+
+      LocalizationServices().addCompany(company);
+      GlobalizationCompany.company = company;
 
       await AuthRepository().companySignUp(company).then(
         (value) {
