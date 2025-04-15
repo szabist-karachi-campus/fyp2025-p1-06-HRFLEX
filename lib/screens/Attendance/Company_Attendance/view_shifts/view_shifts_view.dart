@@ -37,7 +37,6 @@ class ViewShiftsView extends StatelessWidget {
                       (index) {
                         return InkWell(
                           onTap: () {
-                            log(viewModel.shifts[index].isStarted.toString());
                             if (viewModel.shifts[index].isStarted == false) {
                               viewModel.showDialog(
                                 viewModel.shifts[index].id!,
@@ -57,8 +56,6 @@ class ViewShiftsView extends StatelessWidget {
                                 width,
                               );
                             } else {
-                              // Navigator.pushNamed(context, "/view_record");
-
                               viewModel.getAllAttendance(
                                   viewModel.shifts[index].id!);
                             }

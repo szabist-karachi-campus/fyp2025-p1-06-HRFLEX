@@ -66,12 +66,18 @@ class AuthRepository {
       final data = jsonDecode(response.body);
       final user = data['data'];
       final profile = data['profile'];
-      log(user.toString());
+
+      String? playerId = await OneSignalNotificationServices().setupOneSignal();
+
+      await updateNotificationId(user["_id"], playerId!, "comp");
+
       Company company = Company(
-          id: user['_id'],
-          Companyname: user["Companyname"],
-          email: user["email"],
-          isInitalSetup: user['isInitalSetup']);
+        id: user['_id'],
+        Companyname: user["Companyname"],
+        email: user["email"],
+        isInitalSetup: user['isInitalSetup'],
+        playerId: playerId,
+      );
       LocalizationServices().addCompany(company);
       GlobalizationCompany.company = company;
       LocalizationServices()
@@ -130,7 +136,7 @@ class AuthRepository {
 
       String? playerId = await OneSignalNotificationServices().setupOneSignal();
 
-      await updateNotificationId(user["_id"] ?? "", playerId!);
+      await updateNotificationId(user["_id"] ?? "", playerId!, "emp");
 
       Empoloyee employee = Empoloyee(
         id: user["_id"],
@@ -258,16 +264,14 @@ class AuthRepository {
     }
   }
 
-  Future<bool> updateNotificationId(String id, String playerId) async {
+  Future<bool> updateNotificationId(
+      String id, String playerId, String role) async {
     final uri = Uri.parse("$_baseurl/setNotificationId");
     try {
       final response = await http.put(
         uri,
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          "userId": id,
-          "playerId": playerId,
-        }),
+        body: jsonEncode({"userId": id, "playerId": playerId, "role": role}),
       );
 
       if (response.statusCode == 200) {

@@ -7,9 +7,12 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/company_profile.dart';
+import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/notification_service.dart';
 
 class GoogleAuth {
   GoogleSignIn _googleSignIn;
@@ -26,7 +29,7 @@ class GoogleAuth {
       if (user != null) {
         final GoogleSignInAuthentication googleAuth = await user.authentication;
 
-        final uri = Uri.parse("$_baseurl/googel-SignUp");
+        final uri = Uri.parse("$_baseurl/google-SignUp");
         final response =
             await http.post(uri, body: {"token": googleAuth.idToken});
         if (response.statusCode == 200) {
@@ -60,7 +63,7 @@ class GoogleAuth {
       }
     } catch (e) {
       log(e.toString());
-      return "server error";
+      return "Server Error";
     }
   }
 
@@ -81,11 +84,20 @@ class GoogleAuth {
           final profile = data['profile'];
 
           // CompanyProfile companyProfile = CompanyProfile.fromJson(profile);
+
+          String? playerId =
+              await OneSignalNotificationServices().setupOneSignal();
+
+          await AuthRepository()
+              .updateNotificationId(user["_id"] ?? "", playerId!, "comp");
+
           Company company = Company(
-              id: user['_id'],
-              Companyname: user["Companyname"],
-              email: user["email"],
-              isInitalSetup: user["isInitalSetup"]);
+            id: user['_id'],
+            Companyname: user["Companyname"],
+            email: user["email"],
+            isInitalSetup: user["isInitalSetup"],
+            playerId: playerId,
+          );
 
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
@@ -94,7 +106,6 @@ class GoogleAuth {
 
           GlobalizationCompanyprofile.companyProfile =
               CompanyProfile.fromJson(profile);
-          log(profile.toString());
           _prefs.setBool('Companylogined', true);
           return true;
         } else if (response.statusCode == 400) {

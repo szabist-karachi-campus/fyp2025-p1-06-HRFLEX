@@ -36,7 +36,7 @@ class CompanyInfoView extends StatelessWidget {
                       fun: viewModel.companyNameValidator,
                       controller: viewModel.companyText,
                       hintText: "Company Name",
-                      keyboardType: TextInputType.emailAddress,
+                      keyboardType: TextInputType.name,
                       verticalPadding: 18),
                   SizedBox(height: height * 0.03),
 

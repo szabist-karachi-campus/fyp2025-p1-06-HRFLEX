@@ -44,15 +44,6 @@ class OneSignalNotificationServices {
             "New Leave Request from ${username}", profileImage, body);
       }
     });
-
-    // // Listen for notification opened
-    // OneSignal.Notifications.addClickListener((event) {
-    //   log("NOTIFICATION CLICKED: ${event.notification.notificationId}");
-    //   log("Launch URL: ${event.notification.launchUrl}");
-    //   log("Additional data: ${event.notification.additionalData}");
-
-    //   // Handle notification click (navigate to specific screen, etc.)
-    // });
   }
 
   Future<String?> setupOneSignal() async {
