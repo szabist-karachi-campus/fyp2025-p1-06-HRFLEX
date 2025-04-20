@@ -42,6 +42,9 @@ let User = mongoose.Schema({
         type: Date,
         default: Date.now,
     },
+    "playerId": {
+        type: String,
+    }
 });
 
 module.exports = mongoose.model("Company", User);

@@ -26,9 +26,7 @@ app.use(employee);
 app.use(authRouter);
 app.use(company);
 
-
-
-const DB = "mongodb+srv://shaheerprojectsflutter:Others123@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex";
+const DB = `mongodb+srv://${process.env.DBUSERNAME}:${process.env.DBPASSWORD}@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex`;
 
 mongoose.connect(DB).then((req, res) => {
     console.log("connnected to Database");
@@ -43,7 +41,3 @@ setupWebSocket(server);
 server.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
 })
-
-// app.listen(PORT, () => {
-//     console.log(`server started at ${PORT}`);
-// })

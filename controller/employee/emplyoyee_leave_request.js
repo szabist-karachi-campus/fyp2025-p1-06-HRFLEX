@@ -4,7 +4,7 @@ const transporter = require("../../config/nodemailer");
 const LeaveStatus = require("../../models/leave");
 const Company = require("../../models/company");
 const { clients } = require("../../utils/websocket");
-const { sendNotification } = require("../user/notification");
+const { sendBasicNotification } = require("../user/notification");
 const { sendProfileNotification } = require("../user/notification");
 const Profile = require("../../models/profile");
 
@@ -183,9 +183,9 @@ module.exports.approve_or_reject_leave = async (req, res) => {
     try {
         // Find the leave request by its ID and update the leave status
         const updatedLeave = await LeaveStatus.findOneAndUpdate(
-            { _id: leave_id, receiver_hr_id: hr_id }, // Find by leave_id and hr_id
-            { leave_status: leave_status }, // Update the leave status
-            { new: true } // Return the updated document
+            { _id: leave_id, receiver_hr_id: hr_id },
+            { leave_status: leave_status },
+            { new: true } 
         );
 
         if (!updatedLeave) {
@@ -200,26 +200,20 @@ module.exports.approve_or_reject_leave = async (req, res) => {
 
         const employeeEmail = employee.email;
 
+        const subject = `Leave Request ${leave_status === 'approved' ? 'Approved' : 'Rejected'}`;
+
         const mailOptions = {
             from: process.env.EMAIL_USER,
             to: employeeEmail,
-            subject: `Leave Request ${leave_status === 'approved' ? 'Approved' : 'Rejected'}`,
+            subject: subject,
             text: `Dear ${employee.employeeName},\n\nYour leave request has been ${leave_status}.\n\nThank you,\nHR Team`
         };
 
         // Send the email
         await transporter.sendMail(mailOptions);
 
-        await sendNotification({
-            playerId: employee.playerId,
-            title: 'Leave Approved',
-            message: `Hi ${employee.name}, your leave request has been approved.`,
-            subtitle: 'Tap to view details',
-            data: {
-                type: 'leave_approved'
-            },
-            // largeIcon: 'https://your-server.com/employee-photos/' + employee.photo // optional
-        });
+        // send Notification
+        await sendBasicNotification(employee.playerId, subject, `${employee.employeeName},\n\nYour leave request has been ${leave_status}`);
 
         // Send the updated leave request back as the response
         return res.status(200).json(updatedLeave);

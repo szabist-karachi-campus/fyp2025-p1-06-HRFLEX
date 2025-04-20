@@ -158,7 +158,7 @@ module.exports.googleAuthSignUp = async (req, res) => {
         } else {
             return res.status(400).json({ message: "already exits" });
         }
-    } catch (e) {
+    } catch (e) {   
         console.log(`error ${e}`);
         return res.status(500).json({ error: "server error" });
     }

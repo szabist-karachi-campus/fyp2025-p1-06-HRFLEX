@@ -72,7 +72,7 @@ module.exports.start_attendance = async (req, res) => {
             return res.status(404).json({ message: "Shift not found for the given shift title." });
         }
 
-        const employees = await Employee.find({ "assigned_shift_id": shift._id }).select('_id');
+        const employees = await Employees.find({ "assigned_shift_id": shift._id }).select('_id');
 
         const employeeIds = employees.map(emp => emp._id);
         const employeeAtt = new EmployeeAttendance({
@@ -133,7 +133,7 @@ module.exports.clock_in = async (req, res) => {
     try {
         const { employeeId, companyId, locationId, shiftId, latitude, longitude, checkInTime } = req.body;
 
-        const employee = await Employee.findById(employeeId);
+        const employee = await Employees.findById(employeeId);
         if (!employee) return res.status(404).json({ message: "Employee not found" });
 
         const company = await CompanyInfo.findOne({ company_id: employee.company_id });

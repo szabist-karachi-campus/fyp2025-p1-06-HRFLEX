@@ -31,7 +31,7 @@ authRouter.post("/api/forgotPassword", user.forgotPassword);
 authRouter.post("/api/otpVerfication", user.optVerification);
 
 // google signUP Company
-authRouter.post("/api/googel-SignUp", company.googleAuthSignUp);
+authRouter.post("/api/google-SignUp", company.googleAuthSignUp);
 
 // google sign in 
 authRouter.post("/api/googel-SignIn", company.googleAuthSignIn);

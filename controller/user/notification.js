@@ -1,6 +1,7 @@
 const axios = require('axios');
 const dotenv = require('dotenv');
 const Employee = require('../../models/employee');
+const company = require('../../models/company');
 dotenv.config();
 
 
@@ -37,7 +38,7 @@ const sendProfileNotification = async (playerId, title, message, profile, userna
 
   const notificationPayload = {
     app_id: process.env.ONESIGNAL_APP_ID,
-    include_player_ids: [playerId],
+    include_player_ids: playerId,
     headings: { en: title },
     contents: { en: message },
     data: {
@@ -63,12 +64,19 @@ const sendProfileNotification = async (playerId, title, message, profile, userna
 module.exports = { sendBasicNotification, sendProfileNotification };
 
 module.exports.setNotificationId = async (req, res) => {
-  const { userId, playerId } = req.body;
+  const { userId, playerId, role } = req.body;
 
   try {
 
-    await Employee.findByIdAndUpdate(userId, { playerId });
-    return res.status(200).json({ message: 'Player Id updated' });
+    if (role === "emp") {
+      await Employee.findByIdAndUpdate(userId, { playerId });
+      return res.status(200).json({ message: 'Player Id updated' });
+    } else if (role === "comp") {
+      await company.findByIdAndUpdate(userId, { playerId });
+      return res.status(200).json({ message: 'Player Id updated' });
+    }
+
+
 
   } catch (e) {
     res.status(500).json({ message: `Error updating Player ${e}` });
