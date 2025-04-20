@@ -13,6 +13,8 @@ import 'package:hrflex/screens/PopScreens/education_popUp/education_popUp_view.d
 import 'package:hrflex/screens/PopScreens/experience_popUp/experience_popUp_view.dart';
 import 'package:hrflex/screens/PopScreens/skill_popUp/skill_popUp_view.dart';
 import 'package:hrflex/screens/SplashScreen/splash_screen_view.dart';
+import 'package:hrflex/screens/Tasks/CreateTask/create_task_view.dart';
+import 'package:hrflex/screens/Tasks/ViewAllTask/view_all_task_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/add_employee/add_employee_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
@@ -92,6 +94,12 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const Employee());
       case "/all_leaves":
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
+
+      case "/create_task":
+        return MaterialPageRoute(builder: (_) => const CreateTaskView());
+
+      case "/all_task":
+        return MaterialPageRoute(builder: (_) => const ViewAllTaskView());
 
       case "/view_record":
         Map<String, dynamic> employeeAttendance =

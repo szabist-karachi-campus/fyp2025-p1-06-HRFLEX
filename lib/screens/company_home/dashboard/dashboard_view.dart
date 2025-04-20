@@ -21,7 +21,7 @@ class DashboardView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double appBatHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => DashboardViewmodel(),
+      viewModelBuilder: () => DashboardViewmodel(context),
       builder: (context, viewModel, child) {
         return Scaffold(
           key: scaffoldKey,
@@ -123,20 +123,32 @@ class DashboardView extends StatelessWidget {
                                 fontSize: 18,
                                 fontweight: FontWeight.w600,
                                 color: Colors.black),
-                            CommonWidgets().text(
-                                text: "See All",
-                                fontSize: 14,
-                                fontweight: FontWeight.w600,
-                                color: primaryLinear1),
+                            InkWell(
+                              onTap: () =>
+                                  Navigator.pushNamed(context, "/all_task"),
+                              child: CommonWidgets().text(
+                                  text: "See All",
+                                  fontSize: 14,
+                                  fontweight: FontWeight.w600,
+                                  color: primaryLinear1),
+                            ),
                           ],
                         ),
                       ),
 
                       CarouselSlider.builder(
-                          itemCount: tasks.length,
+                          itemCount: viewModel.tasks.length,
                           itemBuilder: (context, index, realIndex) {
-                            return DashboardWidget().taskWidget(
-                                height, width, tasks[index].projectName);
+                            Task task = viewModel.tasks[index];
+                            return CommonWidgets().taskWidget(
+                                height,
+                                width,
+                                task.projectName,
+                                task.taskAllTitle.last,
+                                task.taskAllDescription.last,
+                                task.progressPercentage,
+                                task.priority,
+                                task.taskAllDateEdited.first);
                           },
                           options: CarouselOptions(
                               viewportFraction: 1,

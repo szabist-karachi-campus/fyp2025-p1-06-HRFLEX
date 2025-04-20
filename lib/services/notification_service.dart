@@ -53,11 +53,6 @@ class OneSignalNotificationServices {
     return playerId;
   }
 
-  Future<void> playerId() async {
-    final playerId = await OneSignal.User.pushSubscription.id;
-    print("🔔 OneSignal Player ID: $playerId");
-  }
-
   // Method to handle setting external user ID (useful for connecting with your user system)
   Future<void> setExternalUserId(String userId) async {
     try {
@@ -70,7 +65,7 @@ class OneSignalNotificationServices {
 
   void initAwesomeNotification() {
     AwesomeNotifications().initialize(
-      null, // icon resource for Android (use null if you want default app icon)
+      'resource://drawable/logo',
       [
         NotificationChannel(
           channelKey: 'basic_channel',

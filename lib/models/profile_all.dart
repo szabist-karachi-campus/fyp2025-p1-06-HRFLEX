@@ -6,11 +6,13 @@ class ProfileAll {
   final Profile profile;
   final Overview overview;
   final Experience experience;
+   bool? isSelected = false;
 
   ProfileAll({
     required this.profile,
     required this.overview,
     required this.experience,
+    this.isSelected,
   });
 
   factory ProfileAll.fromJson(Map<String, dynamic> json) {

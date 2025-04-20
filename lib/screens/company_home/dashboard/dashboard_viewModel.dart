@@ -2,8 +2,11 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
+import 'package:hrflex/repositories/task_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +14,28 @@ import 'package:stacked/stacked.dart';
 
 class DashboardViewmodel extends BaseViewModel {
   bool? isLoading;
+  List<Task> tasks = [];
+  late BuildContext context;
+
+  DashboardViewmodel(BuildContext _context) {
+    context = _context;
+    getAllTasks();
+  }
+
+  Future<void> getAllTasks() async {
+    await TaskRepository()
+        .viewAllTask(GlobalizationCompany.company?.id ?? "")
+        .then(
+      (value) {
+        if (value[0] == true) {
+          tasks = value[1];
+          notifyListeners();
+        } else {
+          CommonWidgets().snackBar(value[0], context);
+        }
+      },
+    );
+  }
 
   Future<void> logoutFun(BuildContext context) async {
     isLoading = true;
