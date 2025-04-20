@@ -309,16 +309,20 @@ class DashboardEmployeeView extends StatelessWidget {
                               fontSize: 14,
                               fontweight: FontWeight.w600,
                               color: Colors.black),
-                          CommonWidgets().text(
-                              text: "See All",
-                              fontSize: 14,
-                              fontweight: FontWeight.w600,
-                              color: primaryLinear2)
+                          InkWell(
+                            onTap: () =>
+                                Navigator.pushNamed(context, "/all_task"),
+                            child: CommonWidgets().text(
+                                text: "See All",
+                                fontSize: 14,
+                                fontweight: FontWeight.w600,
+                                color: primaryLinear2),
+                          )
                         ],
                       ),
                     ),
                     SizedBox(height: height * 0.01),
-                    DashboardWidget().taskWidget(height, width, "aaa")
+                    // DashboardWidget().taskWidget(height, width, "aaa")
                   ],
                 ),
               ),

@@ -61,6 +61,9 @@ class ProfileRepository {
   }
 
   Future<List<ProfileAll>> getEmployeeProfiles(String companyId) async {
+    if (companyId == "") {
+      return [];
+    }
     final url =
         Uri.parse('$_baseurl/get_all_profiles/$companyId'); // API endpoint
 

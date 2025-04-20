@@ -798,7 +798,7 @@ class CommonWidgets {
                   leadingSvg: "task",
                   title: "Tasks",
                   ontap: () {
-                    Navigator.pushNamed(context, "/edit_attendance");
+                    Navigator.pushNamed(context, "/create_task");
                   },
                 ),
                 drawerButtons(
@@ -1157,6 +1157,178 @@ class CommonWidgets {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget taskWidget(
+      double height,
+      double width,
+      String projectTitle,
+      String taskTitle,
+      String taskDescription,
+      int progress,
+      String priority,
+      DateTime createdTime) {
+    String formattedDate = DateFormat("dd-MM-yyyy").format(createdTime);
+    return Container(
+      // margin: EdgeInsets.symmetric(horizontal: width * 0.06, vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: height * 0.012),
+      margin: EdgeInsets.symmetric(
+          horizontal: width * 0.06, vertical: height * 0.008),
+      width: width,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [CommonWidgets().shadowBorder()],
+          borderRadius: BorderRadius.circular(16)),
+      child: Column(
+        children: [
+          SizedBox(height: height * 0.01),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.03),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CommonWidgets().text(
+                        text: "$progress%",
+                        fontSize: 12,
+                        fontweight: FontWeight.w700,
+                        color: Colors.black),
+                    Stack(
+                      children: [
+                        Container(
+                          height: height * 0.008,
+                          width: width * 0.7,
+                          margin:
+                              EdgeInsets.symmetric(horizontal: width * 0.02),
+                          decoration: const BoxDecoration(
+                              color: Color.fromRGBO(217, 217, 217, 1),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(8))),
+                        ),
+                        Container(
+                          height: height * 0.008,
+                          width: (width * 0.72) * progress == 0
+                              ? 0
+                              : (progress / 100),
+                          decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                  colors: [primaryLinear1, primaryLinear2]),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(8))),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+                CommonWidgets().text(
+                    text: projectTitle,
+                    fontSize: 22,
+                    fontweight: FontWeight.w600,
+                    color: Colors.black),
+                CommonWidgets().text(
+                    text: taskTitle,
+                    fontSize: 14,
+                    fontweight: FontWeight.w500,
+                    color: Colors.black),
+                Text(
+                  taskDescription,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontFamily: "urbanist",
+                    fontWeight: FontWeight.w500,
+                    color: Color.fromRGBO(140, 135, 135, 1),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Divider(),
+          SizedBox(height: height * 0.006),
+          Row(
+            children: [
+              Container(
+                  height: height * 0.028,
+                  width: width * 0.25,
+                  margin: EdgeInsets.only(left: width * 0.03),
+                  decoration: BoxDecoration(
+                      color: priority == "Low"
+                          ? lowColor.withOpacity(0.24)
+                          : priority == "Medium"
+                              ? mediumColor.withOpacity(0.24)
+                              : Colors.red.withOpacity(0.24),
+                      borderRadius: BorderRadius.circular(4)),
+                  child: Center(
+                    child: CommonWidgets().text(
+                        text: "$priority Priority",
+                        fontSize: 10,
+                        fontweight: FontWeight.w600,
+                        color: priority == "Low"
+                            ? lowColor
+                            : priority == "Medium"
+                                ? mediumColor
+                                : Colors.red),
+                  )),
+              SizedBox(width: width * 0.04),
+              Row(
+                children: [
+                  Icon(Icons.calendar_month),
+                  SizedBox(width: width * 0.02),
+                  CommonWidgets().text(
+                      text: formattedDate,
+                      fontSize: 12,
+                      fontweight: FontWeight.w600,
+                      color: Colors.black),
+                ],
+              ),
+              SizedBox(width: width * 0.06),
+              Stack(
+                children: [
+                  Container(
+                    height: height * 0.03,
+                    width: height * 0.03,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Colors.grey),
+                  ),
+                  Container(
+                    height: height * 0.03,
+                    width: height * 0.03,
+                    margin: EdgeInsets.only(left: width * 0.025),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Colors.yellow),
+                  ),
+                  Container(
+                    height: height * 0.03,
+                    width: height * 0.03,
+                    margin: EdgeInsets.only(left: width * 0.05),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Colors.red),
+                  ),
+                  Container(
+                    height: height * 0.03,
+                    width: height * 0.03,
+                    margin: EdgeInsets.only(left: width * 0.075),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color.fromRGBO(62, 61, 61, 1)),
+                    child: Center(
+                      child: CommonWidgets().text(
+                          text: "+2",
+                          fontSize: 12,
+                          fontweight: FontWeight.w500,
+                          color: Colors.white),
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ],
       ),
     );
   }
