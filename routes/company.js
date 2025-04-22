@@ -5,6 +5,7 @@ const initalData = require("../controller/company/initaldata_controller");
 const company_profile = require("../controller/company/profile_controller");
 const attendance = require("../controller/user/attendance");
 const notification = require("../controller/user/notification");
+const dashboard = require("../controller/user/dashBoard_company_data");
 
 // api to set inital data of company
 company.post('/api/company-inital-config', initalData.companyInitalData);
@@ -28,6 +29,9 @@ company.post('/api/getAllRecordByDate',attendance.getAllRecordByDate);
 
 // notifications
 company.put('/api/setNotificationId',notification.setNotificationId);
+
+// dashboard data
+company.get('/api/get_company_dashBoard_data/:companyId',dashboard.get_company_dashBoard_data);
 
 
 module.exports = company;

@@ -11,6 +11,9 @@ const moment = require("moment");
 const Profile = require("../../models/profile");
 
 
+
+
+
 module.exports.all_locations = async (req, res) => {
 
     // this api function returns all the locations that have same company_id
@@ -25,7 +28,7 @@ module.exports.all_locations = async (req, res) => {
         }
 
         // get company info
-        const company_info = await CompanyInfo.findOne({ company_id }).lean();
+        const company_info = await CompanyInfo.findOne({ company_id: company_id }).lean();
 
         // validate company info
         if (!company_info) {
@@ -113,7 +116,7 @@ module.exports.start_attendance = async (req, res) => {
     }
 }
 
-
+// distance from current location and assigned location
 const haversineDistance = (lat1, lon1, lat2, lon2) => {
     const toRad = (value) => (value * Math.PI) / 180;
     const R = 6371000; // Earth radius in meters
@@ -128,7 +131,7 @@ const haversineDistance = (lat1, lon1, lat2, lon2) => {
 };
 
 
-// ✅ Clock-In API
+//  Clock-In API
 module.exports.clock_in = async (req, res) => {
     try {
         const { employeeId, companyId, locationId, shiftId, latitude, longitude, checkInTime } = req.body;
@@ -276,14 +279,13 @@ module.exports.clock_out = async (req, res) => {
         const endOfDay = new Date();
         endOfDay.setUTCHours(23, 59, 59, 999); // End of day
 
-        // Find today's attendance record for the employee
         const attendance = await AttendanceRecord.findOne({
             employeeId: employeeId,
-            date: { $gte: startOfDay, $lte: endOfDay }, // Today's date range
-        });
+            checkOut: { $exists: false },
+        }).sort({ date: -1 });
 
         if (!attendance) {
-            return res.status(404).json({ message: "Attendance not found" });
+            return res.status(404).json({ message: "No open attendance record found" });
         }
 
         // Fetch shift details based on shiftId from the attendance record
@@ -322,12 +324,13 @@ module.exports.clock_out = async (req, res) => {
             if (checkOutTimeDate < shiftStartTime) {
                 return res.status(400).json({ message: "Check-out time cannot be before shift start time" });
             }
-        } else {
-            // Regular shifts: Check-out time must be within the shift time range
-            if (checkOutTimeDate < shiftStartTime || checkOutTimeDate > shiftEndTime) {
-                return res.status(400).json({ message: "Check-out time is outside of the shift time" });
-            }
         }
+        // } else {
+        //     // Regular shifts: Check-out time must be within the shift time range
+        //     if (checkOutTimeDate < shiftStartTime || checkOutTimeDate > shiftEndTime) {
+        //         return res.status(400).json({ message: "Check-out time is outside of the shift time" });
+        //     }
+        // }
 
         // Calculate total hours worked in decimal format (milliseconds to hours)
         const totalWorkedMillis = checkOutTimeDate - checkInTime;
@@ -341,6 +344,19 @@ module.exports.clock_out = async (req, res) => {
         }
 
         totalWorkedHours = totalWorkedHours.toFixed(1); // Round to one decimal place
+
+        // Calculate checkout status
+        const shiftEnd = new Date(shift.end_at);
+        const actualCheckOut = new Date(checkOutTime);
+        const diffInMinutes = (actualCheckOut - shiftEnd) / (1000 * 60);
+
+        let checkoutStatus = "Ontime";
+        if (diffInMinutes < -10) {
+            checkoutStatus = "Early";
+        } else if (diffInMinutes > 10) {
+            checkoutStatus = "Overtime";
+        }
+
 
         // Save the check-out time in the attendance record
         attendance.checkOut = checkOutTime;
@@ -399,6 +415,7 @@ module.exports.isAttendaceStarted = async (req, res) => {
             company_id: companyId.toString(),
             shift_id: shiftId.toString()
         });
+        console.log(isOpen.isOpen);
         return res.status(200).json({ success: true, IsOpen: isOpen.isOpen });
 
 
@@ -415,7 +432,7 @@ module.exports.getAttedanceRecord = async (req, res) => {
 
         const { employee_id } = req.params;
 
-        const record = await AttendanceRecord.findOne({ 'employeeId': employee_id });
+        const record = await AttendanceRecord.findOne({ 'employeeId': employee_id }).sort({ date: -1 });
 
         if (record) {
             return res.status(200).json({ success: true, data: record });
@@ -464,7 +481,7 @@ module.exports.getAllRecordByDate = async (req, res) => {
         const endOfDay = new Date(selectedDate.setHours(23, 59, 59, 999));
 
 
-        // Step 1: Fetch Attendance Records and populate employeeId
+        // Step 1: Fetch Attendance Records and  employeeId
         const records = await AttendanceRecord.find({
             shiftId: shiftId,
             date: { $gte: startOfDay, $lte: endOfDay }
@@ -497,3 +514,63 @@ module.exports.getAllRecordByDate = async (req, res) => {
         res.status(500).json({ message: 'Server error' });
     }
 };
+
+
+module.exports.mark_absentees_by_shift = async (req, res) => {
+    try {
+        const now = new Date();
+
+        // Get all companies
+        const companies = await CompanyInfo.find();
+
+        for (const company of companies) {
+            for (const location of company.locations) {
+                for (const shift of location.shifts) {
+                    const shiftEndTime = new Date(shift.end_at);
+
+                    // Match current time (hour and minute) with shift end time
+                    if (
+                        now.getUTCHours() === new Date(shiftEndTime).getUTCHours() &&
+                        now.getUTCMinutes() === new Date(shiftEndTime).getUTCMinutes()
+                    ) {
+                        // Mark absent for this shift
+                        const today = new Date();
+                        today.setUTCHours(0, 0, 0, 0);
+                        const tomorrow = new Date(today);
+                        tomorrow.setDate(today.getDate() + 1);
+
+                        // Get employees assigned to this shift
+                        const employeesInShift = await Employees.find({
+                            shiftId: shift._id,
+                            locationId: location._id,
+                            companyId: company._id
+                        });
+
+                        for (const emp of employeesInShift) {
+                            const attendanceExists = await AttendanceRecord.findOne({
+                                employeeId: emp._id,
+                                date: { $gte: today, $lt: tomorrow }
+                            });
+
+                            if (!attendanceExists) {
+                                await AttendanceRecord.create({
+                                    employeeId: emp._id,
+                                    companyId: emp.companyId,
+                                    locationId: emp.locationId,
+                                    shiftId: emp.shiftId,
+                                    date: today,
+                                    status: "Absent"
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return res.status(200).json({ message: "Absent employees marked after shift end time." });
+    } catch (error) {
+        return res.status(500).json({ message: "Server error", error });
+    }
+};
+

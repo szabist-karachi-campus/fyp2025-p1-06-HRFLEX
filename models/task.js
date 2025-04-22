@@ -4,7 +4,7 @@ const taskSchema = new mongoose.Schema({
     companyId: { type: String, default: "", required: true },
     createdById: { type: String, default: "", required: true },
     assignedEmployeesId: [
-        { type: mongoose.Schema.Types.ObjectId, ref: "Employee", required: true }
+        { type: mongoose.Schema.Types.ObjectId, ref: "Profile", required: true }
     ],
     isCompleted: { type: Boolean, required: true, default: false },
     totalEdits: { type: Number, default: 0 },

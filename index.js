@@ -7,6 +7,7 @@ const company = require("./routes/company");
 const employee = require("./routes/employee");
 const http = require("http");
 const {setupWebSocket} = require("./utils/websocket");
+const { startAttendanceCron } = require('./config/cronJon_markAbsent');
 
 
 const PORT = process.env.PORT;
@@ -40,4 +41,5 @@ setupWebSocket(server);
 
 server.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
+    startAttendanceCron(); 
 })

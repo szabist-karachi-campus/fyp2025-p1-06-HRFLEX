@@ -4,6 +4,7 @@ const Company = require("../../models/company");
 const Employee = require("../../models/employee");
 const EmployeeProfile = require("../../models/profile");
 const CompanyProfile = require("../../models/company_profile");
+const Profile = require("../../models/profile");
 const { sendProfileNotification } = require("./notification");
 
 module.exports.add_task = async (req, res) => {
@@ -107,10 +108,11 @@ module.exports.edit_task = async (req, res) => {
         task.taskAllDateEdited.push(new Date());
         task.totalEdits += 1;
 
+
         // Save the updated task
         await task.save();
 
-        res.status(200).json({ message: 'Task updated successfully', task });
+        res.status(200).json({ message: 'Task updated successfully'});
     } catch (error) {
         console.error('Error updating task:', error);
         res.status(500).json({ error: 'An error occurred while updating the task' });
@@ -152,9 +154,39 @@ module.exports.getAllTasks = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Company ID is missing' });
         }
 
+        // Step 1: Fetch all tasks
         const tasks = await Task.find({ companyId: id });
 
-        return res.status(200).json({ success: true, message: 'All Company Tasks', data: tasks });
+        // Step 2: Get all unique assigned employee IDs from all tasks
+        const allAssignedEmpIds = tasks.flatMap(task => task.assignedEmployeesId);
+        const uniqueEmpIds = [...new Set(allAssignedEmpIds)];
+
+        // Step 3: Fetch profiles where overview.employee_id matches
+        const profiles = await Profile.find({
+            'overview.employee_id': { $in: uniqueEmpIds }
+        }).select('overview.employee_id overview.name profile.profile_image');
+
+        // Step 4: Create a map of employee_id => profile
+        const profileMap = {};
+        profiles.forEach(profile => {
+            profileMap[profile.overview.employee_id] = profile;
+        });
+
+        // Step 5: Attach profile data to each task
+        const enrichedTasks = tasks.map(task => {
+            const assignedProfiles = task.assignedEmployeesId.map(empId => profileMap[empId]);
+            return {
+                ...task.toObject(),
+                assignedProfiles: assignedProfiles.filter(p => p) // Remove nulls
+            };
+        });
+
+        // Return enriched tasks
+        return res.status(200).json({
+            success: true,
+            message: 'All Company Tasks with profile images',
+            data: enrichedTasks
+        });
     } catch (error) {
         console.error('Error fetching tasks:', error);
         return res.status(500).json({ success: false, message: 'Internal server error' });
@@ -172,11 +204,36 @@ module.exports.getEmployeeTasks = async (req, res) => {
         // Find tasks where the employee is assigned
         const tasks = await Task.find({ assignedEmployeesId: id, companyId: compId });
 
-        if (!tasks) {
-            return res.status(404).json({ success: true, message: 'user not found' });
-        }
+        // Step 2: Get all unique assigned employee IDs from all tasks
+        const allAssignedEmpIds = tasks.flatMap(task => task.assignedEmployeesId);
+        const uniqueEmpIds = [...new Set(allAssignedEmpIds)];
 
-        return res.status(200).json({ success: true, message: 'got all employee tasks', data: tasks });
+        // Step 3: Fetch profiles where overview.employee_id matches
+        const profiles = await Profile.find({
+            'overview.employee_id': { $in: uniqueEmpIds }
+        }).select('overview.employee_id overview.name profile.profile_image');
+
+        // Step 4: Create a map of employee_id => profile
+        const profileMap = {};
+        profiles.forEach(profile => {
+            profileMap[profile.overview.employee_id] = profile;
+        });
+
+        // Step 5: Attach profile data to each task
+        const enrichedTasks = tasks.map(task => {
+            const assignedProfiles = task.assignedEmployeesId.map(empId => profileMap[empId]);
+            return {
+                ...task.toObject(),
+                assignedProfiles: assignedProfiles.filter(p => p) // Remove nulls
+            };
+        });
+
+        // Return enriched tasks
+        return res.status(200).json({
+            success: true,
+            message: 'All Company Tasks with profile images',
+            data: enrichedTasks
+        });
     } catch (error) {
         console.error('Error fetching employee tasks:', error);
         return res.status(500).json({ success: false, message: 'Internal server error' });

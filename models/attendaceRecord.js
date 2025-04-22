@@ -9,6 +9,7 @@ const attendanceRecordSchema = new mongoose.Schema({
     checkIn: { type: String },  // Clock-In Time
     checkOut: { type: String }, // Clock-Out Time
     status: { type: String, enum: ["Present", "Late", "Absent", "Leave"], default: "Absent" },
+    checkoutStatus :{type: String, enum: ["Ontime", "Early", "Overtime"]},
     totalHoursWorked: { type: String },
     breaks: [{ breakIn: String, breakOut: String }], // Store multiple breaks
     totalBreakTime: { type: String, default: "00:00" } // Total break duration
