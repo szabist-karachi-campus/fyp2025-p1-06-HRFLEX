@@ -7,14 +7,14 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
-import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
-import 'package:hrflex/screens/employee/employee.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/notification_service.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:popup_menu_plus/popup_menu_plus.dart';
 
 import 'apptheme.dart';
 
@@ -739,30 +739,26 @@ class CommonWidgets {
               SizedBox(height: height * 0.02),
               Container(
                 margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-                child: InkWell(
-                  onTap: () => log(
-                      GlobalizationProfile.Empprofile!.profile.joining_date!),
-                  child: Container(
-                    height: height * 0.15,
-                    width: width * 0.3,
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    child: ClipOval(
-                      child: GlobalizationCompanyprofile
-                                  .companyProfile!.companyImgUrl ==
-                              ""
-                          ? SvgPicture.asset("assets/svg/profileImg.svg")
-                          : CachedNetworkImage(
-                              imageUrl: GlobalizationCompanyprofile
-                                      .companyProfile?.companyImgUrl ??
-                                  "",
-                              placeholder: (context, url) =>
-                                  const CircularProgressIndicator(),
-                              fit: BoxFit.cover,
-                            ),
-                    ),
+                child: Container(
+                  height: height * 0.15,
+                  width: width * 0.3,
+                  decoration: const BoxDecoration(
+                    color: Colors.red,
+                    shape: BoxShape.circle,
+                  ),
+                  child: ClipOval(
+                    child: GlobalizationCompanyprofile
+                                .companyProfile!.companyImgUrl ==
+                            ""
+                        ? SvgPicture.asset("assets/svg/profileImg.svg")
+                        : CachedNetworkImage(
+                            imageUrl: GlobalizationCompanyprofile
+                                    .companyProfile?.companyImgUrl ??
+                                "",
+                            placeholder: (context, url) =>
+                                const CircularProgressIndicator(),
+                            fit: BoxFit.cover,
+                          ),
                   ),
                 ),
               ),
@@ -791,6 +787,18 @@ class CommonWidgets {
               Divider(),
               SizedBox(height: height * 0.01),
               Column(children: [
+                // recruitment
+                drawerButtons(
+                  width: width,
+                  height: height,
+                  leadingSvg: "recruitment",
+                  title: "New Recruitment",
+                  ontap: () {
+                    Navigator.pushNamed(context, "/new_recruitment",
+                        arguments: {'role': 'company'});
+                  },
+                ),
+
                 drawerButtons(
                   width: width,
                   height: height,
@@ -798,7 +806,8 @@ class CommonWidgets {
                   leadingSvg: "task",
                   title: "Tasks",
                   ontap: () {
-                    Navigator.pushNamed(context, "/create_task");
+                    Navigator.pushNamed(context, "/create_task",
+                        arguments: {'task': null});
                   },
                 ),
                 drawerButtons(
@@ -934,6 +943,20 @@ class CommonWidgets {
               GlobalizationEmployee.employee!.role == "employee"
                   ? Column(
                       children: [
+                        // Tasks
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: 22,
+                          leadingSvg: "task",
+                          title: "Tasks",
+                          ontap: () {
+                            Navigator.pushNamed(context, "/create_task",
+                                arguments: {'task': null});
+                          },
+                        ),
+
+                        // Request Leave
                         drawerButtons(
                           width: width,
                           height: height,
@@ -944,6 +967,8 @@ class CommonWidgets {
                             Navigator.pushNamed(context, "/all_request_leave");
                           },
                         ),
+
+                        // logout
                         drawerButtons(
                           width: width,
                           height: height,
@@ -1013,7 +1038,8 @@ class CommonWidgets {
                           leadingSvg: "recruitment",
                           title: "New Recruitment",
                           ontap: () {
-                            Navigator.pushNamed(context, "/new_recruitment");
+                            Navigator.pushNamed(context, "/new_recruitment",
+                                arguments: {'role': 'hr'});
                           },
                         ),
                         drawerButtons(
@@ -1045,10 +1071,13 @@ class CommonWidgets {
                         drawerButtons(
                           width: width,
                           height: height,
-                          svgheight: height * 0.032,
-                          leadingSvg: "noti",
-                          title: "Notifications",
-                          ontap: () {},
+                          svgheight: 22,
+                          leadingSvg: "task",
+                          title: "Tasks",
+                          ontap: () {
+                            Navigator.pushNamed(context, "/create_task",
+                                arguments: {'task': null});
+                          },
                         ),
                         drawerButtons(
                           width: width,
@@ -1162,174 +1191,299 @@ class CommonWidgets {
   }
 
   Widget taskWidget(
+      BuildContext context,
       double height,
       double width,
-      String projectTitle,
-      String taskTitle,
-      String taskDescription,
-      int progress,
-      String priority,
-      DateTime createdTime) {
-    String formattedDate = DateFormat("dd-MM-yyyy").format(createdTime);
-    return Container(
-      // margin: EdgeInsets.symmetric(horizontal: width * 0.06, vertical: 10),
-      padding: EdgeInsets.symmetric(vertical: height * 0.012),
-      margin: EdgeInsets.symmetric(
-          horizontal: width * 0.06, vertical: height * 0.008),
-      width: width,
-      decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [CommonWidgets().shadowBorder()],
-          borderRadius: BorderRadius.circular(16)),
-      child: Column(
-        children: [
-          SizedBox(height: height * 0.01),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.03),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    CommonWidgets().text(
-                        text: "$progress%",
-                        fontSize: 12,
-                        fontweight: FontWeight.w700,
-                        color: Colors.black),
-                    Stack(
-                      children: [
-                        Container(
-                          height: height * 0.008,
-                          width: width * 0.7,
-                          margin:
-                              EdgeInsets.symmetric(horizontal: width * 0.02),
-                          decoration: const BoxDecoration(
-                              color: Color.fromRGBO(217, 217, 217, 1),
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8))),
-                        ),
-                        Container(
-                          height: height * 0.008,
-                          width: (width * 0.72) * progress == 0
-                              ? 0
-                              : (progress / 100),
-                          decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                  colors: [primaryLinear1, primaryLinear2]),
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8))),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-                CommonWidgets().text(
-                    text: projectTitle,
-                    fontSize: 22,
-                    fontweight: FontWeight.w600,
-                    color: Colors.black),
-                CommonWidgets().text(
-                    text: taskTitle,
-                    fontSize: 14,
-                    fontweight: FontWeight.w500,
-                    color: Colors.black),
-                Text(
-                  taskDescription,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontFamily: "urbanist",
-                    fontWeight: FontWeight.w500,
-                    color: Color.fromRGBO(140, 135, 135, 1),
-                  ),
-                ),
-              ],
+      Task task,
+      List<String> profileImages,
+      VoidCallback fun,
+      VoidCallback deletFun) {
+    PopupMenuButton<String>(
+      color: Colors.white,
+      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+        const PopupMenuItem<String>(
+          value: 'delete',
+          child: Text(
+            'Delete',
+            style: TextStyle(
+              fontFamily: "urbanist",
+              fontSize: 20,
+              color: Colors.black, // Text color
             ),
           ),
-          Divider(),
-          SizedBox(height: height * 0.006),
-          Row(
-            children: [
-              Container(
-                  height: height * 0.028,
-                  width: width * 0.25,
-                  margin: EdgeInsets.only(left: width * 0.03),
-                  decoration: BoxDecoration(
-                      color: priority == "Low"
-                          ? lowColor.withOpacity(0.24)
-                          : priority == "Medium"
-                              ? mediumColor.withOpacity(0.24)
-                              : Colors.red.withOpacity(0.24),
-                      borderRadius: BorderRadius.circular(4)),
-                  child: Center(
-                    child: CommonWidgets().text(
-                        text: "$priority Priority",
-                        fontSize: 10,
-                        fontweight: FontWeight.w600,
-                        color: priority == "Low"
-                            ? lowColor
-                            : priority == "Medium"
-                                ? mediumColor
-                                : Colors.red),
-                  )),
-              SizedBox(width: width * 0.04),
-              Row(
+        ),
+      ],
+      icon: Icon(Icons.more_vert),
+    );
+
+    String formattedDate =
+        DateFormat("dd-MM-yyyy").format(task.taskAllDateEdited.first);
+    final GlobalKey _key = GlobalKey();
+    return InkWell(
+      key: _key,
+      onLongPress: () async {
+        final RenderBox box =
+            _key.currentContext!.findRenderObject() as RenderBox;
+        final Offset position = box.localToGlobal(Offset.zero);
+        final selected = await showMenu(
+          context: context,
+          color: Colors.white, // ✅ This sets the menu background
+          position: RelativeRect.fromLTRB(
+            position.dx,
+            position.dy,
+            position.dx + box.size.width,
+            position.dy + box.size.height,
+          ),
+          items: [
+            const PopupMenuItem(
+              value: 'delete',
+              child: Row(
                 children: [
-                  Icon(Icons.calendar_month),
-                  SizedBox(width: width * 0.02),
-                  CommonWidgets().text(
-                      text: formattedDate,
-                      fontSize: 12,
-                      fontweight: FontWeight.w600,
-                      color: Colors.black),
-                ],
-              ),
-              SizedBox(width: width * 0.06),
-              Stack(
-                children: [
-                  Container(
-                    height: height * 0.03,
-                    width: height * 0.03,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: Colors.grey),
+                  Icon(
+                    Icons.delete,
+                    color: Colors.red,
                   ),
-                  Container(
-                    height: height * 0.03,
-                    width: height * 0.03,
-                    margin: EdgeInsets.only(left: width * 0.025),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: Colors.yellow),
-                  ),
-                  Container(
-                    height: height * 0.03,
-                    width: height * 0.03,
-                    margin: EdgeInsets.only(left: width * 0.05),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: Colors.red),
-                  ),
-                  Container(
-                    height: height * 0.03,
-                    width: height * 0.03,
-                    margin: EdgeInsets.only(left: width * 0.075),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color.fromRGBO(62, 61, 61, 1)),
-                    child: Center(
-                      child: CommonWidgets().text(
-                          text: "+2",
-                          fontSize: 12,
-                          fontweight: FontWeight.w500,
-                          color: Colors.white),
+                  Text(
+                    'Delete',
+                    style: TextStyle(
+                      fontFamily: "urbanist",
+                      fontSize: 15,
+                      color: Colors.black, // Text color
                     ),
                   ),
                 ],
-              )
-            ],
-          ),
-        ],
+              ),
+            ),
+          ],
+        );
+        if (selected == "delete") {
+          deletFun();
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: height * 0.012),
+        margin: EdgeInsets.symmetric(
+            horizontal: width * 0.06, vertical: height * 0.008),
+        width: width,
+        decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: [CommonWidgets().shadowBorder()],
+            borderRadius: BorderRadius.circular(16)),
+        child: Column(
+          children: [
+            SizedBox(height: height * 0.01),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.03),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CommonWidgets().text(
+                          text: "${task.progressPercentage}%",
+                          fontSize: 12,
+                          fontweight: FontWeight.w700,
+                          color: Colors.black),
+                      Stack(
+                        children: [
+                          Container(
+                            height: height * 0.008,
+                            width: width * 0.62,
+                            margin:
+                                EdgeInsets.symmetric(horizontal: width * 0.02),
+                            decoration: const BoxDecoration(
+                                color: Color.fromRGBO(217, 217, 217, 1),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(8))),
+                          ),
+                          Container(
+                            height: height * 0.008,
+                            width: task.progressPercentage == 0
+                                ? (width * 0.72) * 0
+                                : (width * 0.72) *
+                                    (task.progressPercentage / 100),
+                            decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                    colors: [primaryLinear1, primaryLinear2]),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(8))),
+                          ),
+                        ],
+                      ),
+                      InkWell(
+                        onTap: fun,
+                        child: Icon(
+                          Icons.edit,
+                          color: primaryLinear2,
+                          size: (height * width) * 0.000055,
+                        ),
+                      ),
+                    ],
+                  ),
+                  CommonWidgets().text(
+                      text: task.projectName,
+                      // fontSize: 22,
+                      fontSize: (height * width) * 0.00006,
+                      fontweight: FontWeight.w600,
+                      color: Colors.black),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CommonWidgets().text(
+                          text: task.taskAllTitle.last,
+                          fontSize: 14,
+                          fontweight: FontWeight.w500,
+                          color: Colors.black),
+                      Text(
+                        "Total Edit: ${task.totalEdits}",
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontFamily: "urbanist",
+                          fontWeight: FontWeight.w500,
+                          color: Color.fromRGBO(140, 135, 135, 1),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    task.taskAllDescription.last,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontFamily: "urbanist",
+                      fontWeight: FontWeight.w500,
+                      color: Color.fromRGBO(140, 135, 135, 1),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Divider(),
+            SizedBox(height: height * 0.006),
+            Row(
+              children: [
+                Container(
+                    height: height * 0.028,
+                    width: width * 0.25,
+                    margin: EdgeInsets.only(left: width * 0.03),
+                    decoration: BoxDecoration(
+                        color: task.priority == "Low"
+                            ? lowColor.withOpacity(0.24)
+                            : task.priority == "Medium"
+                                ? mediumColor.withOpacity(0.24)
+                                : Colors.red.withOpacity(0.24),
+                        borderRadius: BorderRadius.circular(4)),
+                    child: Center(
+                      child: CommonWidgets().text(
+                          text: "${task.priority} Priority",
+                          fontSize: 10,
+                          fontweight: FontWeight.w600,
+                          color: task.priority == "Low"
+                              ? lowColor
+                              : task.priority == "Medium"
+                                  ? mediumColor
+                                  : Colors.red),
+                    )),
+                SizedBox(width: width * 0.04),
+                Row(
+                  children: [
+                    Icon(Icons.calendar_month),
+                    SizedBox(width: width * 0.02),
+                    CommonWidgets().text(
+                        text: formattedDate,
+                        fontSize: 12,
+                        fontweight: FontWeight.w600,
+                        color: Colors.black),
+                  ],
+                ),
+                SizedBox(width: width * 0.06),
+                buildProfileStack(
+                    height: height, width: width, profileImages: profileImages)
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
+}
+
+Widget buildProfileStack({
+  required double height,
+  required double width,
+  required List<String> profileImages,
+}) {
+  final circleSize = (height + width) * 0.018;
+  final overlap = circleSize * 0.6;
+
+  int visibleCount = 3;
+  int extraCount = profileImages.length - visibleCount;
+
+  List<Widget> stackItems = [];
+
+  for (int i = 0; i < profileImages.length && i < visibleCount; i++) {
+    stackItems.add(Positioned(
+        left: i * overlap,
+        child: Container(
+          height: circleSize,
+          width: circleSize,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+          ),
+          child: ClipOval(
+            child: profileImages[i] == ""
+                ? SvgPicture.asset(
+                    'assets/svg/profileImg.svg',
+                    fit: BoxFit.cover,
+                  )
+                : Image.network(profileImages[i], fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                    return SvgPicture.asset(
+                      'assets/svg/profileImg.svg',
+                      fit: BoxFit.cover,
+                    );
+                  }),
+          ),
+        )));
+  }
+
+  if (profileImages.length > visibleCount) {
+    stackItems.add(Positioned(
+      left: visibleCount * overlap,
+      child: Container(
+        height: circleSize,
+        width: circleSize,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Color.fromRGBO(62, 61, 61, 1),
+        ),
+        child: Center(
+          child: Text(
+            '+$extraCount',
+            style: TextStyle(
+              fontSize: circleSize * 0.4,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    ));
+  }
+
+  double totalWidth = (profileImages.length > visibleCount
+              ? visibleCount + 1
+              : profileImages.length) *
+          overlap +
+      circleSize * 0.4;
+
+  return SizedBox(
+    height: circleSize,
+    width: totalWidth,
+    child: Stack(
+      children: stackItems,
+    ),
+  );
 }

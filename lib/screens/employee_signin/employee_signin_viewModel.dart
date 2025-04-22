@@ -17,13 +17,13 @@ class EmployeeSigninViewmodel extends BaseViewModel {
   bool password_visiblity = true;
 
   EmployeeSigninViewmodel() {
-    if (kDebugMode) {
-      // emailController.text = "shaheerprojectsflutter@gmail.com";
-      // passwordController.text = "ba5mwbvv";
+    // if (kDebugMode) {
+    //   // emailController.text = "shaheerprojectsflutter@gmail.com";
+    //   // passwordController.text = "ba5mwbvv";
 
-      emailController.text = "m.shaheershahid12@gmail.com";
-      passwordController.text = "ftmn1p85";
-    }
+    //   emailController.text = "m.shaheershahid12@gmail.com";
+    //   passwordController.text = "yxn1jelq";
+    // }
   }
 
   void passwordIsVisible() {

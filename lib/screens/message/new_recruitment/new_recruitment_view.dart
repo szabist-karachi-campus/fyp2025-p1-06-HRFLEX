@@ -8,7 +8,8 @@ import 'package:hrflex/screens/message/new_recruitment/new_recruitment_viewModel
 import 'package:stacked/stacked.dart';
 
 class NewRecruitmentView extends StatelessWidget {
-  const NewRecruitmentView({super.key});
+  String role;
+  NewRecruitmentView(this.role, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,7 @@ class NewRecruitmentView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double appBarHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => NewRecruitmentViewmodel(),
+      viewModelBuilder: () => NewRecruitmentViewmodel(role),
       onViewModelReady: (viewModel) => viewModel.onReady(context),
       builder: (context, viewModel, child) {
         return Stack(
@@ -318,7 +319,7 @@ class NewRecruitmentView extends StatelessWidget {
                           ),
 
                           // select in which shift on which employee will work.
-                          SizedBox(height: height * 0.02),  
+                          SizedBox(height: height * 0.02),
                           if (viewModel.selectedLocation != null)
                             CommonWidgets().bottomSheetTextWidget(
                               context,

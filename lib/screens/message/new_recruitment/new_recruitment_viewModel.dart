@@ -5,10 +5,14 @@ import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/location.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
@@ -19,6 +23,8 @@ class NewRecruitmentViewmodel extends BaseViewModel {
   String gender = "male";
   String? joiningDate;
   String? joindate;
+  late String? id;
+  late String role;
 
   List<Location> allLocations = [];
   String? selectedLocation;
@@ -28,7 +34,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
   TextEditingController employeeEmail = TextEditingController();
   TextEditingController employeeDesignation = TextEditingController();
 
-  NewRecruitmentViewmodel() {
+  NewRecruitmentViewmodel(this.role) {
     if (kDebugMode) {
       employeeName.text = "Hassan";
       employeeEmail.text = "shaheerprojectsflutter@gmail.com";
@@ -87,9 +93,14 @@ class NewRecruitmentViewmodel extends BaseViewModel {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
 
     try {
-      String? company_id = _prefs.getString("company_id");
+      if (role == "hr") {
+        id = GlobalizationEmployee.employee?.company_id ?? "";
+      } else {
+        id = _prefs.getString("company_id");
+      }
 
-      await AttendanceRepository().getlocations(company_id ?? "").then((value) {
+      log(id.toString());
+      await AttendanceRepository().getlocations(id ?? "").then((value) {
         if (value[1] == true) {
           allLocations.clear(); // Clear old data before adding new data
           allLocations.addAll(value[0]); // Add new data
@@ -140,12 +151,20 @@ class NewRecruitmentViewmodel extends BaseViewModel {
         try {
           isLoading = true;
           notifyListeners();
-          // String? companyName = _prefs.getString("compName");
-          // String? company_id = _prefs.getString("company_id");
 
-          String? emp = _prefs.getString("EMPLOYEE");
+          String companyId;
+          String companyName;
 
-          Empoloyee hr = Empoloyee.fromJson(jsonDecode(emp!));
+          if (role == "hr") {
+            String? emp = _prefs.getString("EMPLOYEE");
+            Empoloyee hr = Empoloyee.fromJson(jsonDecode(emp!));
+            companyId = hr.company_id;
+            companyName = hr.company;
+          } else {
+            Company company = await LocalizationServices().getCompany();
+            companyId = company.id;
+            companyName = company.Companyname;
+          }
 
           Location currLocation = allLocations.firstWhere(
             (loc) => loc.addressTitle == selectedLocation,
@@ -158,8 +177,8 @@ class NewRecruitmentViewmodel extends BaseViewModel {
               joinedAt: joindate!,
               designation: empDesignation,
               department: empDepartment,
-              company: hr.company,
-              company_id: hr.company_id,
+              company: companyName,
+              company_id: companyId,
               role: "employee",
               assignedLocationId: currLocation.id ?? "",
               assignedLocationName: selectedLocation!,
@@ -229,8 +248,6 @@ class NewRecruitmentViewmodel extends BaseViewModel {
   String? validateDesignation(String? designation) {
     if (designation == null || designation.trim().isEmpty) {
       return "Designation cannot be empty";
-    } else if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(designation)) {
-      return "Designation can only contain letters and spaces";
     } else if (designation.trim().length < 2) {
       return "Designation must be at least 2 characters long";
     }

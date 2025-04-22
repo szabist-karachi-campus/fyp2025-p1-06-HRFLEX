@@ -1,3 +1,5 @@
+import 'package:hrflex/models/task_assigned_profile.dart';
+
 class Task {
   final String id;
   final String companyId;
@@ -11,7 +13,7 @@ class Task {
   final List<DateTime> taskAllDateEdited;
   final String priority;
   final int progressPercentage;
-  final int v;
+  final List<AssignedProfile> assignedProfiles;
 
   Task({
     required this.id,
@@ -26,27 +28,28 @@ class Task {
     required this.taskAllDateEdited,
     required this.priority,
     required this.progressPercentage,
-    required this.v,
+    required this.assignedProfiles,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
-      id: json['_id'],
-      companyId: json['companyId'],
-      createdById: json['createdById'],
-      assignedEmployeesId: List<String>.from(json['assignedEmployeesId']),
-      isCompleted: json['isCompleted'],
-      totalEdits: json['totalEdits'],
-      projectName: json['projectName'],
-      taskAllTitle: List<String>.from(json['taskAlltitle']),
-      taskAllDescription: List<String>.from(json['taskAllDescription']),
-      taskAllDateEdited: List<String>.from(json['taskAllDateEdited'])
-          .map((dateStr) => DateTime.parse(dateStr))
-          .toList(),
-      priority: json['priority'],
-      progressPercentage: json['progressPercentage'],
-      v: json['__v'],
-    );
+        id: json['_id'],
+        companyId: json['companyId'],
+        createdById: json['createdById'],
+        assignedEmployeesId: List<String>.from(json['assignedEmployeesId']),
+        isCompleted: json['isCompleted'],
+        totalEdits: json['totalEdits'],
+        projectName: json['projectName'],
+        taskAllTitle: List<String>.from(json['taskAlltitle']),
+        taskAllDescription: List<String>.from(json['taskAllDescription']),
+        taskAllDateEdited: List<String>.from(json['taskAllDateEdited'])
+            .map((dateStr) => DateTime.parse(dateStr))
+            .toList(),
+        priority: json['priority'],
+        progressPercentage: json['progressPercentage'],
+        assignedProfiles: (json['assignedProfiles'] as List)
+            .map((item) => AssignedProfile.fromJson(item))
+            .toList());
   }
 
   Map<String, dynamic> toJson() {
@@ -64,7 +67,7 @@ class Task {
           taskAllDateEdited.map((date) => date.toIso8601String()).toList(),
       'priority': priority,
       'progressPercentage': progressPercentage,
-      '__v': v,
+      'assignedProfiles': assignedProfiles,
     };
   }
 }

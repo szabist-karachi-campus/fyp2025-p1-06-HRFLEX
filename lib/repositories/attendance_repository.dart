@@ -27,6 +27,8 @@ class AttendanceRepository {
           .toList();
 
       return [loadedLocations, true];
+    } else if (response.statusCode == 404) {
+      return ['User not found'];
     } else {
       return ["Something went wrong", false];
     }

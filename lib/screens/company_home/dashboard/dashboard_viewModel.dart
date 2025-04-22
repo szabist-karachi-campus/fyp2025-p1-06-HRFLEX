@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/models/CompanyStats.dart';
 import 'package:hrflex/models/task.dart';
+import 'package:hrflex/repositories/dashboard_repo.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:hrflex/repositories/task_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
@@ -15,11 +17,19 @@ import 'package:stacked/stacked.dart';
 class DashboardViewmodel extends BaseViewModel {
   bool? isLoading;
   List<Task> tasks = [];
+  bool isStatesLoading = false;
   late BuildContext context;
+
+  int totalEmp = 0;
+  int totalLeaves = 0;
+  int totalBreaks = 0;
+  int totalPresent = 0;
 
   DashboardViewmodel(BuildContext _context) {
     context = _context;
+
     getAllTasks();
+    getDashboardData();
   }
 
   Future<void> getAllTasks() async {
@@ -30,6 +40,8 @@ class DashboardViewmodel extends BaseViewModel {
         if (value[0] == true) {
           tasks = value[1];
           notifyListeners();
+
+          notifyListeners();
         } else {
           CommonWidgets().snackBar(value[0], context);
         }
@@ -38,6 +50,7 @@ class DashboardViewmodel extends BaseViewModel {
   }
 
   Future<void> logoutFun(BuildContext context) async {
+    LocalizationServices localizationServices = LocalizationServices();
     isLoading = true;
     notifyListeners();
     try {
@@ -50,8 +63,13 @@ class DashboardViewmodel extends BaseViewModel {
             "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com",
       )).logoutGoogle();
 
-      LocalizationServices().removeCompany();
+      localizationServices.removeCompany();
+      localizationServices.removeCompanyInitalInfo();
+      localizationServices.removeCompanyProfile();
+
       GlobalizationCompany.globalizationCompanyRemove();
+      GlobalizationCompany.globalizationCompanyInfoRemove();
+
       isLoading = false;
       notifyListeners();
     } catch (e) {
@@ -75,6 +93,64 @@ class DashboardViewmodel extends BaseViewModel {
       return 'Good Afternoon';
     } else {
       return 'Good Evening';
+    }
+  }
+
+  void deleteTask(taskId) async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      await TaskRepository().deleteTask(taskId).then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            getAllTasks();
+            CommonWidgets().successSnackBar('Successfully Delete', context);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            getAllTasks();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Somthing went Wrong", context);
+    }
+  }
+
+  void getDashboardData() async {
+    CommonWidgets commonWidgets = CommonWidgets();
+    try {
+      isStatesLoading = true;
+      notifyListeners();
+      await DashboardRepo()
+          .get_company_dashBoard_data(GlobalizationCompany.company?.id ?? "")
+          .then(
+        (value) {
+          if (value[0] == true) {
+            Companystats states = value[1];
+            totalEmp = states.employee;
+            totalLeaves = states.leaves;
+            totalBreaks = states.totalBreak;
+            totalPresent = states.totalPresent;
+            isStatesLoading = false;
+            notifyListeners();
+          } else {
+            commonWidgets.snackBar(value[0], context);
+            isStatesLoading = false;
+            notifyListeners();
+          }
+        },
+      );
+    } catch (e) {
+      isStatesLoading = false;
+      notifyListeners();
+      log("error $e");
+      commonWidgets.snackBar("Can not get data ", context);
     }
   }
 }

@@ -18,7 +18,7 @@ class ViewAttendanceRecordWidgets {
       String status) {
     return Column(
       children: [
-        SizedBox(height: height * 0.01),
+        SizedBox(height: height * 0.02),
         Container(
           padding: EdgeInsets.symmetric(
               horizontal: width * 0.02, vertical: height * 0.01),
@@ -165,8 +165,6 @@ class ViewAttendanceRecordWidgets {
     );
   }
 
-
-
   TextStyle textStyle(Color color, double size) {
     return TextStyle(
       color: color,
@@ -175,5 +173,4 @@ class ViewAttendanceRecordWidgets {
       fontWeight: FontWeight.w500,
     );
   }
-
 }

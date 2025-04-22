@@ -73,16 +73,12 @@ class ProfileRepository {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
 
-        log(data['profiles'].toString());
-
         if (data['success'] == true && data['profiles'] != null) {
           List<ProfileAll> profileAllList = [];
           for (var item in data["profiles"]) {
             profileAllList
                 .add(ProfileAll.fromJson(item as Map<String, dynamic>));
           }
-
-          log(profileAllList.toString());
           return profileAllList;
         } else {
           throw Exception('No profiles found for company_id: $companyId');

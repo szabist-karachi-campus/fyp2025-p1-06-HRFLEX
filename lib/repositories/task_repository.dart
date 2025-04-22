@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'package:flutter/material.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -55,6 +54,63 @@ class TaskRepository {
     }
   }
 
+  Future<dynamic> editTask({
+    required String taskId,
+    required List<String> assignedEmployeesId,
+    required String projectName,
+    required String taskTitle,
+    required String taskDescription,
+    required String priority,
+    required int progressPercentage,
+  }) async {
+    final url = Uri.parse('$_baseurl/edit_task/$taskId');
+
+    if (taskId.isEmpty) {
+      return ["Something went wrong, try again"];
+    }
+    log(taskId);
+    log(jsonEncode({
+      'assignedEmployeesId': assignedEmployeesId,
+      'projectName': projectName,
+      'taskTitle': taskTitle,
+      'taskDescription': taskDescription,
+      'priority': priority,
+      'progressPercentage': progressPercentage,
+    }));
+
+    try {
+      final response = await http.put(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'assignedEmployeesId': assignedEmployeesId,
+          'projectName': projectName,
+          'taskTitle': taskTitle,
+          'taskDescription': taskDescription,
+          'priority': priority,
+          'progressPercentage': progressPercentage,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body);
+
+        log(body.toString());
+
+        return true;
+      } else if (response.statusCode == 404) {
+        return "Task not found!";
+      } else if (response.statusCode == 400) {
+        return "Invalid data provided";
+      } else {
+        return "Server error, please try again";
+      }
+    } catch (e) {
+      log("Edit Task Error: $e");
+      return "An unexpected error occurred";
+    }
+  }
+
   Future<dynamic> viewAllTask(String id) async {
     final url = Uri.parse('$_baseurl/get_all_tasks/$id');
 
@@ -88,6 +144,10 @@ class TaskRepository {
   Future<dynamic> getEmpTask(String id, String compId) async {
     final url = Uri.parse('$_baseurl/get_all_emp_tasks/$id/$compId');
 
+    if (id == "" || compId == "") {
+      return ["Something went wrong log in again"];
+    }
+
     try {
       final response = await http.get(
         url,
@@ -115,7 +175,7 @@ class TaskRepository {
     final url = Uri.parse('$_baseurl/delete_task/$taskId');
 
     try {
-      final response = await http.get(
+      final response = await http.delete(
         url,
         headers: {'Content-Type': 'application/json'},
       );

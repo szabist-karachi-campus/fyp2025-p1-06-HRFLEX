@@ -1,17 +1,29 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/attendace_record.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
+import 'package:hrflex/repositories/task_repository.dart';
+import 'package:hrflex/screens/employee/employee.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/websocket_service.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
+  bool isLoading = false;
+
+  List<Task> tasks = [];
+
+  late BuildContext context;
 
   bool isExpanded = false;
   AttendanceRecord? attendaceRec;
@@ -22,16 +34,14 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   bool onBreak = false;
 
   bool isloading = false;
+  bool isTaskLoading = false;
+
+  DashboardEmployeeViewmodel(this.context);
 
   Future<void> onready() async {
-    // if (GlobalizationEmployee.employee?.role == "hr") {
-    //   // startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
-
-    //   // log(GlobalizationEmployee.employee?.id ?? "");
-    // }
-
     isOpen();
     getAttendace();
+    getEmpAllTask();
 
     timeController = StreamController<String>();
     _emitCurrentTime();
@@ -41,6 +51,26 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
       _emitCurrentTime();
     });
     notifyListeners();
+  }
+
+  Future<void> getEmpAllTask() async {
+    isTaskLoading = true;
+    notifyListeners();
+    Empoloyee emp = await LocalizationServices().getEmployee();
+    await TaskRepository().getEmpTask(emp.id ?? "", emp.company_id).then(
+      (value) {
+        if (value[0] == true) {
+          isTaskLoading = false;
+          notifyListeners();
+          tasks = value[1];
+          notifyListeners();
+        } else {
+          isTaskLoading = false;
+          notifyListeners();
+          CommonWidgets().snackBar(value[0], context);
+        }
+      },
+    );
   }
 
   String getGreetingMessage() {
@@ -277,6 +307,32 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
       return DateFormat('h:mm a').format(dateTime); // Format as "8:00 AM"
     } catch (e) {
       return "Invalid Date"; // Handle errors
+    }
+  }
+
+  void deleteTask(taskId) async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      await TaskRepository().deleteTask(taskId).then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            getEmpAllTask();
+            CommonWidgets().successSnackBar('Successfully Delete', context);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            getEmpAllTask();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Somthing went Wrong", context);
     }
   }
 }

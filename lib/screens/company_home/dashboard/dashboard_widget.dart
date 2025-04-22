@@ -22,8 +22,8 @@ class DashboardWidget {
     );
   }
 
-  Widget dashBoardContiner(
-      double height, double width, String title, String total, String svg) {
+  Widget dashBoardContiner(double height, double width, String title,
+      String total, String svg, bool isStatsLoading) {
     return Container(
       height: height * 0.18,
       width: width * 0.42,
@@ -81,16 +81,30 @@ class DashboardWidget {
                 fontSize: 14,
                 fontweight: FontWeight.w600,
                 color: Colors.black),
-            CommonWidgets().text(
-                text: total,
-                fontSize: 30,
-                fontweight: FontWeight.w600,
-                color: Colors.black),
+            SizedBox(
+              height: height * 0.06,
+              child: Column(
+                children: [
+                  isStatsLoading == true
+                      ? Container(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.black,
+                          ),
+                        )
+                      : CommonWidgets().text(
+                          text: total,
+                          fontSize: 30,
+                          fontweight: FontWeight.w600,
+                          color: Colors.black),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
-
-
 }

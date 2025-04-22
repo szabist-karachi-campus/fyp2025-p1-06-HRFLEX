@@ -19,13 +19,6 @@ class CompanySigninViewmodel extends BaseViewModel {
   bool password_visiblity = true;
   bool isLoading = false;
 
-  CompanySigninViewmodel() {
-    if (kDebugMode) {
-      companyEmail.text = "m.shaheershahid12@gmail.com";
-      companyPassword.text = "c0o17kpk";
-    }
-  }
-
   void passwordIsVisible() {
     password_visiblity = !password_visiblity;
     notifyListeners();

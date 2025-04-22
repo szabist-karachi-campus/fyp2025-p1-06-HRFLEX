@@ -18,6 +18,8 @@ class Profile {
         profile_image: json['profile_image']);
   }
 
+  Object? get id => null;
+
   Map<String, dynamic> toJson() {
     return {
       'job_title': jobTitle,

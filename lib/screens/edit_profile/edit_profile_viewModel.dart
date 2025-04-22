@@ -40,7 +40,8 @@ class EditProfileViewmodel extends BaseViewModel {
     nameController.text = GlobalizationProfile.Empprofile!.overview!.name!;
     phoneController.text = GlobalizationProfile.Empprofile!.overview!.phoneNo!;
     emailAddress.text = GlobalizationProfile.Empprofile!.overview!.email!;
-    addressController.text = GlobalizationProfile.Empprofile!.overview!.address!;
+    addressController.text =
+        GlobalizationProfile.Empprofile!.overview!.address!;
     jobTitleController.text =
         GlobalizationProfile.Empprofile!.profile!.jobTitle!;
     jobDescriptionController.text =
@@ -117,7 +118,8 @@ class EditProfileViewmodel extends BaseViewModel {
 
           await ProfileRepository()
               .AddProfileImage(
-                  GlobalizationProfile.Empprofile!.overview!.employee_id, image!)
+                  GlobalizationProfile.Empprofile!.overview!.employee_id,
+                  image!)
               .then(
             (value) {
               if (value[0] == true) {
@@ -202,16 +204,10 @@ class EditProfileViewmodel extends BaseViewModel {
 
   String? validateJobTitle(String? jobTitle) {
     // Regex pattern for a valid job title
-    final RegExp jobTitleRegExp = RegExp(r"^[a-zA-Z\s,.'\-]+$");
 
     // Check if the job title is empty
     if (jobTitle!.isEmpty) {
       return 'Job title cannot be empty';
-    }
-
-    // Check if the job title matches the regex pattern
-    if (!jobTitleRegExp.hasMatch(jobTitle)) {
-      return 'Job title contains invalid characters';
     }
 
     // Optional: Check if the job title is too short
