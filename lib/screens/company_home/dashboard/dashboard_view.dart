@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
@@ -23,6 +24,7 @@ class DashboardView extends StatelessWidget {
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => DashboardViewmodel(context),
       builder: (context, viewModel, child) {
+        log(GlobalizationCompany.company?.id ?? "");
         return Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
@@ -124,8 +126,9 @@ class DashboardView extends StatelessWidget {
                                 fontweight: FontWeight.w600,
                                 color: Colors.black),
                             InkWell(
-                              onTap: () =>
-                                  Navigator.pushNamed(context, "/all_task"),
+                              onTap: () => Navigator.pushNamed(
+                                  context, "/all_task",
+                                  arguments: {'role': 'comp'}),
                               child: CommonWidgets().text(
                                   text: "See All",
                                   fontSize: 14,
@@ -136,24 +139,53 @@ class DashboardView extends StatelessWidget {
                         ),
                       ),
 
-                      CarouselSlider.builder(
-                          itemCount: viewModel.tasks.length,
-                          itemBuilder: (context, index, realIndex) {
-                            Task task = viewModel.tasks[index];
-                            return CommonWidgets().taskWidget(
-                                height,
-                                width,
-                                task.projectName,
-                                task.taskAllTitle.last,
-                                task.taskAllDescription.last,
-                                task.progressPercentage,
-                                task.priority,
-                                task.taskAllDateEdited.first);
-                          },
-                          options: CarouselOptions(
-                              viewportFraction: 1,
-                              height: height * 0.26,
-                              enableInfiniteScroll: false)),
+                      Stack(
+                        children: [
+                          CarouselSlider.builder(
+                              itemCount: viewModel.tasks.length,
+                              itemBuilder: (context, index, realIndex) {
+                                Task task = viewModel.tasks[index];
+                                List<String> profileImages =
+                                    task.assignedProfiles.map((profile) {
+                                  return profile.profile.profileImage == ""
+                                      ? "null"
+                                      : profile.profile.profileImage;
+                                }).toList();
+                                return CommonWidgets().taskWidget(
+                                  context,
+                                  height,
+                                  width,
+                                  task,
+                                  profileImages,
+                                  () async {
+                                    final update = await Navigator.pushNamed(
+                                        context, "/create_task",
+                                        arguments: {'task': task});
+
+                                    if (update == "update") {
+                                      viewModel.getAllTasks();
+                                    }
+                                  },
+                                  () {
+                                    
+                                  },
+                                );
+                              },
+                              options: CarouselOptions(
+                                  viewportFraction: 1,
+                                  height: height * 0.22,
+                                  enableInfiniteScroll: false)),
+                          viewModel.isTaskLoading == true
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                    backgroundColor: primaryLinear1,
+                                    color: primaryLinear2,
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Container(),
+                        ],
+                      ),
                     ]),
               ),
               viewModel.isLoading == true

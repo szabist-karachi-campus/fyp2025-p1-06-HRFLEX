@@ -104,36 +104,38 @@ class ViewAttedanceRecordView extends StatelessWidget {
                 ),
               ),
             ),
-            body: Column(
-              children: [
-                ...List.generate(
-                  viewModel.records.length,
-                  (index) {
-                    return viewModel.viewAttendanceRecordWidgets.Record(
-                      height,
-                      width,
-                      viewModel.records[index].employeeId.employeeName,
-                      viewModel.records[index].employeeId.designation,
-                      viewModel.records[index].profileImage,
-                      viewModel.formatUtcToLocalTime(
-                          viewModel.records[index].checkIn ?? ""),
-                      viewModel.formatUtcToLocalTime(
-                          viewModel.records[index].checkOut ?? ""),
-                      viewModel.records[index].totalBreakTime,
-                      viewModel.records[index].status,
-                    );
-                  },
-                ),
-                viewModel.records.isEmpty
-                    ? Center(
-                        child: CommonWidgets().italicText(
-                            text: "No Records!",
-                            fontSize: 16,
-                            fontweight: FontWeight.w500,
-                            color: Colors.grey),
-                      )
-                    : Container(),
-              ],
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  ...List.generate(
+                    viewModel.records.length,
+                    (index) {
+                      return viewModel.viewAttendanceRecordWidgets.Record(
+                        height,
+                        width,
+                        viewModel.records[index].employeeId.employeeName,
+                        viewModel.records[index].employeeId.designation,
+                        viewModel.records[index].profileImage,
+                        viewModel.formatUtcToLocalTime(
+                            viewModel.records[index].checkIn ?? ""),
+                        viewModel.formatUtcToLocalTime(
+                            viewModel.records[index].checkOut ?? ""),
+                        viewModel.records[index].totalBreakTime,
+                        viewModel.records[index].status,
+                      );
+                    },
+                  ),
+                  viewModel.records.isEmpty
+                      ? Center(
+                          child: CommonWidgets().italicText(
+                              text: "No Records!",
+                              fontSize: 16,
+                              fontweight: FontWeight.w500,
+                              color: Colors.grey),
+                        )
+                      : Container(),
+                ],
+              ),
             ));
       },
     );

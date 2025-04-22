@@ -1,14 +1,16 @@
 import 'dart:developer';
 
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
-import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_viewModel.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_widget.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeView extends StatelessWidget {
@@ -21,7 +23,7 @@ class DashboardEmployeeView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double appBarHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => DashboardEmployeeViewmodel(),
+      viewModelBuilder: () => DashboardEmployeeViewmodel(context),
       onViewModelReady: (viewModel) => viewModel.onready(),
       builder: (context, viewModel, child) {
         return Stack(
@@ -43,7 +45,7 @@ class DashboardEmployeeView extends StatelessWidget {
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                       child: CommonWidgets().text(
                           text: viewModel.getGreetingMessage(),
-                          fontSize: 14,
+                          fontSize: (height * width) * 0.000055,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
                     ),
@@ -51,13 +53,13 @@ class DashboardEmployeeView extends StatelessWidget {
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                       child: CommonWidgets().text(
                           text: GlobalizationProfile.Empprofile!.overview.name,
-                          fontSize: 20,
+                          fontSize: (height * width) * 0.000058,
                           fontweight: FontWeight.w600,
                           color: Colors.black),
                     ),
                     SizedBox(height: height * 0.015),
                     Container(
-                      height: height * 0.4,
+                      height: height * 0.42,
                       width: width,
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                       decoration: BoxDecoration(
@@ -84,13 +86,13 @@ class DashboardEmployeeView extends StatelessWidget {
                           SizedBox(height: height * 0.01),
                           CommonWidgets().text(
                               text: "08:00 AM",
-                              fontSize: 28,
+                              fontSize: (height * width) * 0.000102,
                               fontweight: FontWeight.w700,
                               color: Colors.black),
 
                           CommonWidgets().text(
                               text: viewModel.getCurrentDate(),
-                              fontSize: 16,
+                              fontSize: (height * width) * 0.000052,
                               fontweight: FontWeight.w500,
                               color: Colors.grey.shade400),
                           SizedBox(height: height * 0.01),
@@ -120,8 +122,9 @@ class DashboardEmployeeView extends StatelessWidget {
                               duration: const Duration(milliseconds: 500),
                               curve: Curves.easeInOut,
                               height: viewModel.isExpanded
-                                  ? 120
-                                  : 140, // Adjust height
+                                  ? (height * width) * 0.0004
+                                  : (height * width) *
+                                      0.000455, // Adjust height
                               decoration: BoxDecoration(
                                 gradient: viewModel.isExpanded
                                     ? const LinearGradient(colors: [
@@ -250,36 +253,6 @@ class DashboardEmployeeView extends StatelessWidget {
                             ),
                           ),
 
-                          // Container(
-                          //   height: height * 0.17,
-                          //   width: height * 0.17,
-                          //   decoration: const BoxDecoration(
-                          //       gradient: LinearGradient(
-                          //           colors: [primaryLinear1, primaryLinear2],
-                          //           begin: Alignment.topCenter,
-                          //           end: Alignment.bottomCenter),
-                          //       shape: BoxShape.circle),
-                          //   child: Column(
-                          //     mainAxisAlignment: MainAxisAlignment.center,
-                          //     children: [
-                          //       Row(
-                          //         children: [
-                          //           SizedBox(
-                          //             width: width * 0.095,
-                          //           ),
-                          //           SvgPicture.asset("assets/svg/tap.svg",
-                          //               height: height * 0.09),
-                          //         ],
-                          //       ),
-                          //       CommonWidgets().text(
-                          //           text: "CLOCK-IN",
-                          //           fontSize: 14,
-                          //           fontweight: FontWeight.w600,
-                          //           color: Colors.white)
-                          //     ],
-                          //   ),
-                          // ),
-
                           SizedBox(height: height * 0.04),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -310,8 +283,9 @@ class DashboardEmployeeView extends StatelessWidget {
                               fontweight: FontWeight.w600,
                               color: Colors.black),
                           InkWell(
-                            onTap: () =>
-                                Navigator.pushNamed(context, "/all_task"),
+                            onTap: () => Navigator.pushNamed(
+                                context, "/all_task",
+                                arguments: {"role": "emp"}),
                             child: CommonWidgets().text(
                                 text: "See All",
                                 fontSize: 14,
@@ -322,7 +296,49 @@ class DashboardEmployeeView extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: height * 0.01),
-                    // DashboardWidget().taskWidget(height, width, "aaa")
+                    Stack(
+                      children: [
+                        CarouselSlider.builder(
+                            itemCount: viewModel.tasks.length,
+                            itemBuilder: (context, index, realIndex) {
+                              Task task = viewModel.tasks[index];
+                              List<String> profileImages =
+                                  task.assignedProfiles.map((profile) {
+                                return profile.profile.profileImage == ""
+                                    ? "null"
+                                    : profile.profile.profileImage;
+                              }).toList();
+                              log(profileImages.toString());
+                              return CommonWidgets().taskWidget(
+                                context,
+                                height,
+                                width,
+                                task,
+                                profileImages,
+                                () async {
+                                  await Navigator.pushNamed(
+                                      context, "/create_task",
+                                      arguments: {'task': task});
+
+                                  viewModel.getEmpAllTask();
+                                },
+                              );
+                            },
+                            options: CarouselOptions(
+                                viewportFraction: 1,
+                                height: height * 0.22,
+                                enableInfiniteScroll: false)),
+                        viewModel.isTaskLoading == true
+                            ? const Center(
+                                child: CircularProgressIndicator(
+                                  backgroundColor: primaryLinear1,
+                                  color: primaryLinear2,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Container(),
+                      ],
+                    ),
                   ],
                 ),
               ),

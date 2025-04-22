@@ -3,15 +3,25 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:hrflex/models/Employee.dart';
 import 'package:hrflex/models/attendace_record.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
+import 'package:hrflex/repositories/task_repository.dart';
+import 'package:hrflex/screens/employee/employee.dart';
+import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/websocket_service.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
+
+  List<Task> tasks = [];
+
+  late BuildContext context;
 
   bool isExpanded = false;
   AttendanceRecord? attendaceRec;
@@ -22,6 +32,9 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   bool onBreak = false;
 
   bool isloading = false;
+  bool isTaskLoading = false;
+
+  DashboardEmployeeViewmodel(this.context);
 
   Future<void> onready() async {
     // if (GlobalizationEmployee.employee?.role == "hr") {
@@ -32,6 +45,7 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
 
     isOpen();
     getAttendace();
+    getEmpAllTask();
 
     timeController = StreamController<String>();
     _emitCurrentTime();
@@ -41,6 +55,26 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
       _emitCurrentTime();
     });
     notifyListeners();
+  }
+
+  Future<void> getEmpAllTask() async {
+    isTaskLoading = true;
+    notifyListeners();
+    Empoloyee emp = await LocalizationServices().getEmployee();
+    await TaskRepository().getEmpTask(emp.id ?? "", emp.company_id).then(
+      (value) {
+        if (value[0] == true) {
+          isTaskLoading = false;
+          notifyListeners();
+          tasks = value[1];
+          notifyListeners();
+        } else {
+          isTaskLoading = false;
+          notifyListeners();
+          CommonWidgets().snackBar(value[0], context);
+        }
+      },
+    );
   }
 
   String getGreetingMessage() {

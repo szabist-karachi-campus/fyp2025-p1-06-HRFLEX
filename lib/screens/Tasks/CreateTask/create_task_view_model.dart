@@ -6,34 +6,61 @@ import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/profile_all.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/profile_repository.dart';
 import 'package:hrflex/repositories/task_repository.dart';
 import 'package:stacked/stacked.dart';
 
 class CreateTaskViewModel extends BaseViewModel {
+  final formKey = GlobalKey<FormState>();
   String? id;
   bool isLoading = false;
   String selectedPriority = "Medium";
   TextEditingController projectTitle = TextEditingController();
   TextEditingController taskTitle = TextEditingController();
   TextEditingController taskDescription = TextEditingController();
+  TextEditingController progress = TextEditingController();
   List<ProfileAll> profileAll = [];
   List<ProfileAll> selectedUser = [];
   List<String> selectedEmpIds = [];
+  BuildContext context;
+
+  Task? task;
+  bool isInEditPage = false;
+
+  void onEditReady(Task? task) {
+    for (var element in profileAll) {
+      if (task?.assignedEmployeesId.contains(element.overview.employee_id) ==
+          true) {
+        element.isSelected = true;
+        selectedUser.add(element);
+
+        getAllSelectedUsers();
+      } else {
+        element.isSelected = false;
+      }
+    }
+    projectTitle.text = task?.projectName ?? "";
+    taskTitle.text = task?.taskAllTitle.last ?? "";
+    taskDescription.text = task?.taskAllDescription.last ?? "";
+    progress.text = task?.progressPercentage == 0
+        ? ""
+        : task?.progressPercentage.toString() ?? "";
+    selectedPriority = task?.priority ?? "";
+  }
 
   Future<void> onReady(String id) async {
     profileAll = await ProfileRepository().getEmployeeProfiles(id);
     notifyListeners();
+    if (task != null) {
+      isInEditPage = true;
+      onEditReady(task);
+    }
   }
 
-  CreateTaskViewModel() {
-    if (kDebugMode) {
-      projectTitle.text = "NOtiifacation test";
-      taskDescription.text = "this is task desct[tion]";
-      taskTitle.text = "title of the task";
-    }
+  CreateTaskViewModel(this.task, this.context) {
     id = GlobalizationCompany.company?.id ??
-        GlobalizationEmployee.employee?.id ??
+        GlobalizationEmployee.employee?.company_id ??
         "";
 
     onReady(id ?? "");
@@ -49,8 +76,6 @@ class CreateTaskViewModel extends BaseViewModel {
           .cast<String>();
     }
     notifyListeners();
-
-    log(selectedUser.length.toString());
   }
 
   void createTask(
@@ -80,9 +105,13 @@ class CreateTaskViewModel extends BaseViewModel {
           .then(
         (value) {
           if (value == true) {
+            isLoading = false;
+            notifyListeners();
             Navigator.pop(context);
             CommonWidgets().successSnackBar("Task Added", context);
           } else {
+            isLoading = false;
+            notifyListeners();
             CommonWidgets().snackBar(value, context);
           }
         },
@@ -92,5 +121,70 @@ class CreateTaskViewModel extends BaseViewModel {
       notifyListeners();
       CommonWidgets().snackBar("Server Error", context);
     }
+  }
+
+  String? validatePercentage(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a percentage';
+    }
+
+    // Allow only numbers and optional decimal point
+    final regex = RegExp(r'^\d+(\.\d+)?$');
+    if (!regex.hasMatch(value)) {
+      return 'Only numbers are allowed';
+    }
+
+    final double? percent = double.tryParse(value);
+    if (percent == null || percent < 0 || percent > 100) {
+      return 'Percentage must be between 0 and 100';
+    }
+
+    return null;
+  }
+
+  Future<void> updateTask(
+    List<String> assignedEmpIds,
+    String projectName,
+    String taskTitle,
+    String taskDescription,
+    String priority,
+    String progressPercentage,
+  ) async {
+    isLoading = true;
+    notifyListeners();
+
+    await TaskRepository()
+        .editTask(
+            taskId: task?.id ?? "",
+            assignedEmployeesId: assignedEmpIds,
+            projectName: projectName,
+            taskTitle: taskTitle,
+            taskDescription: taskDescription,
+            priority: priority,
+            progressPercentage: int.parse(progressPercentage))
+        .then(
+      (value) {
+        if (value == true) {
+          isLoading = false;
+          notifyListeners();
+          Navigator.pop(context, 'update');
+          CommonWidgets().successSnackBar("Task Updated", context);
+        } else {
+          isLoading = false;
+          notifyListeners();
+          CommonWidgets().snackBar(value, context);
+        }
+      },
+    );
+  }
+
+  String? validateRequiredField(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Field can not empty';
+    }
+    if (value.length < 3) {
+      return 'Filed must be at least 3 characters';
+    }
+    return null;
   }
 }

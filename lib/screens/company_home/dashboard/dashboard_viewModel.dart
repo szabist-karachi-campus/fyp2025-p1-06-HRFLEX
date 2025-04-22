@@ -14,6 +14,7 @@ import 'package:stacked/stacked.dart';
 
 class DashboardViewmodel extends BaseViewModel {
   bool? isLoading;
+  bool isTaskLoading = false;
   List<Task> tasks = [];
   late BuildContext context;
 
@@ -23,14 +24,21 @@ class DashboardViewmodel extends BaseViewModel {
   }
 
   Future<void> getAllTasks() async {
+    isTaskLoading = true;
+    notifyListeners();
     await TaskRepository()
         .viewAllTask(GlobalizationCompany.company?.id ?? "")
         .then(
       (value) {
         if (value[0] == true) {
+          isTaskLoading = false;
+          notifyListeners();
           tasks = value[1];
+
           notifyListeners();
         } else {
+          isTaskLoading = false;
+          notifyListeners();
           CommonWidgets().snackBar(value[0], context);
         }
       },
@@ -38,6 +46,7 @@ class DashboardViewmodel extends BaseViewModel {
   }
 
   Future<void> logoutFun(BuildContext context) async {
+    LocalizationServices localizationServices = LocalizationServices();
     isLoading = true;
     notifyListeners();
     try {
@@ -50,8 +59,13 @@ class DashboardViewmodel extends BaseViewModel {
             "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com",
       )).logoutGoogle();
 
-      LocalizationServices().removeCompany();
+      localizationServices.removeCompany();
+      localizationServices.removeCompanyInitalInfo();
+      localizationServices.removeCompanyProfile();
+
       GlobalizationCompany.globalizationCompanyRemove();
+      GlobalizationCompany.globalizationCompanyInfoRemove();
+
       isLoading = false;
       notifyListeners();
     } catch (e) {

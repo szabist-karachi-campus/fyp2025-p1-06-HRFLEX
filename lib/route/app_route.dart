@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:hrflex/models/task.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
 import 'package:hrflex/screens/Attendance/Company_Attendance/all_attendance/all_attendance_view.dart';
@@ -86,7 +87,9 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const AddLocationView());
 
       case "/new_recruitment":
-        return MaterialPageRoute(builder: (_) => const NewRecruitmentView());
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => NewRecruitmentView(role['role']));
 
       case "/google_location":
         return MaterialPageRoute(builder: (_) => const GoogleLocationView());
@@ -96,10 +99,14 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
 
       case "/create_task":
-        return MaterialPageRoute(builder: (_) => const CreateTaskView());
+        final args = settings.arguments as Map<String, dynamic>?;
+        final taskData =
+            args != null && args['task'] is Task ? args['task'] as Task : null;
+        return MaterialPageRoute(builder: (_) => CreateTaskView(taskData));
 
       case "/all_task":
-        return MaterialPageRoute(builder: (_) => const ViewAllTaskView());
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(builder: (_) => ViewAllTaskView(role['role']));
 
       case "/view_record":
         Map<String, dynamic> employeeAttendance =
