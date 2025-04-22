@@ -24,6 +24,7 @@ class ViewAllTaskView extends StatelessWidget {
         return Stack(
           children: [
             Scaffold(
+              backgroundColor: Colors.white,
               appBar: PreferredSize(
                   preferredSize: Size(width, appBarHeight),
                   child: commonWidgets.appBar(context, "All Tasks", true)),
@@ -49,8 +50,12 @@ class ViewAllTaskView extends StatelessWidget {
                           String? id = GlobalizationCompany.company?.id ??
                               GlobalizationEmployee.employee?.company_id;
                           if (update == "update") {
-                            viewModel.getAllTasks(context, id!);
+                            viewModel.getAllTasks(id!);
                           }
+                        },
+                        () {
+                          log("delete");
+                          viewModel.deleteTask(task.id);
                         },
                       );
                     }),

@@ -68,27 +68,27 @@ class DashboardEmployeeView extends StatelessWidget {
                           boxShadow: [CommonWidgets().shadowBorder()]),
                       child: Column(
                         children: [
-                          // SizedBox(height: height * 0.01),
-                          // StreamBuilder<String>(
-                          //   stream: viewModel.timeController.stream,
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return CommonWidgets().text(
-                          //           text: snapshot.data,
-                          //           fontSize: 32,
-                          //           fontweight: FontWeight.w700,
-                          //           color: Colors.black);
-                          //     }
-                          //     return CircularProgressIndicator();
-                          //   },
-                          // ),
-
                           SizedBox(height: height * 0.01),
-                          CommonWidgets().text(
-                              text: "08:00 AM",
-                              fontSize: (height * width) * 0.000102,
-                              fontweight: FontWeight.w700,
-                              color: Colors.black),
+                          StreamBuilder<String>(
+                            stream: viewModel.timeController.stream,
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData) {
+                                return CommonWidgets().text(
+                                    text: snapshot.data,
+                                    fontSize: 32,
+                                    fontweight: FontWeight.w700,
+                                    color: Colors.black);
+                              }
+                              return CircularProgressIndicator();
+                            },
+                          ),
+
+                          // SizedBox(height: height * 0.01),
+                          // CommonWidgets().text(
+                          //     text: "08:00 AM",
+                          //     fontSize: (height * width) * 0.000102,
+                          //     fontweight: FontWeight.w700,
+                          //     color: Colors.black),
 
                           CommonWidgets().text(
                               text: viewModel.getCurrentDate(),
@@ -321,6 +321,10 @@ class DashboardEmployeeView extends StatelessWidget {
                                       arguments: {'task': task});
 
                                   viewModel.getEmpAllTask();
+                                },
+                                () {
+                                  log("delete");
+                                  viewModel.deleteTask(task.id);
                                 },
                               );
                             },

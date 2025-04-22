@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'package:flutter/material.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -176,7 +175,7 @@ class TaskRepository {
     final url = Uri.parse('$_baseurl/delete_task/$taskId');
 
     try {
-      final response = await http.get(
+      final response = await http.delete(
         url,
         headers: {'Content-Type': 'application/json'},
       );

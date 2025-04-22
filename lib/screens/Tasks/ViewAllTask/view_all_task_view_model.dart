@@ -23,10 +23,10 @@ class ViewAllTaskViewModel extends BaseViewModel {
     id = GlobalizationCompany.company?.id ??
         GlobalizationEmployee.employee?.company_id;
 
-    getAllTasks(context, id!);
+    getAllTasks(id!);
   }
 
-  void getAllTasks(BuildContext context, String id) async {
+  void getAllTasks(String id) async {
     TaskRepository taskRepository = TaskRepository();
 
     try {
@@ -84,6 +84,32 @@ class ViewAllTaskViewModel extends BaseViewModel {
       isLoading = false;
       notifyListeners();
       commonWidgets.snackBar("", context);
+    }
+  }
+
+  void deleteTask(taskId) async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      await TaskRepository().deleteTask(taskId).then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            getAllTasks(id!);
+            CommonWidgets().successSnackBar('Successfully Delete', context);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            getAllTasks(id!);
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Somthing went Wrong", context);
     }
   }
 }

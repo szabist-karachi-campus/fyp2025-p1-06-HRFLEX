@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
@@ -18,6 +19,7 @@ import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeViewmodel extends BaseViewModel {
   late StreamController<String> timeController;
+  bool isLoading = false;
 
   List<Task> tasks = [];
 
@@ -37,12 +39,6 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   DashboardEmployeeViewmodel(this.context);
 
   Future<void> onready() async {
-    // if (GlobalizationEmployee.employee?.role == "hr") {
-    //   // startBackgroundTask(GlobalizationEmployee.employee?.id ?? "");
-
-    //   // log(GlobalizationEmployee.employee?.id ?? "");
-    // }
-
     isOpen();
     getAttendace();
     getEmpAllTask();
@@ -311,6 +307,32 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
       return DateFormat('h:mm a').format(dateTime); // Format as "8:00 AM"
     } catch (e) {
       return "Invalid Date"; // Handle errors
+    }
+  }
+
+  void deleteTask(taskId) async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      await TaskRepository().deleteTask(taskId).then(
+        (value) {
+          if (value == true) {
+            isLoading = false;
+            notifyListeners();
+            getEmpAllTask();
+            CommonWidgets().successSnackBar('Successfully Delete', context);
+          } else {
+            isLoading = false;
+            notifyListeners();
+            getEmpAllTask();
+            CommonWidgets().snackBar(value, context);
+          }
+        },
+      );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      CommonWidgets().snackBar("Somthing went Wrong", context);
     }
   }
 }

@@ -1257,7 +1257,7 @@ class CommonWidgets {
           ],
         );
         if (selected == "delete") {
-          deletFun;
+          deletFun();
         }
       },
       child: Container(
