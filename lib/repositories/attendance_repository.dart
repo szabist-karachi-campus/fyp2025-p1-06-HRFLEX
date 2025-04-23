@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:developer';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:hrflex/models/attendace_record.dart';
 import 'package:hrflex/models/location.dart';
-import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/models/viewAttendance.dart';
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:open_file/open_file.dart';
 
 class AttendanceRepository {
   final String? _baseurl = dotenv.env['BASEURL'];
@@ -306,6 +307,46 @@ class AttendanceRepository {
     } else {
       print("Failed to load attendance records");
       return ['Something went'];
+    }
+  }
+
+  Future<void> downloadAndOpenAttendancePDF({
+    required String companyId,
+    required String date,
+  }) async {
+    final url = Uri.parse('$_baseurl/attendance/daily-report');
+
+    log(
+      jsonEncode({
+        'companyId': companyId,
+        'date': date,
+      }),
+    );
+
+    final response = await http.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'companyId': companyId,
+        'date': date,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      final bytes = response.bodyBytes;
+
+      // Save PDF to temporary directory
+      final dir = await getTemporaryDirectory();
+      final filePath = '${dir.path}/${date}_attendance_record.pdf';
+      final file = File(filePath);
+      await file.writeAsBytes(bytes);
+
+      // Open the PDF file
+      await OpenFile.open(filePath);
+    } else {
+      throw Exception('Failed to download PDF: ${response.statusCode}');
     }
   }
 }

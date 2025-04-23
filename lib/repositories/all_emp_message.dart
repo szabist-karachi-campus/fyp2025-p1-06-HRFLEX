@@ -12,7 +12,7 @@ class AllEmpMessage {
   Future<List<Empoloyee>> all_emp_message(String companyId) async {
     final url = Uri.parse('$_baseurl/all_employee/$companyId');
 
-    final response = await http.post(url);
+    final response = await http.get(url);
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);

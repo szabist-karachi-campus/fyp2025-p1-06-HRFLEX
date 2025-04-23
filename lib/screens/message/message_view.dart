@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
@@ -29,15 +30,15 @@ class MessageView extends StatelessWidget {
         return Scaffold(
             key: scaffoldKey,
             backgroundColor: Colors.white,
-            appBar: role == "emp"
-                ? PreferredSize(
-                    preferredSize: Size(width, appBarHeight),
-                    child: CommonWidgets().appBarProfile(
-                        width, height, scaffoldKey, "", "Message"))
-                : AppBar(),
+            appBar: PreferredSize(
+                preferredSize: Size(width, appBarHeight),
+                child: CommonWidgets().appBarProfile(width, height, scaffoldKey,
+                    role == "company" ? "company" : "emp", "Message")),
             body: FutureBuilder<List<Empoloyee>>(
               future: AllEmpMessage().all_emp_message(
-                  GlobalizationEmployee.employee?.company_id ?? ""),
+                  GlobalizationEmployee.employee?.company_id ??
+                      GlobalizationCompany.company?.id ??
+                      ""),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return Center(
@@ -60,7 +61,7 @@ class MessageView extends StatelessWidget {
                             final employee = snapshot.data![index];
                             DateFormat format = DateFormat("DD/MMM/yyyy");
                             return MessageWidgets().messageWidget(
-                                width, height, context , employee);
+                                width, height, context, employee);
                           },
                         ),
                       ),

@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/viewAttendance.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:hrflex/screens/Attendance/Company_Attendance/view_attendace_Record/view_attendance_record_widgets.dart';
@@ -59,6 +61,25 @@ class ViewAttendaceRecordViewmodel extends BaseViewModel {
       log("error: $e");
       isLoading = false;
       notifyListeners();
+    }
+  }
+
+  void getReport(DateTime date) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      await AttendanceRepository().downloadAndOpenAttendancePDF(
+          companyId: GlobalizationCompany.company?.id ??
+              GlobalizationEmployee.employee?.company_id ??
+              "",
+          date: DateFormat("yyyy-MM-dd").format(date));
+      isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      log("error $e");
+      CommonWidgets().snackBar("Something went wrong!", context);
     }
   }
 }

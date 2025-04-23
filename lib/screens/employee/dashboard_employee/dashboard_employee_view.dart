@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
@@ -98,9 +100,11 @@ class DashboardEmployeeView extends StatelessWidget {
                           SizedBox(height: height * 0.01),
 
                           InkWell(
-                            onTap: () {
+                            onTap: () async {
                               if (viewModel.isAttendaceOpen == true &&
                                   viewModel.isExpanded == false) {
+                                Position latLng =
+                                    await viewModel.getCurrentLocation();
                                 viewModel.clickClockIn(
                                     GlobalizationEmployee.employee?.id ?? "",
                                     GlobalizationEmployee.employee!.company_id,
@@ -108,12 +112,16 @@ class DashboardEmployeeView extends StatelessWidget {
                                         .employee!.assignedLocationId,
                                     GlobalizationEmployee
                                         .employee!.assignedShiftId,
-                                    GlobalizationEmployee
-                                        .employee!.coordinates.latitude
-                                        .toString(),
-                                    GlobalizationEmployee
-                                        .employee!.coordinates.longitude
-                                        .toString(),
+                                    latLng.latitude.toString(),
+                                    latLng.longitude.toString(),
+
+                                    // GlobalizationEmployee
+                                    //     .employee!.coordinates.latitude
+                                    //     .toString(),
+                                    // GlobalizationEmployee
+                                    //     .employee!.coordinates.longitude
+                                    // .toString(),
+
                                     DateTime.now().toIso8601String(),
                                     context);
                               }

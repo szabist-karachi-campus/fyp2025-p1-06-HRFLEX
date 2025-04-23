@@ -86,7 +86,7 @@ class ViewAttendanceRecordWidgets {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonWidgets().text(
-                        text: "Arrival",
+                        text: "Clock-In",
                         fontSize: 10,
                         fontweight: FontWeight.w600,
                         color: Colors.grey.shade500),
@@ -106,7 +106,7 @@ class ViewAttendanceRecordWidgets {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonWidgets().text(
-                        text: "Departure",
+                        text: "Clock-Out",
                         fontSize: 10,
                         fontweight: FontWeight.w600,
                         color: Colors.grey.shade500),

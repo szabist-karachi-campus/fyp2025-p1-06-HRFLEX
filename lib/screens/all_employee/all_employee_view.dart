@@ -42,8 +42,8 @@ class AllEmployeeView extends StatelessWidget {
 
           appBar: PreferredSize(
               preferredSize: Size(width, appBarHeight),
-              child: CommonWidgets().appBarProfile(
-                  width, height, scaffoldKey, "company", "Employee")),
+              child: CommonWidgets().appBarProfile(width, height, scaffoldKey,
+                  role == "emp" ? "emp" : "company", "Employee")),
           drawer: Drawer(),
           body: Column(
             children: [
