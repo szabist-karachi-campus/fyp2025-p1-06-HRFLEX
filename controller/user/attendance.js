@@ -9,6 +9,7 @@ const AttendanceRecord = require("../../models/attendaceRecord");
 const attendaceRecord = require('../../models/attendaceRecord');
 const moment = require("moment");
 const Profile = require("../../models/profile");
+const  generateDailyAttendancePDF  = require('../../config/attendace_report/attendace_report');
 
 
 
@@ -573,4 +574,19 @@ module.exports.mark_absentees_by_shift = async (req, res) => {
         return res.status(500).json({ message: "Server error", error });
     }
 };
+
+module.exports.daily_report = async (req, res) => {
+    const { companyId, date } = req.body;
+
+    if (!companyId || !date) {
+        return res.status(400).json({ message: "companyId and date are required" });
+    }
+
+    try {
+        await generateDailyAttendancePDF(companyId, date, res);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Failed to generate report" });
+    }
+}
 

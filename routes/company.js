@@ -26,6 +26,7 @@ company.post('/api/AttendanceisOpen',attendance.isAttendaceStarted);
 company.get('/api/getAttendaceRecord/:employee_id',attendance.getAttedanceRecord);
 company.get('/api/getAllAttendanceRecord/:shift_id',attendance.getAllAttendanceRecord);
 company.post('/api/getAllRecordByDate',attendance.getAllRecordByDate);
+company.post('/api/attendance/daily-report',attendance.daily_report);
 
 // notifications
 company.put('/api/setNotificationId',notification.setNotificationId);
