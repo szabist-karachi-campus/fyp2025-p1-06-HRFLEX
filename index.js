@@ -5,8 +5,10 @@ const cors = require("cors")
 const authRouter = require("./routes/emailAuth");
 const company = require("./routes/company");
 const employee = require("./routes/employee");
+const inventory = require("./routes/inventory");
+const ticket = require("./routes/ticketing");
 const http = require("http");
-const {setupWebSocket} = require("./utils/websocket");
+const { setupWebSocket } = require("./utils/websocket");
 const { startAttendanceCron } = require('./config/cronJon_markAbsent');
 
 
@@ -26,6 +28,8 @@ app.use(cors());
 app.use(employee);
 app.use(authRouter);
 app.use(company);
+app.use(inventory);
+app.use(ticket);
 
 const DB = `mongodb+srv://${process.env.DBUSERNAME}:${process.env.DBPASSWORD}@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex`;
 
@@ -41,5 +45,5 @@ setupWebSocket(server);
 
 server.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
-    startAttendanceCron(); 
+    startAttendanceCron();
 })
