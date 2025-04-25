@@ -167,8 +167,9 @@ class CreateTaskViewModel extends BaseViewModel {
         if (value == true) {
           isLoading = false;
           notifyListeners();
-          Navigator.pop(context, 'update');
+
           CommonWidgets().successSnackBar("Task Updated", context);
+          Navigator.pop(context, 'update');
         } else {
           isLoading = false;
           notifyListeners();

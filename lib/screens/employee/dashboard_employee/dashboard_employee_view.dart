@@ -112,6 +112,8 @@ class DashboardEmployeeView extends StatelessWidget {
                                         .employee!.assignedLocationId,
                                     GlobalizationEmployee
                                         .employee!.assignedShiftId,
+
+                                        
                                     latLng.latitude.toString(),
                                     latLng.longitude.toString(),
 
@@ -120,8 +122,7 @@ class DashboardEmployeeView extends StatelessWidget {
                                     //     .toString(),
                                     // GlobalizationEmployee
                                     //     .employee!.coordinates.longitude
-                                    // .toString(),
-
+                                    //     .toString(),
                                     DateTime.now().toIso8601String(),
                                     context);
                               }
