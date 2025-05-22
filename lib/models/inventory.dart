@@ -1,16 +1,16 @@
 class Inventory {
-  final String? id;
-  final String itemName;
-  final String category;
-  final String? description;
-  final int quantity;
-  final String? serialNumber;
-  final DateTime purchaseDate;
-  final String status;
-  final String? assignedTo;
-  final List<AssignedHistory>? assignedHistory;
-  final String addedBy;
-  final String companyId;
+  String? id;
+  String itemName;
+  String category;
+  String? description;
+  String quantity;
+  String? serialNumber;
+  DateTime purchaseDate;
+  String? status;
+  String? assignedTo;
+  List<AssignedHistory>? assignedHistory;
+  String addedBy;
+  String companyId;
 
   Inventory({
     this.id,
@@ -20,7 +20,7 @@ class Inventory {
     required this.quantity,
     this.serialNumber,
     required this.purchaseDate,
-    required this.status,
+    this.status,
     this.assignedTo,
     this.assignedHistory,
     required this.addedBy,
@@ -33,7 +33,7 @@ class Inventory {
       itemName: json['ItemName'],
       category: json['category'],
       description: json['description'],
-      quantity: json['quantity'],
+      quantity: json['quantity'].toString(),
       serialNumber: json['serialNumber'],
       purchaseDate: DateTime.parse(json['purchaseDate']),
       status: json['status'],
@@ -47,20 +47,34 @@ class Inventory {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      '_id': id,
+    final Map<String, dynamic> data = {
       'ItemName': itemName,
       'category': category,
-      'description': description,
       'quantity': quantity,
-      'serialNumber': serialNumber,
       'purchaseDate': purchaseDate.toIso8601String(),
-      'status': status,
-      'assignedTo': assignedTo,
-      'assignedHistory': assignedHistory?.map((e) => e.toJson()).toList(),
       'addedBy': addedBy,
       'companyId': companyId,
     };
+
+    if (id != null) data['_id'] = id;
+    if (description != null && description!.isNotEmpty) {
+      data['description'] = description;
+    }
+    if (serialNumber != null && serialNumber!.isNotEmpty) {
+      data['serialNumber'] = serialNumber;
+    }
+    if (status != null && status!.isNotEmpty) {
+      data['status'] = status;
+    }
+    if (assignedTo != null && assignedTo!.isNotEmpty) {
+      data['assignedTo'] = assignedTo;
+    }
+    if (assignedHistory != null && assignedHistory!.isNotEmpty) {
+      data['assignedHistory'] =
+          assignedHistory!.map((e) => e.toJson()).toList();
+    }
+
+    return data;
   }
 }
 

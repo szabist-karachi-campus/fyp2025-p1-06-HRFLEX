@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/inventory.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -10,9 +12,19 @@ class InventoryRepository {
 
   Future<dynamic> createInventory(Inventory inventory) async {
     try {
-      final url = Uri.parse('$_baseurl/createTicket');
+      final url = Uri.parse('$_baseurl/createInventory');
 
-      final response = await http.post(url, body: inventory.toJson());
+      final response = await http.post(url,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            "ItemName": inventory.itemName,
+            "category": inventory.category,
+            "quantity": inventory.quantity,
+            "purchaseDate": inventory.purchaseDate.toIso8601String(),
+            "addedBy": inventory.addedBy,
+            "companyId": inventory.companyId,
+            "description": inventory.description,
+          }));
 
       if (response.statusCode == 200) {
         final res = jsonDecode(response.body);

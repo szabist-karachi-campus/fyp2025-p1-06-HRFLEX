@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const Color primaryLinear1 = const Color(0xff5F72EA);
+const Color primaryLinear1 = Color(0xff5F72EA);
 
 const Color primaryLinear2 = const Color(0xff3946AC);
 const Color primaryBtnColor = const Color(0xff3946AC);
