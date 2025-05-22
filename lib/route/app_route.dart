@@ -32,10 +32,13 @@ import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
+import 'package:hrflex/screens/inventory/create_inventory/create_inventory_view.dart';
+import 'package:hrflex/screens/inventory/view_all_inventory/view_inventory_view.dart';
 import 'package:hrflex/screens/message/new_recruitment/new_recruitment_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave_view.dart';
+import 'package:hrflex/screens/subscription_screen/subscription_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -97,6 +100,15 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const Employee());
       case "/all_leaves":
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
+
+      case "/view_inventory":
+        return MaterialPageRoute(builder: (_) => const ViewInventoryView());
+
+      case "/create_inventory":
+        return MaterialPageRoute(builder: (_) => const CreateInventoryView());
+
+      case "/subscription_screen":
+        return MaterialPageRoute(builder: (_) => const SubscriptionView());
 
       case "/create_task":
         final args = settings.arguments as Map<String, dynamic>?;

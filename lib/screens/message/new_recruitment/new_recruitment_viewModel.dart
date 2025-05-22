@@ -36,15 +36,15 @@ class NewRecruitmentViewmodel extends BaseViewModel {
 
   NewRecruitmentViewmodel(this.role) {
     if (kDebugMode) {
-      employeeName.text = "Hassan";
-      employeeEmail.text = "shaheerprojectsflutter@gmail.com";
-      employeeDesignation.text = "WordPress Developer";
+      employeeName.text = "komal";
+      employeeEmail.text = "unknowusers420@gmail.com";
+      employeeDesignation.text = "";
     }
   }
 
   List<String> departments = [
     "Accounting",
-    "Administration",
+    "Administration (Manage Inventory)",
     "Advertising",
     "Audit",
     "Business Development",
@@ -179,7 +179,9 @@ class NewRecruitmentViewmodel extends BaseViewModel {
               department: empDepartment,
               company: companyName,
               company_id: companyId,
-              role: "employee",
+              role: selectedDepartment == "Administration (Manage Inventory)"
+                  ? "admin"
+                  : "employee",
               assignedLocationId: currLocation.id ?? "",
               assignedLocationName: selectedLocation!,
               assignedShiftId: currLocation.shifts

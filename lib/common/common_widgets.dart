@@ -77,24 +77,26 @@ class CommonWidgets {
     Color textcolor,
     VoidCallback fun,
   ) {
-    return InkWell(
-      onTap: fun,
-      child: Container(
-        margin: EdgeInsets.symmetric(horizontal: width * 0.06),
-        height: height,
-        width: double.infinity,
-        decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(32)),
-            color: bgcolor),
-        child: Center(
-            child: Text(
-          title,
-          style: TextStyle(
-              color: textcolor,
-              fontFamily: "Urbanisyt",
-              fontSize: 16,
-              fontWeight: FontWeight.w500),
-        )),
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: width * 0.06),
+      child: InkWell(
+        onTap: fun,
+        child: Container(
+          height: height,
+          width: double.infinity,
+          decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(32)),
+              color: bgcolor),
+          child: Center(
+              child: Text(
+            title,
+            style: TextStyle(
+                color: textcolor,
+                fontFamily: "Urbanisyt",
+                fontSize: 16,
+                fontWeight: FontWeight.w500),
+          )),
+        ),
       ),
     );
   }
@@ -158,7 +160,7 @@ class CommonWidgets {
   InputDecoration inputDecoration(String hintText, String icon, double? height,
       double vertical, double horizontal) {
     return InputDecoration(
-      hintStyle: TextStyle(color: Colors.black38),
+      hintStyle: const TextStyle(color: Colors.black38),
       contentPadding:
           EdgeInsets.symmetric(vertical: vertical, horizontal: horizontal),
       hintText: hintText,
@@ -505,7 +507,7 @@ class CommonWidgets {
     return BoxShadow(
       blurRadius: 8,
       color: Colors.grey.shade300,
-      offset: Offset(1, 1),
+      offset: const Offset(1, 1),
       spreadRadius: 2,
     );
   }
@@ -784,7 +786,7 @@ class CommonWidgets {
                     fontweight: FontWeight.w500,
                     color: Colors.black),
               ),
-              Divider(),
+              const Divider(),
               SizedBox(height: height * 0.01),
               Column(children: [
                 // recruitment
@@ -938,7 +940,7 @@ class CommonWidgets {
                     color: Colors.black),
               ),
               SizedBox(height: height * 0.01),
-              Divider(),
+              const Divider(),
               SizedBox(height: height * 0.01),
               GlobalizationEmployee.employee!.role == "employee"
                   ? Column(
@@ -1030,119 +1032,215 @@ class CommonWidgets {
                         ),
                       ],
                     )
-                  : Column(
-                      children: [
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          leadingSvg: "recruitment",
-                          title: "New Recruitment",
-                          ontap: () {
-                            Navigator.pushNamed(context, "/new_recruitment",
-                                arguments: {'role': 'hr'});
-                          },
-                        ),
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          svgheight: height * 0.029,
-                          leadingSvg: "request1",
-                          title: "Leave Requests",
-                          ontap: () {
-                            Navigator.pushNamed(context, "/all_leaves");
-                          },
-                        ),
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          svgheight: height * 0.032,
-                          leadingSvg: "ticket",
-                          title: "Tickets",
-                          ontap: () {},
-                        ),
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          svgheight: height * 0.032,
-                          leadingSvg: "attendance",
-                          title: "Attendance",
-                          ontap: () {},
-                        ),
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          svgheight: 22,
-                          leadingSvg: "task",
-                          title: "Tasks",
-                          ontap: () {
-                            Navigator.pushNamed(context, "/create_task",
-                                arguments: {'task': null});
-                          },
-                        ),
-                        drawerButtons(
-                          width: width,
-                          height: height,
-                          svgheight: height * 0.032,
-                          leadingSvg: "logout",
-                          title: "Logout",
-                          ontap: () {
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  title: const Text('Confirm Logout'),
-                                  content: const Text(
-                                      'Are you sure you want to log out?'),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                      },
-                                      child: const Text('Cancel'),
-                                    ),
-                                    ElevatedButton(
-                                      onPressed: () async {
-                                        SharedPreferences _prefs =
-                                            await SharedPreferences
-                                                .getInstance();
+                  : GlobalizationEmployee.employee!.role == "hr"
+                      ? Column(
+                          children: [
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              leadingSvg: "recruitment",
+                              title: "New Recruitment",
+                              ontap: () {
+                                Navigator.pushNamed(context, "/new_recruitment",
+                                    arguments: {'role': 'hr'});
+                              },
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.029,
+                              leadingSvg: "request1",
+                              title: "Leave Requests",
+                              ontap: () {
+                                Navigator.pushNamed(context, "/all_leaves");
+                              },
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.032,
+                              leadingSvg: "ticket",
+                              title: "Tickets",
+                              ontap: () {},
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.032,
+                              leadingSvg: "attendance",
+                              title: "Attendance",
+                              ontap: () {},
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: 22,
+                              leadingSvg: "task",
+                              title: "Tasks",
+                              ontap: () {
+                                Navigator.pushNamed(context, "/create_task",
+                                    arguments: {'task': null});
+                              },
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.032,
+                              leadingSvg: "logout",
+                              title: "Logout",
+                              ontap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      title: const Text('Confirm Logout'),
+                                      content: const Text(
+                                          'Are you sure you want to log out?'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: const Text('Cancel'),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () async {
+                                            SharedPreferences _prefs =
+                                                await SharedPreferences
+                                                    .getInstance();
 
-                                        OneSignalNotificationServices()
-                                            .OneSignalLogout();
+                                            OneSignalNotificationServices()
+                                                .OneSignalLogout();
 
-                                        _prefs.remove('employeeLogIn');
-                                        Navigator.of(context).pop();
-                                        // logout
-                                        GlobalizationCompany
-                                            .globalizationCompanyInfoRemove();
-                                        GlobalizationCompany
-                                            .globalizationCompanyRemove();
-                                        GlobalizationProfile
-                                            .removeGlobalizationProfileEmp();
-                                        GlobalizationEmployee
-                                            .globalizationEmployeeRemove();
+                                            _prefs.remove('employeeLogIn');
+                                            Navigator.of(context).pop();
+                                            // logout
+                                            GlobalizationCompany
+                                                .globalizationCompanyInfoRemove();
+                                            GlobalizationCompany
+                                                .globalizationCompanyRemove();
+                                            GlobalizationProfile
+                                                .removeGlobalizationProfileEmp();
+                                            GlobalizationEmployee
+                                                .globalizationEmployeeRemove();
 
-                                        LocalizationServices()
-                                            .removeEmpProfile();
-                                        LocalizationServices()
-                                            .removeCompanyInitalInfo();
-                                        LocalizationServices().removeEmployee();
-                                        LocalizationServices().removeCompany();
+                                            LocalizationServices()
+                                                .removeEmpProfile();
+                                            LocalizationServices()
+                                                .removeCompanyInitalInfo();
+                                            LocalizationServices()
+                                                .removeEmployee();
+                                            LocalizationServices()
+                                                .removeCompany();
 
-                                        Navigator.pushNamedAndRemoveUntil(
-                                            context,
-                                            "/welcome",
-                                            (route) => false);
-                                      },
-                                      child: const Text('Logout'),
-                                    ),
-                                  ],
+                                            Navigator.pushNamedAndRemoveUntil(
+                                                context,
+                                                "/welcome",
+                                                (route) => false);
+                                          },
+                                          child: const Text('Logout'),
+                                        ),
+                                      ],
+                                    );
+                                  },
                                 );
                               },
-                            );
-                          },
+                            ),
+                          ],
+                        )
+                      : Column(
+                          children: [
+                            // Tasks
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: 22,
+                              leadingSvg: "task",
+                              title: "Tasks",
+                              ontap: () {
+                                Navigator.pushNamed(context, "/create_task",
+                                    arguments: {'task': null});
+                              },
+                            ),
+
+                            // Inventory
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: 22,
+                              leadingSvg: "inventory",
+                              title: "Inventory",
+                              ontap: () {
+                                // Navigator.pushNamed(
+                                //     context, '/create_inventory');
+
+                                Navigator.pushNamed(context, '/view_inventory');
+                              },
+                            ),
+                            // logout
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.032,
+                              leadingSvg: "logout",
+                              title: "Logout",
+                              ontap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      title: const Text('Confirm Logout'),
+                                      content: const Text(
+                                          'Are you sure you want to log out?'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: const Text('Cancel'),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () async {
+                                            SharedPreferences _prefs =
+                                                await SharedPreferences
+                                                    .getInstance();
+
+                                            _prefs.remove('employeeLogIn');
+                                            Navigator.of(context).pop();
+                                            // logout
+                                            GlobalizationCompany
+                                                .globalizationCompanyInfoRemove();
+                                            GlobalizationCompany
+                                                .globalizationCompanyRemove();
+                                            GlobalizationProfile
+                                                .removeGlobalizationProfileEmp();
+                                            GlobalizationEmployee
+                                                .globalizationEmployeeRemove();
+
+                                            LocalizationServices()
+                                                .removeEmpProfile();
+                                            LocalizationServices()
+                                                .removeCompanyInitalInfo();
+                                            LocalizationServices()
+                                                .removeEmployee();
+                                            LocalizationServices()
+                                                .removeCompany();
+
+                                            Navigator.pushNamedAndRemoveUntil(
+                                                context,
+                                                "/subscription_screen",
+                                                (route) => false);
+                                          },
+                                          child: const Text('Logout'),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
             ],
           ),
         ));
@@ -1213,7 +1311,7 @@ class CommonWidgets {
           ),
         ),
       ],
-      icon: Icon(Icons.more_vert),
+      icon: const Icon(Icons.more_vert),
     );
 
     String formattedDate =
@@ -1360,7 +1458,7 @@ class CommonWidgets {
                 ],
               ),
             ),
-            Divider(),
+            const Divider(),
             SizedBox(height: height * 0.006),
             Row(
               children: [
@@ -1389,7 +1487,7 @@ class CommonWidgets {
                 SizedBox(width: width * 0.04),
                 Row(
                   children: [
-                    Icon(Icons.calendar_month),
+                    const Icon(Icons.calendar_month),
                     SizedBox(width: width * 0.02),
                     CommonWidgets().text(
                         text: formattedDate,
@@ -1429,7 +1527,7 @@ Widget buildProfileStack({
         child: Container(
           height: circleSize,
           width: circleSize,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             shape: BoxShape.circle,
           ),
           child: ClipOval(
@@ -1455,7 +1553,7 @@ Widget buildProfileStack({
       child: Container(
         height: circleSize,
         width: circleSize,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           shape: BoxShape.circle,
           color: Color.fromRGBO(62, 61, 61, 1),
         ),

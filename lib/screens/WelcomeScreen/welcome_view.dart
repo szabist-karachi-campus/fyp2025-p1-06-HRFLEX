@@ -44,7 +44,7 @@ class WelcomeView extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: height * 0.020),
-                Text(
+                const Text(
                   "Welcome!",
                   style: TextStyle(
                       fontWeight: FontWeight.w700,
@@ -57,7 +57,7 @@ class WelcomeView extends StatelessWidget {
                   padding: EdgeInsets.only(top: height * 0.02),
                   alignment: Alignment.bottomLeft,
                   margin: EdgeInsets.symmetric(horizontal: width * 0.1),
-                  child: Text(
+                  child: const Text(
                     "Join us as",
                     style: TextStyle(
                         fontSize: 20,
