@@ -6,30 +6,34 @@ pipeline {
     }
 
     stages {
-        stage('Environment Check') {
+        stage('Check Node & npm Versions') {
             steps {
-                echo 'Checking Node.js and npm installation...'
-                sh 'which node'
                 sh 'node -v'
-                sh 'which npm'
                 sh 'npm -v'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('List Available Scripts') {
+            steps {
+                sh 'npm run'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Installing dependencies...'
-                sh 'npm install'
-
-                echo 'Running build script...'
-                sh 'npm run build || echo "Build script missing or failed."'
+                sh 'if npm run | grep -q "build"; then npm run build; else echo "No build script defined in package.json"; fi'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running test script...'
-                sh 'npm test || echo "Test script missing or failed."'
+                sh 'if npm run | grep -q "test"; then npm test; else echo "No test script defined in package.json"; fi'
             }
         }
     }
@@ -39,7 +43,7 @@ pipeline {
             echo '✅ Pipeline completed successfully!'
         }
         failure {
-            echo '❌ Pipeline failed. Please check logs above.'
+            echo '❌ Pipeline failed. Please check logs.'
         }
     }
 }
