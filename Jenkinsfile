@@ -23,15 +23,15 @@ pipeline {
             }
         }
 
-    //     stage('Deploy') {
-    //         steps {
-    //             // Example: deploy commands, adjust according to your backend
-    //             // This could be docker commands or systemctl to restart service
-    //             sh 'docker-compose down'
-    //             sh 'docker-compose up -d --build'
-    //         }
-    //     }
-    // }
+        // stage('Deploy') {
+        //     steps {
+        //         // Example: deploy commands, adjust according to your backend
+        //         // This could be docker commands or systemctl to restart service
+        //         sh 'docker-compose down'
+        //         sh 'docker-compose up -d --build'
+        //     }
+        // }
+    }
 
     post {
         success {
