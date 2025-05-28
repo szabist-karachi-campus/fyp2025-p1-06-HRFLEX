@@ -1,18 +1,20 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "/usr/bin:$PATH"
+    }
+
     stages {
         stage('Build') {
             steps {
-                // Install dependencies and build your app
                 sh 'npm install'
                 sh 'npm run build'
             }
         }
-        
+
         stage('Test') {
             steps {
-                // Run your tests
                 sh 'npm test'
             }
         }
