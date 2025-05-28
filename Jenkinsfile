@@ -1,49 +1,41 @@
 pipeline {
     agent any
 
-    environment {
-        PATH = "/usr/bin:$PATH"
-    }
-
     stages {
-        stage('Check Node & npm Versions') {
+        stage('Checkout') {
             steps {
-                sh 'node -v'
-                sh 'npm -v'
+                checkout scm
             }
         }
-
         stage('Install Dependencies') {
             steps {
                 sh 'npm install'
             }
         }
-
-        stage('List Available Scripts') {
-            steps {
-                sh 'npm run'
-            }
-        }
-
         stage('Build') {
             steps {
-                sh 'if npm run | grep -q "build"; then npm run build; else echo "No build script defined in package.json"; fi'
+                // Run build only if you have one
+                sh 'npm run build'
             }
         }
-
         stage('Test') {
             steps {
-                sh 'if npm run | grep -q "test"; then npm test; else echo "No test script defined in package.json"; fi'
+                // Run tests
+                sh 'npm test'
             }
         }
     }
 
     post {
+        always {
+            // Archive test results or do cleanup if needed
+            junit '**/test-results/*.xml' // If you have junit xml reports
+        }
         success {
-            echo '✅ Pipeline completed successfully!'
+            echo 'Pipeline succeeded!'
         }
         failure {
-            echo '❌ Pipeline failed. Please check logs.'
+            echo 'Pipeline failed!'
         }
     }
 }
