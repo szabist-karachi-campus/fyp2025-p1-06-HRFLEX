@@ -14,8 +14,8 @@ pipeline {
         }
         stage('Build') {
             steps {
-                // Run build only if you have one
-                sh 'npm run build'
+               
+                sh 'node index.js'
             }
         }
         stage('Test') {
@@ -27,10 +27,6 @@ pipeline {
     }
 
     post {
-        always {
-            // Archive test results or do cleanup if needed
-            junit '**/test-results/*.xml' // If you have junit xml reports
-        }
         success {
             echo 'Pipeline succeeded!'
         }
