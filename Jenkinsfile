@@ -2,15 +2,9 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'dev', url: 'https://github.com/MuhammadShaheer25/hrflex-app.git'
-            }
-        }
-        
         stage('Build') {
             steps {
-                // Example: install dependencies and build
+                // Install dependencies and build your app
                 sh 'npm install'
                 sh 'npm run build'
             }
@@ -18,19 +12,10 @@ pipeline {
         
         stage('Test') {
             steps {
-                // Example: run tests if any
+                // Run your tests
                 sh 'npm test'
             }
         }
-
-        // stage('Deploy') {
-        //     steps {
-        //         // Example: deploy commands, adjust according to your backend
-        //         // This could be docker commands or systemctl to restart service
-        //         sh 'docker-compose down'
-        //         sh 'docker-compose up -d --build'
-        //     }
-        // }
     }
 
     post {
