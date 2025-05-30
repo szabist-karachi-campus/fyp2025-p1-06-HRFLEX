@@ -1,12 +1,12 @@
 class Company {
   Company(
-      {required this.id,
+      {this.id,
       required this.Companyname,
       required this.email,
       this.password,
       this.isInitalSetup,
       this.playerId});
-  late final String id;
+  String? id;
   late final String Companyname;
   late final String email;
   late final String? password;

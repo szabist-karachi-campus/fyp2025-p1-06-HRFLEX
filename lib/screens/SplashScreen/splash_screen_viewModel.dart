@@ -4,6 +4,7 @@ import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/services/localization_services.dart';
+import 'package:hrflex/services/revenueCat_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
@@ -31,7 +32,9 @@ class SplashScreenViewmodel extends BaseViewModel {
     await Future.delayed(const Duration(seconds: 3), () async {
       LocalizationServices localizationServices = LocalizationServices();
       if (isLoggedIn == true) {
-        if (initalSetup == true) {
+        final isSubscriptionActive = await RevenueCatService.isPremiumUser();
+
+        if (!isSubscriptionActive) {
           GlobalizationCompany.company =
               await localizationServices.getCompany();
 
@@ -39,32 +42,44 @@ class SplashScreenViewmodel extends BaseViewModel {
 
           GlobalizationCompanyprofile.companyProfile =
               await localizationServices.getCompanyProfile();
-
+              
           Navigator.pushNamedAndRemoveUntil(
-              context, '/company_home', (route) => false);
-        } else if (CompanyInfoAdded != true) {
-          Navigator.pushNamedAndRemoveUntil(
-              context, '/company_info', (route) => false);
-        } else if (locationAdded != true) {
-          GlobalizationCompany.company =
-              await localizationServices.getCompany();
-
-          await localizationServices.addCompanyInfotoGlobal();
-
-          Navigator.pushNamedAndRemoveUntil(
-              context, '/add_location', (route) => false);
+              context, "/subscription_screen", (route) => false);
         } else {
-          GlobalizationCompany.company =
-              await localizationServices.getCompany();
-          await localizationServices.addCompanyInfotoGlobal();
+          if (initalSetup == true) {
+            GlobalizationCompany.company =
+                await localizationServices.getCompany();
 
-          GlobalizationCompanyprofile.companyProfile =
-              await localizationServices.getCompanyProfile();
+            await localizationServices.addCompanyInfotoGlobal();
 
-          Navigator.pushNamedAndRemoveUntil(
-              context, '/company_inital_setup', (route) => false);
+            GlobalizationCompanyprofile.companyProfile =
+                await localizationServices.getCompanyProfile();
+
+            Navigator.pushNamedAndRemoveUntil(
+                context, '/company_home', (route) => false);
+          } else if (CompanyInfoAdded != true) {
+            Navigator.pushNamedAndRemoveUntil(
+                context, '/company_info', (route) => false);
+          } else if (locationAdded != true) {
+            GlobalizationCompany.company =
+                await localizationServices.getCompany();
+
+            await localizationServices.addCompanyInfotoGlobal();
+
+            Navigator.pushNamedAndRemoveUntil(
+                context, '/add_location', (route) => false);
+          } else {
+            GlobalizationCompany.company =
+                await localizationServices.getCompany();
+            await localizationServices.addCompanyInfotoGlobal();
+
+            GlobalizationCompanyprofile.companyProfile =
+                await localizationServices.getCompanyProfile();
+
+            Navigator.pushNamedAndRemoveUntil(
+                context, '/company_inital_setup', (route) => false);
+          }
         }
-
         // else {
         //   Navigator.pushNamedAndRemoveUntil(
         //       context,

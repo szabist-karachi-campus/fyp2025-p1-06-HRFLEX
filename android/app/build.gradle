@@ -11,6 +11,12 @@ if (debugKeystorePropertiesFile.exists()) {
     debugKeystoreProperties.load(new FileInputStream(debugKeystorePropertiesFile))
 }
 
+def releaseKeystoreProperties = new Properties()
+def releaseKeystorePropertiesFile = rootProject.file('key.properties')
+if (releaseKeystorePropertiesFile.exists()) {
+    releaseKeystoreProperties.load(new FileInputStream(releaseKeystorePropertiesFile))
+}
+
 android {
     namespace = "com.example.hrflex"
     compileSdk = 35
@@ -28,6 +34,13 @@ android {
             storeFile file(debugKeystoreProperties['storeFile'])
             storePassword debugKeystoreProperties['storePassword']
         }
+
+        release {
+            keyAlias releaseKeystoreProperties['keyAlias']
+            keyPassword releaseKeystoreProperties['keyPassword']
+            storeFile file(releaseKeystoreProperties['storeFile'])
+            storePassword releaseKeystoreProperties['storePassword']
+        }
     }
 
     kotlinOptions {
@@ -36,22 +49,22 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.hrflex"
+        applicationId "co.hrflex.hrflex"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 23
-        targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        targetSdk = 34
+        versionCode = 12
+    versionName = flutter.versionName
     }
 
     
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
         }
         debug {
             // TODO: Add your own signing config for the release build.

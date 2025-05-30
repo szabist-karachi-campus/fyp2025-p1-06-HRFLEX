@@ -74,6 +74,13 @@ class EmployeeSigninViewmodel extends BaseViewModel {
               Navigator.of(context)
                   .pushNamedAndRemoveUntil('/employee', (_) => false);
             } else if (value[1] == "employee") {
+              isLoading = false;
+              notifyListeners();
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil('/employee', (_) => false);
+            } else {
+              isLoading = false;
+              notifyListeners();
               Navigator.of(context)
                   .pushNamedAndRemoveUntil('/employee', (_) => false);
             }

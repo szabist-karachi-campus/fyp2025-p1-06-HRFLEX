@@ -105,12 +105,12 @@ class AddLocationView extends StatelessWidget {
                       return;
                     } else {
                       CompanyInitalData companyInitalData = CompanyInitalData(
-                          companyId: GlobalizationCompany.company!.id,
+                          companyId: GlobalizationCompany.company?.id ?? "",
                           companyInfo: GlobalizationCompany.companyInfo!,
                           locations: GlobalizationCompany.locations);
 
                       CompanyProfile companyProfile = CompanyProfile(
-                          companyId: GlobalizationCompany.company!.id,
+                          companyId: GlobalizationCompany.company?.id ?? "",
                           companyName:
                               GlobalizationCompany.companyInfo!.companyName,
                           companyImgUrl: "",

@@ -19,7 +19,7 @@ class ViewAttendanceViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       await AttendanceRepository()
-          .getlocations(GlobalizationCompany.company!.id)
+          .getlocations(GlobalizationCompany.company?.id ?? "null")
           .then(
         (value) {
           if (value[1] == true) {

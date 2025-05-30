@@ -45,7 +45,7 @@ class WelcomeView extends StatelessWidget {
               children: [
                 SizedBox(height: height * 0.020),
                 const Text(
-                  "Welcome!",
+                  "Welcome! 12",
                   style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontFamily: "Urbanist",
@@ -89,6 +89,7 @@ class WelcomeView extends StatelessWidget {
                         Colors.black,
                         () {
                           Navigator.pushNamed(context, "/employee_signin");
+                          // Navigator.pushNamed(context, "/subscription_screen");
                         },
                       ),
                     ],

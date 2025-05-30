@@ -44,7 +44,6 @@ class GoogleAuth {
           LocalizationServices().addCompany(company);
           GlobalizationCompany.company = company;
           log(response.body.toString());
-          log(company.id);
           _prefs.setBool('Companylogined', true);
 
           return true;
@@ -121,7 +120,7 @@ class GoogleAuth {
       }
     } catch (e) {
       log(e.toString());
-      return "server error";
+      return "$e";
     }
   }
 

@@ -10,6 +10,7 @@ import 'package:hrflex/models/Company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
+import 'package:hrflex/services/revenueCat_service.dart';
 import 'package:stacked/stacked.dart';
 
 class CompanySignupViewmodel extends BaseViewModel {
@@ -185,18 +186,25 @@ class CompanySignupViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       await google.signUpwithGoogle().then(
-        (value) {
+        (value) async {
           if (value == true) {
             isLoading = false;
             notifyListeners();
-            if (GlobalizationCompany.company!.isInitalSetup != true) {
-              // Navigator.pushNamedAndRemoveUntil(
-              //     context, "/company_inital_setup", (route) => false);
+            final isSubscriptionActive = await RevenueCatService.isPremiumUser();
+            if (!isSubscriptionActive) {
               Navigator.pushNamedAndRemoveUntil(
-                  context, "/company_info", (route) => false);
+                context,
+                "/subscription_screen",
+                (route) => false,
+              );
             } else {
-              Navigator.pushNamedAndRemoveUntil(
-                  context, "/company_home", (route) => false);
+              if (GlobalizationCompany.company!.isInitalSetup != true) {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, "/company_info", (route) => false);
+              } else {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, "/company_home", (route) => false);
+              }
             }
           } else {
             isLoading = false;

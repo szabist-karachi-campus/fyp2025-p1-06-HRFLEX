@@ -12,7 +12,7 @@ class OverviewViewmodel extends BaseViewModel {
   ProfileAll? profile;
 
   OverviewViewmodel(String callingPage) {
-    log(GlobalizationProfile.Empprofile!.overview.skills!.length.toString());
+    // log(GlobalizationProfile.Empprofile!.overview.skills!.length.toString());
     skillsLength = callingPage == "view"
         ? GlobalizationProfile.viewProfile!.overview.skills!.length
         : GlobalizationProfile.Empprofile!.overview.skills!.length;

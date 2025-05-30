@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
-import 'package:hrflex/common/globalization/globalization_company.dart';
-import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/inventory.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -10,21 +9,44 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class InventoryRepository {
   final String? _baseurl = dotenv.env['BASEURL'];
 
+  Future<dynamic> uploadImage(String userId, File file) async {
+    try {
+      final uri = Uri.parse('$_baseurl/getImageUrl');
+      final request = http.MultipartRequest('GET', uri);
+
+      // Adding the userId field
+      request.fields['userId'] = userId;
+
+      request.files.add(await http.MultipartFile.fromPath('image', file.path));
+
+      final response = await request.send();
+
+      if (response.statusCode == 200) {
+        final responseBody = await response.stream.bytesToString();
+        final res = json.decode(responseBody);
+        final bool success = res['success'];
+        final url = res['url'];
+        return [success, url];
+      } else if (response.statusCode == 400) {
+        return [false, "Image not Uploded"];
+      } else {
+        return [false, "Image can not be uploaded"];
+      }
+    } catch (e) {
+      log("Error: $e");
+      return [false, "Server Error"];
+    }
+  }
+
   Future<dynamic> createInventory(Inventory inventory) async {
     try {
       final url = Uri.parse('$_baseurl/createInventory');
 
       final response = await http.post(url,
           headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            "ItemName": inventory.itemName,
-            "category": inventory.category,
-            "quantity": inventory.quantity,
-            "purchaseDate": inventory.purchaseDate.toIso8601String(),
-            "addedBy": inventory.addedBy,
-            "companyId": inventory.companyId,
-            "description": inventory.description,
-          }));
+          body: jsonEncode(inventory.toJson()));
+
+      log(jsonEncode(inventory.toJson()));
 
       if (response.statusCode == 200) {
         final res = jsonDecode(response.body);
@@ -35,6 +57,7 @@ class InventoryRepository {
         final message = res['message'];
         return [false, message];
       } else {
+        log("[Inventory Repo Error ] ${response.statusCode} ${response.body}");
         return [false, 'Something went wrong!'];
       }
     } catch (e) {
@@ -67,15 +90,22 @@ class InventoryRepository {
   }
 
   Future<dynamic> getAllInventory(String companyId) async {
+    if (companyId == "") {
+      return [false, "Company ID not found"];
+    }
     try {
       final url = Uri.parse('$_baseurl/getAllInventory/$companyId');
+
+      log(url.toString());
 
       final response = await http.get(url);
 
       if (response.statusCode == 200) {
         final res = jsonDecode(response.body);
-        final data = res['data'];
-        return [true, data];
+        final List<dynamic> data = res['data'];
+        List<Inventory> inventories =
+            data.map((json) => Inventory.fromJson(json)).toList();
+        return [true, inventories];
       } else if (response.statusCode == 400) {
         final res = jsonDecode(response.body);
         final message = res['message'];

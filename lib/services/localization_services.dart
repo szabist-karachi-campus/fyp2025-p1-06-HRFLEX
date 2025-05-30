@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalizationServices {
   Future<void> addCompany(Company company) async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-    _prefs.setString('company_id', company.id);
+    _prefs.setString('company_id', company.id ?? "null");
     _prefs.setString("compName", company.Companyname);
     _prefs.setString("compEmail", company.email);
     _prefs.setBool('isInitalSetup', company.isInitalSetup!);
@@ -64,9 +64,13 @@ class LocalizationServices {
     String? id = _prefs.getString('company_id');
     String? companyName = _prefs.getString('compName');
     String? companyEmail = _prefs.getString('compEmail');
+    final isCompanyInitialSetupdone = _prefs.getBool("isInitalSetup");
 
-    Company company =
-        Company(id: id!, Companyname: companyName!, email: companyEmail!);
+    Company company = Company(
+        id: id!,
+        Companyname: companyName!,
+        email: companyEmail!,
+        isInitalSetup: isCompanyInitialSetupdone ?? false);
 
     return company;
   }

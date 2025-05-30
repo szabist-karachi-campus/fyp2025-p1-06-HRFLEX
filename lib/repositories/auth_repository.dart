@@ -27,30 +27,36 @@ class AuthRepository {
 
   Future<dynamic> companySignUp(Company company) async {
     var uri = Uri.parse("${_baseurl}/signUp");
-    final response = await http
-        .post(
-          uri,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode(company.toJson()),
-        )
-        .timeout(const Duration(seconds: 15));
+    try {
+      final response = await http
+          .post(
+            uri,
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(company.toJson()),
+          )
+          .timeout(const Duration(seconds: 15));
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      final user = data['user'];
-      Company company = Company(
-          id: user['_id'],
-          Companyname: user["Companyname"],
-          email: user["email"],
-          isInitalSetup: user["isInitalSetup"]);
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final user = data['data'];
+        log(user.toString());
+        Company company = Company(
+            id: user['_id'],
+            Companyname: user["Companyname"],
+            email: user["email"],
+            isInitalSetup: user["isInitalSetup"]);
 
-      LocalizationServices().addCompany(company);
-      GlobalizationCompany.company = company;
-      return true;
-    } else if (response.statusCode == 400) {
-      return "Already registered.";
-    } else {
-      return 'Unkown error';
+        LocalizationServices().addCompany(company);
+        GlobalizationCompany.company = company;
+        return true;
+      } else if (response.statusCode == 400) {
+        return "Already registered.";
+      } else {
+        return 'Unkown error';
+      }
+    } catch (e) {
+      log("[Company Sign Up] $e");
+      return "Server Error";
     }
   }
 
@@ -80,10 +86,13 @@ class AuthRepository {
       );
       LocalizationServices().addCompany(company);
       GlobalizationCompany.company = company;
-      LocalizationServices()
-          .addCompanyProfile(CompanyProfile.fromJson(profile));
-      GlobalizationCompanyprofile.companyProfile =
-          CompanyProfile.fromJson(profile);
+      if (profile != null) {
+        LocalizationServices()
+            .addCompanyProfile(CompanyProfile.fromJson(profile));
+        GlobalizationCompanyprofile.companyProfile =
+            CompanyProfile.fromJson(profile);
+      }
+
       return true;
     } else if (response.statusCode == 401) {
       return "wrong credentials";

@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:hrflex/route/app_route.dart';
 import 'package:hrflex/services/notification_service.dart';
+import 'package:hrflex/services/revenueCat_service.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
@@ -11,6 +12,7 @@ Future<void> main() async {
   FlutterForegroundTask.init;
     final navigatorKey = GlobalKey<NavigatorState>();
   OneSignalNotificationServices(navigatorKey: navigatorKey).initalOneSignal();
+   await RevenueCatService.initialize();  
   runApp(const MyApp());
 }
 

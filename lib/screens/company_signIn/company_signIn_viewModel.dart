@@ -8,8 +8,10 @@ import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
+import 'package:hrflex/services/revenueCat_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class CompanySigninViewmodel extends BaseViewModel {
   final formKey = GlobalKey<FormState>();
@@ -52,23 +54,35 @@ class CompanySigninViewmodel extends BaseViewModel {
       notifyListeners();
       SharedPreferences _prefs = await SharedPreferences.getInstance();
       await AuthRepository().companySignIn(email, password).then(
-        (value) {
+        (value) async {
           if (value == true) {
             isLoading = false;
             notifyListeners();
             _prefs.setBool('Companylogined', true);
-            if (GlobalizationCompany.company!.isInitalSetup != true) {
-              _prefs.setBool("initalSetup", false);
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                "/company_inital_setup",
-                (route) => false,
-              );
+
+            final isUserSubscribed = await RevenueCatService.isPremiumUser();
+
+            if (isUserSubscribed) {
+              if (GlobalizationCompany.company!.isInitalSetup != true) {
+                _prefs.setBool("initalSetup", false);
+                Navigator.pushNamedAndRemoveUntil(
+                  // ignore: use_build_context_synchronously
+                  context,
+                  "/company_inital_setup",
+                  (route) => false,
+                );
+              } else {
+                _prefs.setBool("initalSetup", true);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  "/company_home",
+                  (route) => false,
+                );
+              }
             } else {
-              _prefs.setBool("initalSetup", true);
               Navigator.pushNamedAndRemoveUntil(
                 context,
-                "/company_home",
+                "/subscription_screen",
                 (route) => false,
               );
             }
@@ -96,29 +110,38 @@ class CompanySigninViewmodel extends BaseViewModel {
       notifyListeners();
       SharedPreferences _prefs = await SharedPreferences.getInstance();
       await GoogleAuth(
-              googleSignIn: GoogleSignIn(
-                  clientId:
-                      "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com"))
-          .signInwithGoogle()
-          .then(
-        (value) {
+        googleSignIn: GoogleSignIn(
+          clientId:
+              "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com",
+        ),
+      ).signInwithGoogle().then(
+        (value) async {
           if (value == true) {
             isLoading = false;
             notifyListeners();
             _prefs.setBool('Companylogined', true);
 
-            if (GlobalizationCompany.company!.isInitalSetup != true) {
-              _prefs.setBool("initalSetup", false);
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                "/company_inital_setup",
-                (route) => false,
-              );
+            final isUserSubscribed = await RevenueCatService.isPremiumUser();
+            if (isUserSubscribed) {
+              if (GlobalizationCompany.company!.isInitalSetup != true) {
+                _prefs.setBool("initalSetup", false);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  "/company_inital_setup",
+                  (route) => false,
+                );
+              } else {
+                _prefs.setBool("initalSetup", true);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  "/company_home",
+                  (route) => false,
+                );
+              }
             } else {
-              _prefs.setBool("initalSetup", true);
               Navigator.pushNamedAndRemoveUntil(
                 context,
-                "/company_home",
+                "/subscription_screen",
                 (route) => false,
               );
             }

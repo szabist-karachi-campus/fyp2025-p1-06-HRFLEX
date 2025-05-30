@@ -113,12 +113,12 @@ class EditProfileViewmodel extends BaseViewModel {
         notifyListeners();
         File? croppedImage = await _cropImage(File(pickedImage.path));
         if (croppedImage != null) {
-          image = croppedImage;
+          image  = croppedImage;
           log("Image uploaded locally");
 
           await ProfileRepository()
               .AddProfileImage(
-                  GlobalizationProfile.Empprofile!.overview!.employee_id,
+                  GlobalizationProfile.Empprofile!.overview.employee_id,
                   image!)
               .then(
             (value) {

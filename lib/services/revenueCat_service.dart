@@ -1,19 +1,21 @@
+import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class RevenueCatService {
-  static const String _apiKey = 'goog_OFYfKQqsSfZrPPYfARyrkGgkvoI';
+  static final String? _apiKey = dotenv.env['REVENUECAT_API_KEY'];
   static const String _entitlementId = 'pro_access';
   static const String _monthlyProductId = 'monthly_plan:monthly-plan';
   static const String _yearlyProductId = 'annual_plan:annual-plan';
 
-    static Future<void> initialize() async {
+  static Future<void> initialize() async {
     await Purchases.setLogLevel(LogLevel.debug);
-    
-    PurchasesConfiguration configuration = PurchasesConfiguration(_apiKey);
+
+    PurchasesConfiguration configuration = PurchasesConfiguration(_apiKey!);
     await Purchases.configure(configuration);
   }
 
-    static Future<List<StoreProduct>> getProducts() async {
+  static Future<List<StoreProduct>> getProducts() async {
     try {
       final offerings = await Purchases.getOfferings();
       if (offerings.current != null) {
@@ -28,7 +30,7 @@ class RevenueCatService {
     }
   }
 
-    static Future<bool> purchasePackage(Package package) async {
+  static Future<bool> purchasePackage(Package package) async {
     try {
       final customerInfo = await Purchases.purchasePackage(package);
       return customerInfo.entitlements.all[_entitlementId]?.isActive ?? false;
@@ -41,7 +43,7 @@ class RevenueCatService {
     }
   }
 
-    static Future<bool> isPremiumUser() async {
+  static Future<bool> isPremiumUser() async {
     try {
       final customerInfo = await Purchases.getCustomerInfo();
       return customerInfo.entitlements.all[_entitlementId]?.isActive ?? false;
@@ -50,7 +52,6 @@ class RevenueCatService {
     }
   }
 
-  
   static Future<void> restorePurchases() async {
     try {
       await Purchases.restorePurchases();
@@ -58,5 +59,4 @@ class RevenueCatService {
       print('Restore error: $e');
     }
   }
-
 }

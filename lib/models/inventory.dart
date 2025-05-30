@@ -1,6 +1,7 @@
 class Inventory {
   String? id;
   String itemName;
+  String? itemImage;
   String category;
   String? description;
   String quantity;
@@ -15,6 +16,7 @@ class Inventory {
   Inventory({
     this.id,
     required this.itemName,
+    this.itemImage,
     required this.category,
     this.description,
     required this.quantity,
@@ -31,6 +33,7 @@ class Inventory {
     return Inventory(
       id: json['_id'],
       itemName: json['ItemName'],
+      itemImage: json['ItemImage'] ?? "",
       category: json['category'],
       description: json['description'],
       quantity: json['quantity'].toString(),
@@ -49,8 +52,10 @@ class Inventory {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {
       'ItemName': itemName,
+      'ItemImage': itemImage,
       'category': category,
       'quantity': quantity,
+      'serialNumber': serialNumber,
       'purchaseDate': purchaseDate.toIso8601String(),
       'addedBy': addedBy,
       'companyId': companyId,

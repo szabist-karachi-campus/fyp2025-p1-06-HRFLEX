@@ -105,7 +105,7 @@ class CompanySigninView extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.symmetric(
                               horizontal: height * 0.015, vertical: 10),
-                          child: Text("or",
+                          child: const Text("or",
                               style: TextStyle(
                                   fontFamily: "urbanist", fontSize: 18)),
                         ),
@@ -121,14 +121,14 @@ class CompanySigninView extends StatelessWidget {
                           height: height * 0.05,
                           width: width * 0.5,
                           decoration: BoxDecoration(
-                              color: Color.fromRGBO(236, 233, 236, 100),
+                              color: const Color.fromRGBO(236, 233, 236, 100),
                               borderRadius: BorderRadius.circular(8)),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SvgPicture.asset("assets/svg/google.svg"),
-                              SizedBox(width: 10),
-                              Text(
+                              const SizedBox(width: 10),
+                              const Text(
                                 "Google",
                                 style: TextStyle(
                                     fontFamily: "urbanist",

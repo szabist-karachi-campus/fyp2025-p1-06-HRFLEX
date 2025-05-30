@@ -162,7 +162,7 @@ class NewRecruitmentViewmodel extends BaseViewModel {
             companyName = hr.company;
           } else {
             Company company = await LocalizationServices().getCompany();
-            companyId = company.id;
+            companyId = company.id ?? "";
             companyName = company.Companyname;
           }
 

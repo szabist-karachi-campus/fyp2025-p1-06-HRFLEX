@@ -1228,7 +1228,7 @@ class CommonWidgets {
 
                                             Navigator.pushNamedAndRemoveUntil(
                                                 context,
-                                                "/subscription_screen",
+                                                "/welcome",
                                                 (route) => false);
                                           },
                                           child: const Text('Logout'),
