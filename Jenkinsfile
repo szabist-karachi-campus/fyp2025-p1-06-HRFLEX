@@ -16,7 +16,7 @@ pipeline {
         stage('Clone Fresh Repo') {
             steps {
                 deleteDir()
-                git credentialsId: "${env.GIT_CREDENTIALS_ID}", url: 'git@github.com:MShaheer2002/hrflex-backend.git', branch: 'main'
+                git credentialsId: "${env.GIT_CREDENTIALS_ID}", url: 'https://github.com/MShaheer2002/hrflex-backend.git', branch: 'dev'
             }
         }
 
