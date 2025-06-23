@@ -261,7 +261,7 @@ class CommonWidgets {
       shadowColor: Colors.grey.withOpacity(0.1),
       surfaceTintColor: Colors.white,
       leading: IconButton(
-        onPressed: () => Navigator.of(context).pop(),
+        onPressed: () => Navigator.pop(context, true),
         icon: const Icon(
           Icons.arrow_back_rounded,
           color: Colors.black,
@@ -305,6 +305,8 @@ class CommonWidgets {
   Widget appBarwithSuffix(
       BuildContext context, String title, Widget leadingIcon, Widget icon) {
     return AppBar(
+      elevation: 15,
+      shadowColor: Colors.grey.withOpacity(0.1),
       surfaceTintColor: Colors.white,
       leading: leadingIcon,
       backgroundColor: Colors.white,
@@ -500,6 +502,73 @@ class CommonWidgets {
           ],
         ),
       ),
+    );
+  }
+
+  void bottomSheet(
+      BuildContext context,
+      double height,
+      double width,
+      String bottomSheetTitle,
+      List<String> options,
+      String selectedValue,
+      Function(String) fun) {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return Container(
+            width: double.infinity,
+            height: height * 0.3,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(32)),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                        left: width * 0.06,
+                        right: width * 0.06,
+                        top: height * 0.025),
+                    child: Text(
+                      bottomSheetTitle,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontFamily: "Urbanist",
+                          fontSize: 18,
+                          color: Colors.black),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                    child: Divider(
+                      color: borderColor_nonActive,
+                      height: height * 0.02,
+                    ),
+                  ),
+                  ...options.map((options) {
+                    return Column(
+                      children: [
+                        InkWell(
+                          onTap: () => fun(options),
+                          child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(vertical: height * 0.02),
+                            child: Text(
+                              options,
+                              style: const TextStyle(
+                                  fontFamily: "Urbanist",
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+                ],
+              ),
+            ));
+      },
     );
   }
 
@@ -969,6 +1038,30 @@ class CommonWidgets {
                             Navigator.pushNamed(context, "/all_request_leave");
                           },
                         ),
+                        // ticketing
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          svgheight: height * 0.032,
+                          leadingSvg: "ticket",
+                          title: "Tickets",
+                          ontap: () {
+                            // Navigator.pushNamed(context, "/create_ticket");
+                            Navigator.pushNamed(context, "/view_ticket",
+                                arguments: {"role": "employee"});
+                          },
+                        ),
+                        // view assigned inventory
+                        drawerButtons(
+                          width: width,
+                          height: height,
+                          leadingSvg: "inventory",
+                          title: "Assigned Invenotry",
+                          ontap: () {
+                            Navigator.pushNamed(
+                                context, "/view_assigned_inventory");
+                          },
+                        ),
 
                         // logout
                         drawerButtons(
@@ -1061,7 +1154,11 @@ class CommonWidgets {
                               svgheight: height * 0.032,
                               leadingSvg: "ticket",
                               title: "Tickets",
-                              ontap: () {},
+                              ontap: () {
+                                // Navigator.pushNamed(context, "/create_ticket");
+                                Navigator.pushNamed(context, "/view_ticket",
+                                    arguments: {"role": "hr"});
+                              },
                             ),
                             drawerButtons(
                               width: width,
@@ -1175,6 +1272,20 @@ class CommonWidgets {
                                 //     context, '/create_inventory');
 
                                 Navigator.pushNamed(context, '/view_inventory');
+                              },
+                            ),
+
+                            // ticketing
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.032,
+                              leadingSvg: "ticket",
+                              title: "Tickets",
+                              ontap: () {
+                                // Navigator.pushNamed(context, "/create_ticket");
+                                Navigator.pushNamed(context, "/view_ticket",
+                                    arguments: {"role": "admin"});
                               },
                             ),
                             // logout

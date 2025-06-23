@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:hrflex/models/inventory.dart';
+import 'package:hrflex/models/inventory_logs.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -146,6 +147,8 @@ class InventoryRepository {
       String Empid, String itemId, Inventory inventory) async {
     try {
       final url = Uri.parse('$_baseurl/updateInventoryItem/$Empid/$itemId');
+      log(url.toString());
+      // log(inventory.toJson());
 
       final response = await http.put(url, body: inventory.toJson());
 
@@ -168,6 +171,9 @@ class InventoryRepository {
 
   Future<dynamic> assignInventory(
       String id, String employeeId, String companyId) async {
+    if (id == "" || employeeId == "" || companyId == "") {
+      return [false, "Something went worng"];
+    }
     try {
       final url = Uri.parse('$_baseurl/assignInventory/$id');
 
@@ -236,7 +242,7 @@ class InventoryRepository {
       final payload = jsonEncode(
           {"status": status, "reason": reason, "performedBy": performedBy});
 
-      final response = await http.post(
+      final response = await http.put(
         url,
         headers: {'Content-Type': 'application/json'},
         body: payload,
@@ -258,6 +264,58 @@ class InventoryRepository {
     } catch (e) {
       log("Error: $e");
       return "Server Error";
+    }
+  }
+
+  Future<dynamic> getInventoryLogs(String inventoryId) async {
+    try {
+      final url = Uri.parse('$_baseurl/getInventoryItemLogs/$inventoryId');
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final res = jsonDecode(response.body);
+        final List<dynamic> logs = res['logs'];
+
+        final logModels =
+            logs.map((logJson) => InventoryLogModel.fromJson(logJson)).toList();
+
+        return [true, logModels];
+      } else if (response.statusCode == 404 || response.statusCode == 400) {
+        final res = jsonDecode(response.body);
+        return [false, res['message']];
+      } else {
+        return [false, 'Something went wrong!'];
+      }
+    } catch (e) {
+      log("Error fetching logs: $e");
+      return [false, "Server Error"];
+    }
+  }
+
+  Future<dynamic> getAssignedInventoriesByEmployee({
+    required String employeeId,
+    required String companyId,
+  }) async {
+    try {
+      final url = Uri.parse(
+          "$_baseurl/getInventoryAssignedToEmployee/$employeeId/$companyId");
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final res = jsonDecode(response.body);
+        final List<dynamic> data = res['data'];
+        return [true, data];
+      } else if (response.statusCode == 404 || response.statusCode == 400) {
+        final res = jsonDecode(response.body);
+        return [false, res['message']];
+      } else {
+        return [false, "Something went wrong!"];
+      }
+    } catch (e) {
+      log("Error fetching assigned inventories: $e");
+      return [false, "Server error"];
     }
   }
 }

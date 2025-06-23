@@ -6,24 +6,27 @@ class Ticket {
   final String priority;
   final String status;
   final String createdBy;
-  final String? assignedTo;
+  final List<String>? assignedTo;
   final String companyId;
   final DateTime? resolvedAt;
   final bool? reopened;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
-  Ticket({
-    this.id,
-    required this.title,
-    required this.description,
-    required this.category,
-    required this.priority,
-    required this.status,
-    required this.createdBy,
-    this.assignedTo,
-    required this.companyId,
-    this.resolvedAt,
-    this.reopened,
-  });
+  Ticket(
+      {this.id,
+      required this.title,
+      required this.description,
+      required this.category,
+      required this.priority,
+      required this.status,
+      required this.createdBy,
+      required this.companyId,
+      this.assignedTo,
+      this.resolvedAt,
+      this.reopened,
+      this.createdAt,
+      this.updatedAt});
 
   factory Ticket.fromJson(Map<String, dynamic> json) {
     return Ticket(
@@ -34,12 +37,18 @@ class Ticket {
       priority: json['priority'],
       status: json['status'],
       createdBy: json['createdBy'],
-      assignedTo: json['assignedTo'],
+      assignedTo: (json['assignedTo'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList(),
       companyId: json['companyId'],
       resolvedAt: json['resolvedAt'] != null
           ? DateTime.parse(json['resolvedAt'])
           : null,
       reopened: json['reopened'] ?? false,
+      createdAt:
+          json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
+      updatedAt:
+          json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
     );
   }
 

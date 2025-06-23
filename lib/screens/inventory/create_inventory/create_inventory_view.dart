@@ -5,13 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/models/inventory.dart';
 import 'package:hrflex/screens/inventory/create_inventory/create_inventory_viewModel.dart';
 import 'package:hrflex/screens/inventory/create_inventory/create_inventory_widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stacked/stacked.dart';
 
 class CreateInventoryView extends StatelessWidget {
-  const CreateInventoryView({super.key});
+  Inventory? inventory;
+  CreateInventoryView(this.inventory, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +24,19 @@ class CreateInventoryView extends StatelessWidget {
 
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => CreateInventoryViewmodel(context),
+      onViewModelReady: (viewModel) =>
+          inventory != null ? viewModel.init(inventory!) : SizedBox(),
       builder: (context, viewModel, child) {
         return Stack(
           children: [
             Scaffold(
               appBar: PreferredSize(
                   preferredSize: Size(width, appBarHeight),
-                  child: CommonWidgets()
-                      .shadowAppBar(context, "Create Inventory")),
+                  child: CommonWidgets().shadowAppBar(
+                      context,
+                      inventory != null
+                          ? inventory?.itemName ?? "Product"
+                          : "Create Inventory")),
               backgroundColor: Colors.white,
               body: SingleChildScrollView(
                 child: Column(
@@ -74,18 +81,20 @@ class CreateInventoryView extends StatelessWidget {
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [viewModel.commonWidgets.shadowBorder()],
                             color: Colors.white),
-                        child: viewModel.finalImage != null
-                            ? Image.file(viewModel.finalImage!)
-                            : DottedBorder(
-                                radius: const Radius.circular(20),
-                                padding: EdgeInsets.all(height * 0.08),
-                                borderType: BorderType.RRect,
-                                dashPattern: [10, 5],
-                                strokeWidth: 2,
-                                child: SvgPicture.asset(
-                                  "assets/svg/upload-image.svg",
-                                  height: 60,
-                                )),
+                        child: inventory != null
+                            ? Image.network(inventory?.itemImage ?? "")
+                            : viewModel.finalImage != null
+                                ? Image.file(viewModel.finalImage!)
+                                : DottedBorder(
+                                    radius: const Radius.circular(20),
+                                    padding: EdgeInsets.all(height * 0.08),
+                                    borderType: BorderType.RRect,
+                                    dashPattern: [10, 5],
+                                    strokeWidth: 2,
+                                    child: SvgPicture.asset(
+                                      "assets/svg/upload-image.svg",
+                                      height: 60,
+                                    )),
                       ),
                     ),
                     Form(
@@ -202,7 +211,7 @@ class CreateInventoryView extends StatelessWidget {
                 child: CommonWidgets().PrimaryButton(
                   height * 0.075,
                   width,
-                  "Create",
+                  inventory != null ? "Update" : "Create",
                   primaryLinear2,
                   Colors.white,
                   () {
@@ -213,7 +222,9 @@ class CreateInventoryView extends StatelessWidget {
                         viewModel.commonWidgets
                             .snackBar("Select an Category", context);
                       } else {
-                        viewModel.createInventory();
+                        inventory != null
+                            ? viewModel.updateInventory()
+                            : viewModel.createInventory();
                       }
                     }
                   },

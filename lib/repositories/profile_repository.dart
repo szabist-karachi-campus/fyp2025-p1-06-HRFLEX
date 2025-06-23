@@ -73,6 +73,8 @@ class ProfileRepository {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
 
+        log("[Profile Data] ${data}");
+
         if (data['success'] == true && data['profiles'] != null) {
           List<ProfileAll> profileAllList = [];
           for (var item in data["profiles"]) {

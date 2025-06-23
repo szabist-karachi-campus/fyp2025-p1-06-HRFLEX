@@ -33,7 +33,7 @@ class Inventory {
     return Inventory(
       id: json['_id'],
       itemName: json['ItemName'],
-      itemImage: json['ItemImage'] ?? "",
+      itemImage: json['ItemImage'],
       category: json['category'],
       description: json['description'],
       quantity: json['quantity'].toString(),

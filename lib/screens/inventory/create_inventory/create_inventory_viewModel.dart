@@ -19,6 +19,8 @@ class CreateInventoryViewmodel extends BaseViewModel {
   int currentQty = 1;
   final int minValue = 1;
   final int maxValue = 100000;
+  String? Invid;
+  String? Invimg;
   BuildContext context;
   final key = GlobalKey<FormState>();
   final imagePicker = ImagePicker();
@@ -54,6 +56,16 @@ class CreateInventoryViewmodel extends BaseViewModel {
   String selectedinventoryCategory = "Select Inventory's Category";
   CreateInventoryViewmodel(this.context) {
     commonWidgets = CommonWidgets();
+  }
+
+  void init(Inventory inventory) {
+    Invid = inventory.id;
+    currentQty = int.parse(inventory.quantity) ?? 0;
+    selectedinventoryCategory = inventory.category;
+    itemName.text = inventory.itemName;
+    description.text = inventory.description ?? "";
+    serialNumber.text = inventory.serialNumber ?? "";
+    Invimg = inventory.itemImage;
   }
 
   void increment() {
@@ -124,6 +136,78 @@ class CreateInventoryViewmodel extends BaseViewModel {
           notifyListeners();
         },
       );
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      commonWidgets.snackBar("Server Error", context);
+    }
+  }
+
+  void updateInventory() async {
+    InventoryRepository inventoryRepository = InventoryRepository();
+    try {
+      finalImage != null
+          ? await inventoryRepository
+              .uploadImage(
+              GlobalizationEmployee.employee?.id ?? "",
+              finalImage!,
+            )
+              .then(
+              (value) async {
+                if (value[0] == true) {
+                  Inventory inventory = Inventory(
+                      itemName: itemName.text,
+                      itemImage: value[1],
+                      description: description.text,
+                      category: selectedinventoryCategory,
+                      quantity: currentQty.toString(),
+                      serialNumber: serialNumber.text ?? "",
+                      purchaseDate: DateTime.now(),
+                      addedBy: GlobalizationEmployee.employee?.id ?? "",
+                      companyId:
+                          GlobalizationEmployee.employee?.company_id ?? "");
+
+                  await inventoryRepository
+                      .updateInventoryItem(
+                          GlobalizationEmployee.employee?.id ?? "",
+                          Invid ?? "",
+                          inventory)
+                      .then(
+                    (value) {
+                      if (value[0] == true) {
+                        commonWidgets.successSnackBar(
+                            "Inventory updated!", context);
+                      }
+                    },
+                  );
+                }
+              },
+            )
+          : await inventoryRepository
+              .updateInventoryItem(
+              GlobalizationEmployee.employee!.id ?? "",
+              Invid ?? "",
+              Inventory(
+                  itemName: itemName.text,
+                  description: description.text,
+                  itemImage: Invimg,
+                  category: selectedinventoryCategory,
+                  quantity: currentQty.toString(),
+                  serialNumber: serialNumber.text ?? "",
+                  purchaseDate: DateTime.now(),
+                  addedBy: GlobalizationEmployee.employee?.id ?? "",
+                  companyId: GlobalizationEmployee.employee?.company_id ?? ""),
+            )
+              .then(
+              (value) {
+                if (value[0] == true) {
+                  commonWidgets.successSnackBar("Inventory updated!", context);
+                  Navigator.pop(context);
+                  Navigator.pop(context, true);
+                  notifyListeners();
+                }
+              },
+            );
     } catch (e) {
       isLoading = false;
       notifyListeners();

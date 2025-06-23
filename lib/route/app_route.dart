@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:hrflex/models/inventory.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/route/blured_transition.dart';
 import 'package:hrflex/route/fade_transition.dart';
@@ -32,6 +33,7 @@ import 'package:hrflex/screens/employee_signin/employee_signIn_view.dart';
 import 'package:hrflex/screens/forgot_password/forgot_password_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/location_detail_view.dart';
 import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shift_add_view.dart';
+import 'package:hrflex/screens/inventory/assigned_inventory.dart/assigned_inventory_view.dart';
 import 'package:hrflex/screens/inventory/create_inventory/create_inventory_view.dart';
 import 'package:hrflex/screens/inventory/view_all_inventory/view_inventory_view.dart';
 import 'package:hrflex/screens/message/new_recruitment/new_recruitment_view.dart';
@@ -39,6 +41,8 @@ import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave_view.dart';
 import 'package:hrflex/screens/subscription_screen/subscription_view.dart';
+import 'package:hrflex/screens/ticking/create_ticket/create_ticket_view.dart';
+import 'package:hrflex/screens/ticking/view_ticket/view_ticket_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -101,14 +105,33 @@ class AppRoute {
       case "/all_leaves":
         return MaterialPageRoute(builder: (_) => const AllLeavesView());
 
+      case "/create_ticket":
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+
+        return MaterialPageRoute(builder: (_) => CreateTicketView(role['role']));
+
+      case "/view_ticket":
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(builder: (_) => ViewTicketView(role['role']));
+
       case "/view_inventory":
         return MaterialPageRoute(builder: (_) => const ViewInventoryView());
+      case "/view_assigned_inventory":
+        return MaterialPageRoute(builder: (_) => const AssignedInventoryView());
 
       case "/create_inventory":
-        return MaterialPageRoute(builder: (_) => const CreateInventoryView());
+        final args = settings.arguments as Map<String, dynamic>?;
+        final inventoryData = args != null && args['inventory'] is Inventory
+            ? args['inventory'] as Inventory
+            : null;
+        return MaterialPageRoute(
+            builder: (_) => CreateInventoryView(inventoryData));
 
       case "/subscription_screen":
         return MaterialPageRoute(builder: (_) => const SubscriptionView());
+
+      // case "/assigned inventory":
+      //   return MaterialPageRoute(builder: (_) => const AssignedInventoryView());
 
       case "/create_task":
         final args = settings.arguments as Map<String, dynamic>?;

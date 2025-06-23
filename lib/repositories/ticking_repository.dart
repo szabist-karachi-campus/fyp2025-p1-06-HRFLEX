@@ -8,14 +8,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class TickingRepository {
   final String? _baseurl = dotenv.env['BASEURL'];
 
-  Future<dynamic> createTicket(
-      String title,
-      String description,
-      String category,
-      String priority,
-      String assignedTo,
-      String companyId,
-      String id) async {
+  Future<dynamic> createTicket(String title, String description,
+      String category, String priority, String companyId, String id) async {
     try {
       final url = Uri.parse('$_baseurl/createTicket/$id');
 
@@ -24,7 +18,6 @@ class TickingRepository {
         "description": description,
         "category": category,
         "priority": priority,
-        "assignedTo": assignedTo,
         "companyId": companyId
       });
 
@@ -133,8 +126,13 @@ class TickingRepository {
           Uri.parse('$_baseurl/updateTicketStatus/$ticketId/$employeeid');
 
       final payload = jsonEncode({"status": status});
-
-      final response = await http.put(url, body: payload);
+      final response = await http.put(
+        url,
+        body: payload,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      );
 
       if (response.statusCode == 200) {
         final res = jsonDecode(response.body);
@@ -207,9 +205,9 @@ class TickingRepository {
 
       if (response.statusCode == 200) {
         final res = jsonDecode(response.body);
-        final success = res['success'];
+        // final success = res['success'];
         final tickets = res['tickets'];
-        return [success, tickets];
+        return [true, tickets];
       } else if (response.statusCode == 400) {
         return ["Employee not found"];
       } else {
@@ -308,6 +306,30 @@ class TickingRepository {
     } catch (e) {
       log("Error $e");
       return "Server Error";
+    }
+  }
+
+  Future<dynamic> getTicketsByCreatorAndCompany(
+      String creatorId, String companyId) async {
+    try {
+      final url = Uri.parse(
+          '$_baseurl/getTicketsByCreatorAndCompany/$creatorId/$companyId');
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final res = jsonDecode(response.body);
+        final success = res['success'];
+        final tickets = res['tickets'];
+        return [success, tickets];
+      } else if (response.statusCode == 404) {
+        return ["Ticket creator not found!"];
+      } else {
+        return ["Something went wrong!"];
+      }
+    } catch (e) {
+      log("Error fetching tickets: $e");
+      return ["Server Error"];
     }
   }
 }
