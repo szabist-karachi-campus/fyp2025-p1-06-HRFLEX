@@ -15,8 +15,12 @@ ticking.get("/api/getTicketByEmployee/:employeeId", Ticket.getTicketsByEmployee)
 ticking.get("/api/getAssignedTickets/:employeeId", Ticket.getAssignedTickets);
 ticking.get("/api/getTicketsByStatus/:status/:companyId", Ticket.getTicketsByStatus);
 ticking.get("/api/getTicketsByCategory/:category/:companyId", Ticket.getTicketsByCategory);
+
 ticking.get("/api/getResolvedTickets/:employeeId/:companyId", Ticket.getResolvedTickets);
 ticking.get("/api/getOpenTickets/:employeeId/:companyId", Ticket.getOpenTickets);
+ticking.get("/api/getTicketsByCreatorAndCompany/:creatorId/:companyId", Ticket.getTicketsByCreatorAndCompany);
+ticking.get("/api/getTicketsByCompany/:companyId", Ticket.getTicketsByCompany);
+
 
 
 

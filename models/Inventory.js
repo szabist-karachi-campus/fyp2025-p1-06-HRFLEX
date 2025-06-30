@@ -6,6 +6,10 @@ const inventorySchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    ItemImage: {
+        type: String,
+        default: null
+    },
     category: {
         type: String,
         required: true
@@ -21,6 +25,8 @@ const inventorySchema = new mongoose.Schema({
     serialNumber: {
         type: String,
         unique: true,
+        sparse: true, // allows multiple documents to omit this field
+        trim: true
     },
     purchaseDate: {
         type: Date,

@@ -9,6 +9,7 @@ const IP = process.env.IP;
 const jwt = require("jsonwebtoken")
 const mongoose = require("mongoose");
 const { OAuth2Client } = require("google-auth-library")
+const  Employees  = require("../../models/employee");
 
 dotenv.config();
 
@@ -158,7 +159,7 @@ module.exports.googleAuthSignUp = async (req, res) => {
         } else {
             return res.status(400).json({ message: "already exits" });
         }
-    } catch (e) {   
+    } catch (e) {
         console.log(`error ${e}`);
         return res.status(500).json({ error: "server error" });
     }
@@ -192,6 +193,56 @@ module.exports.googleAuthSignIn = async (req, res) => {
 
     } catch (e) {
 
+        res.status(500).json({ error: `something went wrong: ${e}` })
+
+    }
+}
+
+
+module.exports.removePlayerId = async (req, res) => {
+    try {
+        const { employeeId } = req.params;
+
+        if (!employeeId) {
+            return res.status(404).json({ message: 'employee  not found' });
+        }
+
+        const updatedEmployee = await Employees.findByIdAndUpdate(
+            employeeId,
+            { playerId: null },
+            { new: true }
+        );
+
+        if (!updatedEmployee) {
+            return res.status(404).json({ message: 'Employee not found.' });
+        }
+        return res.status(200).json({ success: true })
+
+
+    } catch (e) {
+        res.status(500).json({ error: `something went wrong: ${e}` })
+
+    }
+}
+
+module.exports.removeCompanyPlayerId = async (req, res) => {
+    try {
+        const { companyId } = req.params;
+
+        if (!companyId) {
+            return res.status(404).json({ message: 'employee  not found' });
+        }
+
+        await User.findByIdAndUpdate(
+            companyId,
+            { playerId: null }, // This is now correct
+        );
+
+        return res.status(200).json({ success: true })
+
+
+
+    } catch (e) {
         res.status(500).json({ error: `something went wrong: ${e}` })
 
     }

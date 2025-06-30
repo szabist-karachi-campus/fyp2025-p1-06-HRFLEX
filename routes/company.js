@@ -12,6 +12,7 @@ company.post('/api/company-inital-config', initalData.companyInitalData);
 company.post('/api/company_profile', company_profile.company_profile);
 company.put('/api/company_profile_update', company_profile.company_profile_update);
 company.get('/api/get_all_profiles/:companyId', company_profile.getAllProfiles);
+company.post('/api/get-profiles/:companyId', company_profile.getProfilesByIds);
 
 
 //attendance

@@ -17,7 +17,7 @@ const ticketSchema = new mongoose.Schema({
     },
     priority: {
         type: String,
-        enum: ["Low", "Normal", "High", "Urgent"],
+        enum: ["Low", "Medium", "High", "Urgent"],
         default: "Normal"
     },
     status: {
@@ -30,24 +30,22 @@ const ticketSchema = new mongoose.Schema({
         ref: "Employee",
         required: true
     },
-    assignedTo: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Employee",
-        default: null
-    },
+    assignedTo: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Employee"
+        }
+    ],
     companyId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Company",
         required: true
     },
-
     resolvedAt: Date,
-
     reopened: {
         type: Boolean,
         default: false
     },
-
 }, { timestamps: true });
 
 module.exports = mongoose.model("Ticket", ticketSchema);

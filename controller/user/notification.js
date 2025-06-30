@@ -5,12 +5,11 @@ const company = require('../../models/company');
 dotenv.config();
 
 
+  // console.log(process.env.ONESIGNAL_APP_ID);
+  console.log(`key ${process.env.ONESIGNAL_REST_API_KEY}`);
+
+
 const sendBasicNotification = async (playerIds, title, message, imageUrl = null) => {
-  // const users = await User.find({ '_id': { $in: userIds } });
-
-  // const playerIds = users.map(user => user.oneSignalPlayerId).filter(pid => pid);
-
-  // if (playerIds.length > 0) {
   const notificationPayload = {
     app_id: process.env.ONESIGNAL_APP_ID,
     include_player_ids: Array.isArray(playerIds) ? playerIds : [playerIds],
@@ -22,7 +21,7 @@ const sendBasicNotification = async (playerIds, title, message, imageUrl = null)
   try {
     const response = await axios.post('https://onesignal.com/api/v1/notifications', notificationPayload, {
       headers: {
-        'Authorization': process.env.ONESIGNAL_REST_API_KEY,
+        Authorization: `key ${process.env.ONESIGNAL_REST_API_KEY}`,
         'Content-Type': 'application/json',
       },
     });
@@ -34,7 +33,8 @@ const sendBasicNotification = async (playerIds, title, message, imageUrl = null)
   // }
 };
 
-const sendProfileNotification = async (playerId, title, message, profile, username) => {
+const sendProfileNotification = async (playerId, title, message, username, targetScreen = "home", role, profile = "null") => {
+
 
   const notificationPayload = {
     app_id: process.env.ONESIGNAL_APP_ID,
@@ -43,14 +43,18 @@ const sendProfileNotification = async (playerId, title, message, profile, userna
     contents: { en: message },
     data: {
       username: username,
-      profile_image: profile
+      profile_image: profile,
+      targetScreen: targetScreen,
+      role: role,
+
     }
+
   };
 
   try {
     const response = await axios.post('https://onesignal.com/api/v1/notifications', notificationPayload, {
       headers: {
-        'Authorization': process.env.ONESIGNAL_REST_API_KEY,
+        Authorization: `key ${process.env.ONESIGNAL_REST_API_KEY}`,
         'Content-Type': 'application/json',
       },
     });

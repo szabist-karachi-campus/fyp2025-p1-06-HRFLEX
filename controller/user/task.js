@@ -65,7 +65,7 @@ module.exports.add_task = async (req, res) => {
 
 
 
-        await sendProfileNotification(playerIds, "New Task Assigned", `Task Assigned to you${subString} by ${creatorName}`, creatorProfileImg, creatorName);
+        await sendProfileNotification(playerIds, "New Task Assigned", `Task Assigned to you${subString} by ${creatorName}`, creatorProfileImg, creatorName,"/all_task");
 
         await task.save();
 

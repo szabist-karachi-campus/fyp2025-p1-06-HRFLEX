@@ -87,3 +87,51 @@ module.exports.getAllProfiles = async (req, res) => {
     }
 
 }
+
+module.exports.getProfilesByIds = async (req, res) => {
+  const { companyId } = req.params;
+  const { employeeIds } = req.body; // Expecting an array in POST body
+
+  if (!Array.isArray(employeeIds) || employeeIds.length === 0) {
+    return res.status(400).json({
+      success: false,
+      message: 'employeeIds must be a non-empty array.',
+    });
+  }
+
+  try {
+    // Step 1: Validate these employees exist under the same company
+    const employees = await Employee.find({
+      company_id: companyId,
+      _id: { $in: employeeIds },
+    });
+
+    if (employees.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: `No employees found for given IDs under companyId: ${companyId}`,
+      });
+    }
+
+    const validEmployeeIds = employees.map(emp => emp._id.toString());
+
+    // Step 2: Find all matching profiles
+    const profiles = await employeeProfile.find({
+      'overview.employee_id': { $in: validEmployeeIds },
+    });
+
+    return res.status(200).json({
+      success: true,
+      count: profiles.length,
+      profiles,
+    });
+  } catch (error) {
+    console.error('Error fetching profiles:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Internal Server Error',
+      error: error.message,
+    });
+  }
+};
+

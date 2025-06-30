@@ -78,3 +78,42 @@ exports.uploadProfileImage = async (req, res) => {
     res.status(500).json({ success: false, message: error });
   }
 };
+
+exports.uploadInventoryImage = async (req, res) => {
+  try {
+    const { userId } = req.body;
+    const file = req.file;
+
+    if (!file) {
+      return res.status(400).json({ success: false, message: 'No file uploaded' });
+    }
+
+    // Await admin lookup
+    const admin = await Employee.findOne({ role: 'admin', _id: userId });
+
+    if (!admin) {
+      return res.status(404).json({ success: false, message: 'Admin not found' });
+    }
+
+    const folderPath = `hrflex/${admin.company}/Inventory`;
+
+    // Upload image to Cloudinary
+    const result = await cloudinary.uploader.upload(file.path, {
+      public_id: admin._id.toString(),
+      folder: folderPath,
+      use_filename: true,
+      overwrite: true,
+      unique_filename: false,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'Inventory Image uploaded successfully!',
+      url: result.secure_url,
+    });
+
+  } catch (e) {
+    console.log(`[Upload Inventory Image] ${e}`);
+    return res.status(500).json({ success: false, message: e.message });
+  }
+};

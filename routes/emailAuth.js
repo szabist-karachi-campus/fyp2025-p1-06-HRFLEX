@@ -35,6 +35,8 @@ authRouter.post("/api/google-SignUp", company.googleAuthSignUp);
 
 // google sign in 
 authRouter.post("/api/googel-SignIn", company.googleAuthSignIn);
+authRouter.post("/api/remove_playerId_employee/:employeeId", company.removePlayerId);
+authRouter.post("/api/remove_playerId_Company/:companyId", company.removeCompanyPlayerId);
 
 
 authRouter.post("/api/generateOtp", otpApi.generateOtp);

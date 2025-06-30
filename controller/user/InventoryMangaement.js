@@ -4,6 +4,8 @@ const Employee = require("../../models/employee");
 const CompanyProfile = require("../../models/company_profile");
 const EmpProfile = require('../../models/profile');
 const InventoryLog = require('../../models/inventorylog');
+const mongoose = require("mongoose");
+const { sendProfileNotification } = require("./notification");
 
 
 // Create Inventory Item
@@ -32,7 +34,10 @@ module.exports.createInventoryItem = async (req, res) => {
         }
 
         await newItem.save();
-        return res.status(200).json({ success: true, newItem });
+
+
+
+        return res.status(200).json({ success: true, inventory: newItem });
     } catch (err) {
         return res.status(500).json({ message: err.message });
     }
@@ -41,7 +46,7 @@ module.exports.createInventoryItem = async (req, res) => {
 // Get All Inventory Items
 module.exports.getAllInventoryItems = async (req, res) => {
     try {
-        const { companyId } = req.body;
+        const companyId = req.params.companyId;
 
         const company = await Company.findById(companyId);
 
@@ -71,11 +76,30 @@ module.exports.getInventoryItemById = async (req, res) => {
 // Update Single Inventory Item
 module.exports.updateInventoryItem = async (req, res) => {
     try {
-        const item = await Inventory.findByIdAndUpdate(req.params.id, req.body, { new: true });
-        if (!item) return res.status(404).json({ message: 'Item not found' });
+        const { companyId } = req.body;
+        const id = req.params.id;
+
+
+        if (companyId !== id) {
+            const employee = await Employee.findById(id);
+            if (!employee) {
+                return res.status(404).json({ success: false, message: "User not found" });
+            }
+            if (employee.role !== "admin") {
+                return res.status(403).json({ success: false, message: "You are not authorized to update" });
+            }
+        }
+
+        const item = await Inventory.findByIdAndUpdate(req.params.itemId, req.body, { new: true });
+
+        if (!item) {
+            return res.status(404).json({ success: false, message: 'Item not found' });
+        }
+
         return res.status(200).json({ success: true, data: item });
+
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        return res.status(500).json({ message: err.message });
     }
 };
 
@@ -90,17 +114,31 @@ module.exports.deleteInventoryItem = async (req, res) => {
     }
 };
 
-// Assign Inventory to Employee
 module.exports.assignInventory = async (req, res) => {
     try {
         const { employeeId, companyId } = req.body;
 
         const employee = await Employee.findById(employeeId);
-        if (!employee) return res.status(400).json({ success: false, message: "employee not found" });
-        if (employee.company_id != companyId) return res.status(400).json({ success: false, message: "company of employee not found" });
+        if (!employee)
+            return res.status(400).json({ success: false, message: "Employee not found" });
+
+        if (String(employee.company_id) !== companyId)
+            return res.status(400).json({ success: false, message: "Company of employee does not match" });
 
         const item = await Inventory.findById(req.params.id);
-        if (!item) return res.status(404).json({ message: 'Item not found' });
+        if (!item)
+            return res.status(404).json({ message: 'Item not found' });
+
+        if (item.status === "assigned")
+            return res.status(400).json({ success: false, message: "Item already assigned" });
+
+        const lastHistory = item.assignedHistory[item.assignedHistory.length - 1];
+        if (lastHistory && !lastHistory.returnedAt) {
+            return res.status(400).json({
+                success: false,
+                message: "Item is already assigned and not yet returned"
+            });
+        }
 
         item.status = 'assigned';
         item.assignedTo = employeeId;
@@ -110,9 +148,13 @@ module.exports.assignInventory = async (req, res) => {
             returnedAt: null
         });
 
-        await item.save();
+        if (employee.playerId != null) {
+            await sendProfileNotification([employee.playerId], "Inventory Assigned", `You have been assigned ${item.ItemName} by Admin`, employee.employeeName, `/view_inventory`, employee.role, null);
+            // await sendProfileNotification(assignedPlayerIds, "New Ticket", `Ticket Raised by ${creator.employeeName}`, creator.employeeName, `/view_ticket`, category, null);
 
-        console.log(item._id);
+        }
+
+        await item.save();
 
         await InventoryLog.create({
             inventoryId: item._id,
@@ -127,6 +169,7 @@ module.exports.assignInventory = async (req, res) => {
     }
 };
 
+
 // Mark Inventory as Returned
 module.exports.returnInventory = async (req, res) => {
     try {
@@ -137,7 +180,7 @@ module.exports.returnInventory = async (req, res) => {
         if (!employee) return res.status(400).json({ success: false, message: "employee not found" });
 
         const item = await Inventory.findById(req.params.id);
-        if (!item) return res.status(404).json({ message: 'Item not found' });
+        if (!item) return res.status(404).json({ success: false, message: 'Item not found' });
 
         // Match latest assignment with the same employee and no returnedAt
         const lastAssignment = item.assignedHistory.find(
@@ -149,7 +192,7 @@ module.exports.returnInventory = async (req, res) => {
         if (lastAssignment) {
             lastAssignment.returnedAt = new Date();
         } else {
-            return res.status(400).json({ message: 'No active assignment found for this employee' });
+            return res.status(400).json({ success: false, message: 'No active assignment found for this employee' });
         }
 
         item.status = 'available';
@@ -163,7 +206,7 @@ module.exports.returnInventory = async (req, res) => {
             note: `Returned by employee ${employeeId}`
         });
 
-        return res.status(200).json({ message: 'Item returned and log updated', item });
+        return res.status(200).json({ message: 'Item returned and log updated', data: item });
     } catch (err) {
         return res.status(500).json({ message: err.message });
     }
@@ -175,10 +218,33 @@ module.exports.updateInventoryStatus = async (req, res) => {
         const { status, reason, performedBy } = req.body;
         const item = await Inventory.findById(req.params.id);
         if (!item) return res.status(404).json({ message: 'Item not found' });
-        
 
-        if (!["available", "assigned", "damaged", "disposed", 'lost'].includes(status)) {
+        // Check if the performedBy is the company itself
+        if (item.companyId.toString() !== performedBy) {
+            // If not company, check if employee and has admin role
+            const employee = await Employee.findById(performedBy);
+            if (!employee) {
+                return res.status(400).json({ success: false, message: "User not found!" });
+            }
+
+            if (employee.role !== "admin") {
+                return res.status(403).json({ success: false, message: "You are not authorized to change the status" });
+            }
+        }
+
+        if (!["available", "assigned", "damaged", "disposed", "lost"].includes(status)) {
             return res.status(400).json({ message: 'Invalid status' });
+        }
+
+        // If changing from "assigned" to something else, set returnedAt
+        if (item.status === "assigned" && status !== "assigned") {
+            const lastAssignment = item.assignedHistory?.[item.assignedHistory.length - 1];
+
+            if (lastAssignment && !lastAssignment.returnedAt) {
+                lastAssignment.returnedAt = new Date(); // set return date
+            }
+
+            item.assignedTo = null; // unassign user
         }
 
         item.status = status;
@@ -187,12 +253,83 @@ module.exports.updateInventoryStatus = async (req, res) => {
         await InventoryLog.create({
             inventoryId: item._id,
             action: status,
-            performedBy: performedBy,
+            performedBy,
             note: reason
         });
 
-        res.json({ message: `Item marked as ${status}`, item });
+        return res.status(200).json({ message: `Item marked as ${status}`, data: item });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        return res.status(500).json({ message: err.message });
+    }
+};
+
+
+module.exports.getInventoryItemLogs = async (req, res) => {
+    try {
+        const inventoryId = req.params.id;
+
+        // Validate inventoryId
+        if (!inventoryId) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or missing inventory ID",
+            });
+        }
+
+        // Fetch logs
+        const logs = await InventoryLog.find({ inventoryId })
+            .sort({ createdAt: -1 }) // optional: latest first
+            .lean();
+
+        // Handle no logs
+        if (!logs || logs.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "No logs found for this inventory item",
+            });
+        }
+
+        // Return logs
+        return res.status(200).json({
+            success: true,
+            message: "Logs fetched successfully",
+            logs,
+        });
+
+    } catch (error) {
+        console.error(`[getInventoryItemLogs Error]: ${error.message}`);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error while fetching inventory logs",
+            error: error.message, // optionally remove in production
+        });
+    }
+};
+
+
+module.exports.getInventoryAssignedToEmployee = async (req, res) => {
+    try {
+        const { employeeId, companyId } = req.params;
+
+        //  Validate ObjectIds
+        if (!mongoose.Types.ObjectId.isValid(employeeId) || !mongoose.Types.ObjectId.isValid(companyId)) {
+            return res.status(400).json({ success: false, message: "Invalid employee or company ID." });
+        }
+
+        const items = await Inventory.find({
+            assignedTo: employeeId,
+            companyId: companyId
+        }).lean();
+
+        if (!items || items.length === 0) {
+            return res.status(404).json({ success: false, message: "No inventory assigned to this employee." });
+        }
+
+        return res.status(200).json({ success: true, message: "Inventory found.", data: items });
+
+    } catch (error) {
+        console.error(`[Get Inventory by Employee Error]: ${error.message}`);
+        return res.status(500).json({ success: false, message: "Server error.", error: error.message });
     }
 };

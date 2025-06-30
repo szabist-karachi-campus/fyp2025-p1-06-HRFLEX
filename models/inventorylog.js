@@ -8,7 +8,7 @@ const inventoryLogSchema = new mongoose.Schema({
     },
     action: {
         type: String,
-        enum: ['created', 'updated', 'assigned', 'returned', 'damaged', 'disposed', 'lost', 'deleted'],
+        enum: ["available", "assigned", "damaged", "disposed", 'lost'],
         required: true
     },
     performedBy: {

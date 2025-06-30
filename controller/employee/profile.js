@@ -1,8 +1,6 @@
 const { Mongoose } = require("mongoose");
 const empprofile = require("../../models/profile");
 const employee = require("../../models/employee");
-const Employee = require("../../models/employee");
-
 
 module.exports.empProfile = async (req, res) => {
     try {
@@ -40,7 +38,7 @@ module.exports.allEmpProfile = async (req, res) => {
 
     try {
 
-        const employees = await Employee.find({ company_id: companyId });
+        const employees = await employee.find({ company_id: companyId });
 
         if (employees.length === 0) {
             return res.status(404).json({

@@ -28,4 +28,4 @@ let Employee = mongoose.Schema({
     "playerId": { type: String }
 });
 
-module.exports = mongoose.model("Employees", Employee);
+module.exports = mongoose.models.Employees || mongoose.model("Employees", Employee);

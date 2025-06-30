@@ -8,8 +8,12 @@ const employee = require("./routes/employee");
 const inventory = require("./routes/inventory");
 const ticket = require("./routes/ticketing");
 const http = require("http");
-const { setupWebSocket } = require("./utils/websocket");
 const { startAttendanceCron } = require('./config/cronJon_markAbsent');
+const mediaRoutes = require('./routes/mediaRoutes');
+const chatRoomRoutes = require('./routes/chatRoom');
+const socketHandler = require('./socket/socketHandler');
+const socketIo = require("socket.io");
+
 
 
 const PORT = process.env.PORT;
@@ -30,6 +34,8 @@ app.use(authRouter);
 app.use(company);
 app.use(inventory);
 app.use(ticket);
+app.use('/api/media', mediaRoutes);
+app.use('/api/chatrooms', chatRoomRoutes);
 
 const DB = `mongodb+srv://${process.env.DBUSERNAME}:${process.env.DBPASSWORD}@cluster0.nclbc.mongodb.net/HRFlex-DataBase?retryWrites=true&w=majority&appName=HRFlex`;
 
@@ -41,7 +47,16 @@ mongoose.connect(DB).then((req, res) => {
 
 
 const server = http.createServer(app);
-setupWebSocket(server);
+
+const io = socketIo(server, {
+    cors: {
+        origin: "*", // allow all origins (adjust in prod)
+    }
+});
+
+// Initialize socket server
+socketHandler(io);
+
 
 server.listen(PORT, () => {
     console.log(`server started at ${PORT}`);
