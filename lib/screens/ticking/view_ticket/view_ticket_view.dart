@@ -22,11 +22,18 @@ class ViewTicketView extends StatelessWidget {
 
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => ViewTicketViewmodel(context),
-      onViewModelReady: (viewModel) => role == "empployee"
-          ? viewModel.employeeInit()
-          : viewModel.nonEmployeeInit(),
+      onViewModelReady: (viewModel) {
+        log("[View Tickets Role] $role");
+        if (role == "empployee") {
+          viewModel.employeeInit();
+        } else if (role == "company") {
+          viewModel.companyInit();
+        } else {
+          viewModel.nonEmployeeInit();
+        }
+      },
       builder: (context, viewModel, child) {
-        return role != "employee"
+        return role != "employee" && role != "company"
             ? DefaultTabController(
                 length: 2,
                 child: Scaffold(
@@ -406,33 +413,36 @@ class ViewTicketView extends StatelessWidget {
                 backgroundColor: Colors.grey[50],
                 appBar: PreferredSize(
                   preferredSize: Size(width, appBarHeight),
-                  child: CommonWidgets().appBarwithSuffix(
-                    context,
-                    "Tickets",
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Icon(Icons.arrow_back, color: primaryLinear2),
-                    ),
-                    IconButton(
-                      onPressed: () async {
-                        final response = await Navigator.pushNamed(
-                            context, "/create_ticket",
-                            arguments: {"role": role});
-                        if (response == true) {
-                          viewModel.employeeInit();
-                        }
-                      },
-                      icon: const Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                  ),
+                  child: role == "company"
+                      ? CommonWidgets().shadowAppBar(context, "Tickets")
+                      : CommonWidgets().appBarwithSuffix(
+                          context,
+                          "Tickets",
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child:
+                                Icon(Icons.arrow_back, color: primaryLinear2),
+                          ),
+                          IconButton(
+                            onPressed: () async {
+                              final response = await Navigator.pushNamed(
+                                  context, "/create_ticket",
+                                  arguments: {"role": role});
+                              if (response == true) {
+                                viewModel.employeeInit();
+                              }
+                            },
+                            icon: const Icon(
+                              Icons.add,
+                              color: primaryBtnColor,
+                              size: 28,
+                            ),
+                          ),
+                        ),
                 ),
                 body: Column(
                   children: [
-                    // Enhanced Filter Section for Employee
+                    // Enhanced Filter Section for Employee and company
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.white,

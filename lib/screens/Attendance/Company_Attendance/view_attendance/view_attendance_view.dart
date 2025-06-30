@@ -6,7 +6,8 @@ import 'package:hrflex/screens/inital_setup/add_location/widgets.dart';
 import 'package:stacked/stacked.dart';
 
 class ViewAttendanceView extends StatelessWidget {
-  const ViewAttendanceView({super.key});
+  String? role;
+   ViewAttendanceView(this.role,{super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,8 @@ class ViewAttendanceView extends StatelessWidget {
                   return InkWell(
                     onTap: () {
                       Navigator.pushNamed(context, "/view_shifts", arguments: {
-                        'shifts': viewModel.allLocations[index].shifts
+                        'role': role,
+                        'shifts': viewModel.allLocations[index].shifts,
                       });
                     },
                     child: AddLocationWidgets().locationWidget(

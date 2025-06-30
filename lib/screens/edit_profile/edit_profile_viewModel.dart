@@ -113,13 +113,12 @@ class EditProfileViewmodel extends BaseViewModel {
         notifyListeners();
         File? croppedImage = await _cropImage(File(pickedImage.path));
         if (croppedImage != null) {
-          image  = croppedImage;
+          image = croppedImage;
           log("Image uploaded locally");
 
           await ProfileRepository()
               .AddProfileImage(
-                  GlobalizationProfile.Empprofile!.overview.employee_id,
-                  image!)
+                  GlobalizationProfile.Empprofile!.overview.employee_id, image!)
               .then(
             (value) {
               if (value[0] == true) {
@@ -290,7 +289,7 @@ class EditProfileViewmodel extends BaseViewModel {
       Empoloyee empoloyee = await LocalizationServices().getEmployee();
 
       Overview overview = Overview(
-          employee_id: empoloyee.id,
+          employee_id: empoloyee.id!,
           name: nameController.text,
           phoneNo: phoneController.text,
           email: emailAddress.text,

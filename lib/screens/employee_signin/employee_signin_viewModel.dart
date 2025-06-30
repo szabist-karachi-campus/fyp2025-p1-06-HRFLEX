@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
@@ -19,10 +20,16 @@ class EmployeeSigninViewmodel extends BaseViewModel {
   EmployeeSigninViewmodel() {
     if (kDebugMode) {
       // emailController.text = "shaheerprojectsflutter@gmail.com";
-      // passwordController.text = "ba5mwbvv";
+      // passwordController.text = "rtj7g19p";
 
-      emailController.text = "unknowusers420@gmail.com";
-      passwordController.text = "x7z6omje";
+      // emailController.text = "unknowusers420@gmail.com";
+      // passwordController.text = "x7z6omje";
+
+      // emailController.text = "travelandlove109@gmail.com";
+      // passwordController.text = "muy52kyl";
+
+      // emailController.text = "m.shaheershahid12@gmail.com";
+      // passwordController.text = "yxn1jelq";
     }
   }
 
@@ -64,10 +71,12 @@ class EmployeeSigninViewmodel extends BaseViewModel {
       notifyListeners();
       SharedPreferences _prefs = await SharedPreferences.getInstance();
       await AuthRepository().employeeSignIn(email, password).then(
-        (value) {
+        (value) async {
           log(value.toString());
           if (value[0] == true) {
             _prefs.setBool("employeeLogIn", true);
+            await OneSignal.User.pushSubscription.optIn();
+
             if (value[1] == "hr") {
               isLoading = false;
               notifyListeners();

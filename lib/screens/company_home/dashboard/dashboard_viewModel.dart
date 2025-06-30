@@ -6,6 +6,7 @@ import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/CompanyStats.dart';
 import 'package:hrflex/models/task.dart';
+import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/dashboard_repo.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:hrflex/repositories/task_repository.dart';
@@ -63,6 +64,9 @@ class DashboardViewmodel extends BaseViewModel {
             "688865258079-e6llsgvadsla48bqv3lt5cuq6ltt1fo5.apps.googleusercontent.com",
       )).logoutGoogle();
 
+      await AuthRepository()
+          .removeCompanyPlayerId(GlobalizationCompany.company?.id ?? "");
+          
       localizationServices.removeCompany();
       localizationServices.removeCompanyInitalInfo();
       localizationServices.removeCompanyProfile();

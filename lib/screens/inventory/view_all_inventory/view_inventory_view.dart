@@ -9,10 +9,12 @@ import 'package:hrflex/screens/inventory/view_all_inventory/view_inventory_viewM
 import 'package:stacked/stacked.dart';
 
 class ViewInventoryView extends StatelessWidget {
-  const ViewInventoryView({super.key});
+  String role;
+  ViewInventoryView({required this.role, super.key});
 
   @override
   Widget build(BuildContext context) {
+    log("[VIew Inventory role] $role");
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
     double appBarHeight = AppBar().preferredSize.height;
@@ -47,35 +49,37 @@ class ViewInventoryView extends StatelessWidget {
                         fontSize: 24),
                   ),
                   actions: [
-                    Container(
-                      margin: const EdgeInsets.only(right: 10),
-                      height: appBarHeight * 0.7,
-                      decoration: BoxDecoration(
-                          color: primaryBtnColor,
-                          borderRadius: BorderRadius.circular(12)),
-                      child: InkWell(
-                        onTap: () async {
-                          final result = await Navigator.pushNamed(
-                              context, '/create_inventory',
-                              arguments: {'inventory': null});
+                    role == "company" || role == "hr"
+                        ? Container()
+                        : Container(
+                            margin: const EdgeInsets.only(right: 10),
+                            height: appBarHeight * 0.7,
+                            decoration: BoxDecoration(
+                                color: primaryBtnColor,
+                                borderRadius: BorderRadius.circular(12)),
+                            child: InkWell(
+                              onTap: () async {
+                                final result = await Navigator.pushNamed(
+                                    context, '/create_inventory',
+                                    arguments: {'inventory': null});
 
-                          if (result == true) {
-                            await viewModel.getAllInventoryItem();
-                          }
-                        },
-                        child: Center(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 8.0, horizontal: 10),
-                            child: commonWidgets.text(
-                                text: "Add Inventory",
-                                fontSize: 12,
-                                fontweight: FontWeight.w600,
-                                color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    )
+                                if (result == true) {
+                                  await viewModel.getAllInventoryItem();
+                                }
+                              },
+                              child: Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 8.0, horizontal: 10),
+                                  child: commonWidgets.text(
+                                      text: "Add Inventory",
+                                      fontSize: 12,
+                                      fontweight: FontWeight.w600,
+                                      color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          )
                   ],
                 ),
                 body: Column(
@@ -360,7 +364,8 @@ class ViewInventoryView extends StatelessWidget {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (_) =>
-                                                      InventoryHistoryView(inventory.id ?? ""),
+                                                      InventoryHistoryView(
+                                                          inventory.id ?? ""),
                                                 ),
                                               );
                                             },

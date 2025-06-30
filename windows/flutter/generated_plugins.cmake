@@ -4,9 +4,11 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   awesome_notifications
+  emoji_picker_flutter
   file_selector_windows
   geolocator_windows
   permission_handler_windows
+  syncfusion_pdfviewer_windows
   url_launcher_windows
 )
 

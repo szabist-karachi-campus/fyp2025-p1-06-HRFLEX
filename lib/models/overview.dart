@@ -1,6 +1,6 @@
 // Overview Model
 class Overview {
-  final employee_id;
+  final String employee_id;
   final String? name;
   final String? phoneNo;
   final String? email;

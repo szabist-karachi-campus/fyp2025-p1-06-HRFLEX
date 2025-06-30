@@ -127,6 +127,12 @@ class SubscriptionView extends StatelessWidget {
                         viewModel.makePurchase(viewModel.monthly!, context);
                         // viewModel.showSuccessDialog(context);
                       }
+
+                      // Navigator.pushNamedAndRemoveUntil(
+                      //   context,
+                      //   "/company_home",
+                      //   (route) => false,
+                      // );
                     },
                   ),
                 )),

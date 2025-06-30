@@ -32,11 +32,16 @@ dependencies:
   dots_indicator: ^3.0.0
   dotted_border: ^2.1.0
   easy_date_timeline: ^2.0.9
+  emoji_picker_flutter: ^4.3.0
+  file_picker: ^10.2.0
   flutter:
     sdk: flutter
+  flutter_cached_pdfview: ^0.4.3
   flutter_dotenv: ^5.2.1
+  flutter_downloader: ^1.11.8
   flutter_foreground_task: ^8.17.0
   flutter_local_notifications: ^18.0.1
+  flutter_pdfview: ^1.4.0+1
   flutter_svg: ^2.0.10+1
   geocoding: ^3.0.0
   geolocator: ^13.0.2
@@ -58,6 +63,7 @@ dependencies:
   skeletonizer: ^1.4.3
   socket_io_client: ^3.0.2
   stacked: ^3.4.3
+  syncfusion_flutter_pdfviewer: ^29.1.38
   url_launcher: ^6.3.1
   web_socket_channel: ^3.0.2
 

@@ -46,7 +46,6 @@ class AssignedInventoryViewmodel extends BaseViewModel {
             log("[Assigned Inventory] ${assignedInventories.length.toString()}");
           } else {
             assignedInventories = [];
-            commonWidgets?.snackBar(value[1], context);
           }
         },
       );

@@ -20,6 +20,7 @@ import 'package:hrflex/screens/Tasks/ViewAllTask/view_all_task_view.dart';
 import 'package:hrflex/screens/WelcomeScreen/welcome_view.dart';
 import 'package:hrflex/screens/add_employee/add_employee_view.dart';
 import 'package:hrflex/screens/company_home/company_home.dart';
+import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_view.dart';
 import 'package:hrflex/screens/employee/employee.dart';
 import 'package:hrflex/screens/inital_setup/add_location/add_location_view.dart';
 import 'package:hrflex/screens/inital_setup/company_info_screen/company_info_view.dart';
@@ -36,8 +37,10 @@ import 'package:hrflex/screens/inital_setup/manual_location/shift_add_screen/shi
 import 'package:hrflex/screens/inventory/assigned_inventory.dart/assigned_inventory_view.dart';
 import 'package:hrflex/screens/inventory/create_inventory/create_inventory_view.dart';
 import 'package:hrflex/screens/inventory/view_all_inventory/view_inventory_view.dart';
+import 'package:hrflex/screens/message/monitor_message/monitor_message_view.dart';
 import 'package:hrflex/screens/message/new_recruitment/new_recruitment_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
+import 'package:hrflex/screens/one_to_one_message/one_to_one_message_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
 import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave_view.dart';
 import 'package:hrflex/screens/subscription_screen/subscription_view.dart';
@@ -65,8 +68,12 @@ class AppRoute {
         return MaterialPageRoute(builder: (_) => const OnboardView());
       case "/forgot_password":
         return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
+      case "/modirator_view":
+        return MaterialPageRoute(builder: (_) => MonitorMessageView());
       case "/edit_attendance":
-        return MaterialPageRoute(builder: (_) => const ViewAttendanceView());
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => ViewAttendanceView(role['role']));
 
       case "/otp_verification":
         Map<String, dynamic> message =
@@ -108,16 +115,22 @@ class AppRoute {
       case "/create_ticket":
         Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
 
-        return MaterialPageRoute(builder: (_) => CreateTicketView(role['role']));
+        return MaterialPageRoute(
+            builder: (_) => CreateTicketView(role['role']));
 
       case "/view_ticket":
         Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(builder: (_) => ViewTicketView(role['role']));
 
       case "/view_inventory":
-        return MaterialPageRoute(builder: (_) => const ViewInventoryView());
+        Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => ViewInventoryView(role: role['role']));
       case "/view_assigned_inventory":
         return MaterialPageRoute(builder: (_) => const AssignedInventoryView());
+
+      case "/employee_dashboard":
+        return MaterialPageRoute(builder: (_) => DashboardEmployeeView());
 
       case "/create_inventory":
         final args = settings.arguments as Map<String, dynamic>?;
@@ -151,10 +164,15 @@ class AppRoute {
                 employeeAttendance['EmployeeAttendance']));
 
       case "/view_shifts":
-        Map<String, dynamic> shifts =
-            settings.arguments as Map<String, dynamic>;
+        Map<String, dynamic> data = settings.arguments as Map<String, dynamic>;
+
         return MaterialPageRoute(
-            builder: (_) => ViewShiftsView(shifts['shifts']));
+            builder: (_) => ViewShiftsView(data['role'], data['shifts']));
+
+      case "/one_to_one_chat_screen":
+        Map<String, dynamic> data = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => OneToOneMessageView(data['room'], data['role']));
 
       case "/all_attendance":
         return MaterialPageRoute(builder: (_) => AllAttendanceView());

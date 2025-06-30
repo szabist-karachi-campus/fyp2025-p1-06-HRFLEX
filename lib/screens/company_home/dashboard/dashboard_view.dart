@@ -24,7 +24,7 @@ class DashboardView extends StatelessWidget {
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => DashboardViewmodel(context),
       builder: (context, viewModel, child) {
-        log(GlobalizationCompany.company?.id ?? "");
+        // log(GlobalizationCompany.company?.id ?? "");
         return Stack(
           children: [
             Scaffold(

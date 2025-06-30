@@ -8,6 +8,7 @@ import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/task.dart';
+import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/notification_service.dart';
@@ -881,6 +882,30 @@ class CommonWidgets {
                         arguments: {'task': null});
                   },
                 ),
+
+                drawerButtons(
+                  width: width,
+                  height: height,
+                  leadingSvg: "inventory",
+                  title: "Inventory",
+                  ontap: () {
+                    Navigator.pushNamed(context, '/view_inventory',
+                        arguments: {'role': 'company'});
+                  },
+                ),
+                drawerButtons(
+                  width: width,
+                  height: height,
+                  svgheight: height * 0.032,
+                  leadingSvg: "ticket",
+                  title: "Tickets",
+                  ontap: () {
+                    // Navigator.pushNamed(context, "/create_ticket");
+                    Navigator.pushNamed(context, "/view_ticket",
+                        arguments: {"role": "company"});
+                  },
+                ),
+
                 drawerButtons(
                   width: width,
                   height: height,
@@ -888,7 +913,8 @@ class CommonWidgets {
                   leadingSvg: "attendance",
                   title: "Attendance",
                   ontap: () {
-                    Navigator.pushNamed(context, "/edit_attendance");
+                    Navigator.pushNamed(context, "/edit_attendance",
+                        arguments: {'role': 'company'});
                   },
                 ),
                 drawerButtons(
@@ -1059,10 +1085,10 @@ class CommonWidgets {
                           title: "Assigned Invenotry",
                           ontap: () {
                             Navigator.pushNamed(
-                                context, "/view_assigned_inventory");
+                                context, "/view_assigned_inventory",
+                                arguments: {'role': 'employee'});
                           },
                         ),
-
                         // logout
                         drawerButtons(
                           width: width,
@@ -1087,6 +1113,11 @@ class CommonWidgets {
                                     ),
                                     ElevatedButton(
                                       onPressed: () async {
+                                        await AuthRepository()
+                                            .removeEmployeePlayerId(
+                                                GlobalizationEmployee
+                                                        .employee?.id ??
+                                                    "");
                                         SharedPreferences _prefs =
                                             await SharedPreferences
                                                 .getInstance();
@@ -1141,13 +1172,30 @@ class CommonWidgets {
                             drawerButtons(
                               width: width,
                               height: height,
-                              svgheight: height * 0.029,
-                              leadingSvg: "request1",
-                              title: "Leave Requests",
+                              svgheight: 22,
+                              leadingSvg: "task",
+                              title: "Tasks",
                               ontap: () {
-                                Navigator.pushNamed(context, "/all_leaves");
+                                Navigator.pushNamed(context, "/create_task",
+                                    arguments: {'task': null});
                               },
                             ),
+                            // Inventory
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: 22,
+                              leadingSvg: "inventory",
+                              title: "Inventory",
+                              ontap: () {
+                                // Navigator.pushNamed(
+                                //     context, '/create_inventory');
+
+                                Navigator.pushNamed(context, '/view_inventory',
+                                    arguments: {'role': 'hr'});
+                              },
+                            ),
+
                             drawerButtons(
                               width: width,
                               height: height,
@@ -1160,23 +1208,26 @@ class CommonWidgets {
                                     arguments: {"role": "hr"});
                               },
                             ),
-                            drawerButtons(
-                              width: width,
-                              height: height,
-                              svgheight: height * 0.032,
-                              leadingSvg: "attendance",
-                              title: "Attendance",
-                              ontap: () {},
-                            ),
+
                             drawerButtons(
                               width: width,
                               height: height,
                               svgheight: 22,
-                              leadingSvg: "task",
-                              title: "Tasks",
+                              leadingSvg: "attendance",
+                              title: "Attendance",
                               ontap: () {
-                                Navigator.pushNamed(context, "/create_task",
-                                    arguments: {'task': null});
+                                Navigator.pushNamed(context, "/edit_attendance",
+                                    arguments: {'role': 'hr'});
+                              },
+                            ),
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: height * 0.029,
+                              leadingSvg: "request1",
+                              title: "Leave Requests",
+                              ontap: () {
+                                Navigator.pushNamed(context, "/all_leaves");
                               },
                             ),
                             drawerButtons(
@@ -1208,7 +1259,11 @@ class CommonWidgets {
 
                                             OneSignalNotificationServices()
                                                 .OneSignalLogout();
-
+                                            await AuthRepository()
+                                                .removeEmployeePlayerId(
+                                                    GlobalizationEmployee
+                                                            .employee?.id ??
+                                                        "");
                                             _prefs.remove('employeeLogIn');
                                             Navigator.of(context).pop();
                                             // logout
@@ -1271,7 +1326,8 @@ class CommonWidgets {
                                 // Navigator.pushNamed(
                                 //     context, '/create_inventory');
 
-                                Navigator.pushNamed(context, '/view_inventory');
+                                Navigator.pushNamed(context, '/view_inventory',
+                                    arguments: {'role': 'admin'});
                               },
                             ),
 
@@ -1288,6 +1344,20 @@ class CommonWidgets {
                                     arguments: {"role": "admin"});
                               },
                             ),
+
+                            // Request Leave
+                            drawerButtons(
+                              width: width,
+                              height: height,
+                              svgheight: 22,
+                              leadingSvg: "leave_request",
+                              title: "Request Leave",
+                              ontap: () {
+                                Navigator.pushNamed(
+                                    context, "/all_request_leave");
+                              },
+                            ),
+
                             // logout
                             drawerButtons(
                               width: width,
@@ -1316,6 +1386,12 @@ class CommonWidgets {
                                                 await SharedPreferences
                                                     .getInstance();
 
+                                            await AuthRepository()
+                                                .removeEmployeePlayerId(
+                                                    GlobalizationEmployee
+                                                            .employee?.id ??
+                                                        "");
+
                                             _prefs.remove('employeeLogIn');
                                             Navigator.of(context).pop();
                                             // logout
@@ -1336,6 +1412,9 @@ class CommonWidgets {
                                                 .removeEmployee();
                                             LocalizationServices()
                                                 .removeCompany();
+
+                                            OneSignalNotificationServices()
+                                                .OneSignalLogout();
 
                                             Navigator.pushNamedAndRemoveUntil(
                                                 context,

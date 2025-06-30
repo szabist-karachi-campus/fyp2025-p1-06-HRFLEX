@@ -1,72 +1,94 @@
+import 'dart:developer';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hrflex/common/common_widgets.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/Employee.dart';
-import 'package:hrflex/screens/one_to_one_message/one_to_one_message_view.dart';
+import 'package:hrflex/models/profile_all.dart';
+import 'package:hrflex/screens/message/message_viewModel.dart';
 
 class MessageWidgets {
   // widget for message screen that have all the people you can message
-  Widget messageWidget(double width, double height,BuildContext context, Empoloyee employee) {
+  Widget messageWidget(double width, double height, BuildContext context,
+      MessageViewmodel model, ProfileAll employee) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
       padding: EdgeInsets.only(bottom: height * 0.04),
       child: InkWell(
-        onTap: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => OneToOneMessageView(employee),
-              ));
+        onTap: () async {
+          final room = await model.createChatRoom(
+            selectedIds: [
+              GlobalizationEmployee.employee?.id ?? "",
+              employee.overview.employee_id,
+            ],
+            companyId: GlobalizationEmployee.employee?.company_id ?? "",
+            creatorId: GlobalizationEmployee.employee?.id ?? "",
+            isGroup: false,
+            groupName: null,
+          );
+
+          if (room != null) {
+            Navigator.pushNamed(context, '/one_to_one_chat_screen', arguments: {
+              "room": room,
+              "role":"employee"
+            });
+            log("[ROOM ID : ] ${room}");
+          }
         },
         child: Row(
           children: [
-            // Image
-            Container(
-              height: height * 0.065,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.grey.shade300,
+            // Profile image or SVG
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Container(
+                padding: EdgeInsets.all(0),
+                height: height * 0.05,
+                width: height * 0.05,
+                // color: const Color(0xFFE0E0E0), // fallback background
+                child: employee.profile.profile_image == null ||
+                        employee.profile.profile_image!.isEmpty
+                    ? SvgPicture.asset(
+                        "assets/svg/square-user.svg",
+                      )
+                    : CachedNetworkImage(
+                        imageUrl: employee.profile.profile_image ?? "",
+                        fit: BoxFit.cover,
+                      ),
               ),
-              child: ClipOval(
-                  child: SvgPicture.asset(
-                "assets/svg/profileImg.svg",
-                height: height * 0.065,
-              )),
             ),
+
             SizedBox(width: width * 0.025),
 
-            // Name, last message and time
+            // Name and Job title
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // name and date
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CommonWidgets().text(
-                          text: employee.employeeName,
-                          fontSize: 16,
-                          fontweight: FontWeight.w600,
-                          color: Colors.black),
-                      // I want to spave here but main axis alignmet not working
-                      CommonWidgets().text(
-                          text: employee.joinedAt,
-                          fontSize: 12,
-                          fontweight: FontWeight.w400,
-                          color: Colors.black),
-                    ],
+                  Flexible(
+                    flex: 1,
+                    child: CommonWidgets().text(
+                      text: employee.overview.name,
+                      fontSize: 16,
+                      fontweight: FontWeight.w600,
+                      color: Colors.black,
+                      maxLine: 1,
+                      // overflow: extOverflow.ellipsis,
+                    ),
                   ),
-
-                  //  chat
+                  SizedBox(width: 8),
                   CommonWidgets().text(
-                      text: "I completed the task you told me to do.",
-                      fontSize: 14,
-                      fontweight: FontWeight.w400,
-                      color: Colors.grey.shade600),
+                    text: employee.profile.jobTitle,
+                    fontSize: 12,
+                    fontweight: FontWeight.w400,
+                    color: Colors.black,
+                    maxLine: 1,
+                    // overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),

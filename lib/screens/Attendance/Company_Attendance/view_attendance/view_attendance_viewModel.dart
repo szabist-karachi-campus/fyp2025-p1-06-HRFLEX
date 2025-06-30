@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/location.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,7 +20,9 @@ class ViewAttendanceViewmodel extends BaseViewModel {
       isLoading = true;
       notifyListeners();
       await AttendanceRepository()
-          .getlocations(GlobalizationCompany.company?.id ?? "null")
+          .getlocations(GlobalizationCompany.company?.id ??
+              GlobalizationEmployee.employee?.company_id ??
+              "null")
           .then(
         (value) {
           if (value[1] == true) {

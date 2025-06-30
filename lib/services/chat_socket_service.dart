@@ -1,61 +1,49 @@
 import 'dart:developer';
 
-import 'package:socket_io_client/socket_io_client.dart' as io;
+import 'package:hrflex/common/globalization/globalization_company.dart';
+import 'package:hrflex/common/globalization/globalization_employee.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-class ChatSocketService {
-  io.Socket? socket;
+class ChatService {
+  late IO.Socket socket;
 
-  void connect(String userId) {
-    if (socket != null && socket!.connected) {
-      print("Already connected to WebSocket!");
-      return;
-    }
+  final String? _socketURL = dotenv.env['SOCKETURL'];
 
-    socket = io.io("ws://192.168.100.89:3000", <String, dynamic>{
-      'transports': ['websocket'],
-      'autoConnect': false, // Fix: Allow autoConnect
-    });
+  void connect() {
+    socket = IO.io(
+        _socketURL, IO.OptionBuilder().setTransports(['websocket']).build());
 
-    socket!.connect();
-
-    socket!.onConnect((_) {
-      log("Connected to Server");
-      socket!.emit('join', userId);
-    });
-
-    socket!.on('receiveMessage', (data) {
-      print("New Message from ${data['senderId']}: ${data['message']}");
-    });
-
-    socket!.onDisconnect((_) => print('Disconnected from server'));
-
-    socket!.onError((error) {
-      print("Socket Error: $error");
-    });
-
-    socket!.onConnectError((error) {
-      print("Connection Error: $error");
+    socket.onConnect((_) => log("[Chat Service Socket] Connected"));
+    socket.on('receive_message', (data) {
+      log("[On Connect] New message: $data");
     });
   }
 
-  void sendMessage(String senderId, String receiverId, String message) {
-    if (socket == null || !socket!.connected) {
-      print("Socket is not connected!");
-      return;
-    }
+  void joinRoom(String roomId) {
+    socket.emit('join_room', {
+      'roomId': roomId,
+      "userId": GlobalizationEmployee.employee?.id ??
+          GlobalizationCompany.company?.id ??
+          "",
+    });
+    log("[Socket io ]Joined Room");
+  }
 
-    socket!.emit('sendMessage', {
-      'senderId': senderId,
-      'receiverId': receiverId,
-      'message': message,
+  void sendMessage(
+      {required String roomId,
+      required String senderId,
+      required String content,
+      String type = 'text',
+      String? mediaUrl}) {
+    socket.emit('send_message', {
+      'roomId': roomId,
+      'sender': senderId,
+      'content': content,
+      'type': type,
+      'mediaUrl': mediaUrl,
     });
   }
 
-  void disconnect() {
-    if (socket != null) {
-      socket!.disconnect();
-      socket = null;
-      print("Socket disconnected");
-    }
-  }
+  void disconnect() => socket.disconnect();
 }

@@ -9,6 +9,7 @@ import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/google_auth_repository.dart';
 import 'package:hrflex/services/revenueCat_service.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';

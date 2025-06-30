@@ -10,6 +10,7 @@ import 'package:hrflex/models/company_profile.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:http/http.dart' as http;
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/notification_service.dart';
@@ -87,6 +88,8 @@ class GoogleAuth {
           String? playerId =
               await OneSignalNotificationServices().setupOneSignal();
 
+          await OneSignal.User.pushSubscription.optIn();
+
           await AuthRepository()
               .updateNotificationId(user["_id"] ?? "", playerId!, "comp");
 
@@ -119,6 +122,8 @@ class GoogleAuth {
         }
       }
     } catch (e) {
+      await _googleSignIn.signOut();
+
       log(e.toString());
       return "$e";
     }

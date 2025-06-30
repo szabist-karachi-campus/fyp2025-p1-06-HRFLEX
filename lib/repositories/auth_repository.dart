@@ -20,6 +20,7 @@ import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/notification_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
@@ -92,6 +93,8 @@ class AuthRepository {
         GlobalizationCompanyprofile.companyProfile =
             CompanyProfile.fromJson(profile);
       }
+
+      await OneSignal.User.pushSubscription.optIn();
 
       return true;
     } else if (response.statusCode == 401) {
@@ -208,8 +211,10 @@ class AuthRepository {
       return [true, employee.role];
     } else if (response.statusCode == 401) {
       return ["wrong credentials"];
+    } else if (response.statusCode == 404) {
+      return ["User Not Found!"];
     } else {
-      log(response.statusCode.toString());
+      log(response.body);
       return ["unknown error"];
     }
   }
@@ -290,6 +295,40 @@ class AuthRepository {
       }
     } catch (e) {
       log("error : $e");
+      return false;
+    }
+  }
+
+  Future<bool> removeEmployeePlayerId(String employeeId) async {
+    final url = Uri.parse('$_baseurl/remove_playerId_employee/$employeeId');
+
+    try {
+      final response = await http.post(url);
+
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log("⚠️ Error removing Player ID: $e");
+      return false;
+    }
+  }
+
+  Future<bool> removeCompanyPlayerId(String companyId) async {
+    final url = Uri.parse('$_baseurl/remove_playerId_Company/$companyId');
+
+    try {
+      final response = await http.post(url);
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        log('❌ Failed to remove employee player ID: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log("⚠️ Error removing employee Player ID: $e");
       return false;
     }
   }

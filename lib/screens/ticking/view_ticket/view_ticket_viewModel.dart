@@ -46,6 +46,10 @@ class ViewTicketViewmodel extends BaseViewModel {
     fetchAssignedTickets();
   }
 
+  void companyInit() {
+    fetchTicketsByCompany(context);
+  }
+
   void employeeInit() {
     fetchTicketsByCreatorAndCompany();
   }
@@ -288,6 +292,44 @@ class ViewTicketViewmodel extends BaseViewModel {
       isLoading = false;
       notifyListeners();
       log("[View Ticker] error: $e ");
+      commonWidgets.snackBar("Something went wrong!", context);
+    }
+  }
+
+  Future<void> fetchTicketsByCompany(BuildContext context) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+
+      final companyId = GlobalizationCompany.company?.id ?? "";
+
+      if (companyId.isEmpty) {
+        commonWidgets.snackBar("Company ID is missing!", context);
+        isLoading = false;
+        notifyListeners();
+        return;
+      }
+
+      final response =
+          await TickingRepository().getAllTicketsByCompany(companyId);
+
+      if (response[0] == true) {
+        yourTickets = (response[1] as List)
+            .map((ticketJson) => Ticket.fromJson(ticketJson))
+            .toList();
+
+        _applyFilters(); // Optional filtering
+      } else {
+        log("Failed to fetch company tickets: ${response[0]}");
+        commonWidgets.snackBar(response[0], context);
+      }
+
+      isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      isLoading = false;
+      notifyListeners();
+      log("[fetchTicketsByCompany] error: $e");
       commonWidgets.snackBar("Something went wrong!", context);
     }
   }

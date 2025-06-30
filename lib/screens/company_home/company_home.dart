@@ -6,6 +6,7 @@ import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/screens/all_employee/all_employee_view.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_view.dart';
 import 'package:hrflex/screens/message/message_view.dart';
+import 'package:hrflex/screens/message/monitor_message/monitor_message_view.dart';
 
 class CompanyHome extends StatefulWidget {
   const CompanyHome({super.key});
@@ -26,7 +27,8 @@ class _CompanyHomeState extends State<CompanyHome> {
       DashboardView(),
       AllEmployeeView('company'),
       // Scaffold(backgroundColor: Colors.white),
-      MessageView('company'),
+      // MessageView('company'),
+      MonitorMessageView(),
       CompanyProfileView(),
     ];
 

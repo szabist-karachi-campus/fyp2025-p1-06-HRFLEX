@@ -10,7 +10,8 @@ import 'package:stacked/stacked.dart';
 
 class ViewShiftsView extends StatelessWidget {
   List<Shift>? shifts;
-  ViewShiftsView(this.shifts);
+  String? role;
+  ViewShiftsView(this.role, this.shifts);
 
   @override
   Widget build(BuildContext context) {
@@ -38,23 +39,29 @@ class ViewShiftsView extends StatelessWidget {
                         return InkWell(
                           onTap: () {
                             if (viewModel.shifts[index].isStarted == false) {
-                              viewModel.showDialog(
-                                viewModel.shifts[index].id!,
-                                CupertinoDatePicker(
-                                  onDateTimeChanged: (value) {
-                                    viewModel.selectedDate = value;
-                                  },
-                                  initialDateTime: DateTime.now(),
-                                  use24hFormat: true,
-                                  showDayOfWeek: true,
-                                  mode: CupertinoDatePickerMode.date,
-                                  minimumYear: viewModel.now.year,
-                                  minimumDate: DateTime(viewModel.now.year,
-                                      viewModel.now.month, viewModel.now.day),
-                                ),
-                                height,
-                                width,
-                              );
+                              role == "hr"
+                                  ? CommonWidgets().snackBar(
+                                      "Attendence must be started by Comany First",
+                                      context)
+                                  : viewModel.showDialog(
+                                      viewModel.shifts[index].id!,
+                                      CupertinoDatePicker(
+                                        onDateTimeChanged: (value) {
+                                          viewModel.selectedDate = value;
+                                        },
+                                        initialDateTime: DateTime.now(),
+                                        use24hFormat: true,
+                                        showDayOfWeek: true,
+                                        mode: CupertinoDatePickerMode.date,
+                                        minimumYear: viewModel.now.year,
+                                        minimumDate: DateTime(
+                                            viewModel.now.year,
+                                            viewModel.now.month,
+                                            viewModel.now.day),
+                                      ),
+                                      height,
+                                      width,
+                                    );
                             } else {
                               viewModel.getAllAttendance(
                                   viewModel.shifts[index].id!);

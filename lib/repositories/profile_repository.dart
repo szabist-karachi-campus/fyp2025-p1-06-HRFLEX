@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:hrflex/common/globalization/globalization_employee.dart';
 import 'package:hrflex/models/profile_all.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -78,9 +79,14 @@ class ProfileRepository {
         if (data['success'] == true && data['profiles'] != null) {
           List<ProfileAll> profileAllList = [];
           for (var item in data["profiles"]) {
-            profileAllList
-                .add(ProfileAll.fromJson(item as Map<String, dynamic>));
+            final profile = ProfileAll.fromJson(item as Map<String, dynamic>);
+            if (profile.overview.employee_id !=
+                    GlobalizationEmployee.employee?.id ??
+                true) {
+              profileAllList.add(profile);
+            }
           }
+
           return profileAllList;
         } else {
           throw Exception('No profiles found for company_id: $companyId');
@@ -93,6 +99,35 @@ class ProfileRepository {
     } catch (e) {
       log(e.toString());
       throw Exception('Error occurred: $e');
+    }
+  }
+
+  Future<List<ProfileAll>> getProfilesByIds(
+      String companyId, List<String> employeeIds) async {
+    final url = Uri.parse('$_baseurl/get-profiles/$companyId');
+
+    try {
+      final response = await http.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'employeeIds': employeeIds}),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+
+        if (json['success'] == true && json['profiles'] != null) {
+          List<ProfileAll> profiles = (json['profiles'] as List)
+              .map((item) => ProfileAll.fromJson(item))
+              .toList();
+          return profiles;
+        }
+      }
+
+      return []; // return empty list if something goes wrong
+    } catch (e) {
+      print('Error fetching profiles: $e');
+      rethrow;
     }
   }
 }

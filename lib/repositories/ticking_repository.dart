@@ -332,4 +332,29 @@ class TickingRepository {
       return ["Server Error"];
     }
   }
+
+  Future<dynamic> getAllTicketsByCompany(String companyId) async {
+    if (companyId == "") return ['Something went wrong!'];
+    try {
+      final url = Uri.parse('$_baseurl/getTicketsByCompany/$companyId');
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final res = jsonDecode(response.body);
+        final success = res['success'];
+        final tickets = res['tickets'];
+        return [success, tickets];
+      } else if (response.statusCode == 400) {
+        return ["Invalid company ID"];
+      } else if (response.statusCode == 404) {
+        return ["No tickets found"];
+      } else {
+        return ["Something went wrong"];
+      }
+    } catch (e) {
+      log("Error fetching tickets by company: $e");
+      return ["Server Error"];
+    }
+  }
 }
