@@ -79,26 +79,26 @@ class DashboardEmployeeView extends StatelessWidget {
                       child: Column(
                         children: [
                           SizedBox(height: height * 0.01),
-                          // StreamBuilder<String>(
-                          //   stream: viewModel.timeController.stream,
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return CommonWidgets().text(
-                          //           text: snapshot.data,
-                          //           fontSize: 32,
-                          //           fontweight: FontWeight.w700,
-                          //           color: Colors.black);
-                          //     }
-                          //     return CircularProgressIndicator();
-                          //   },
-                          // ),
+                          StreamBuilder<String>(
+                            stream: viewModel.timeController.stream,
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData) {
+                                return CommonWidgets().text(
+                                    text: snapshot.data,
+                                    fontSize: 32,
+                                    fontweight: FontWeight.w700,
+                                    color: Colors.black);
+                              }
+                              return CircularProgressIndicator();
+                            },
+                          ),
 
                           // SizedBox(height: height * 0.01),
-                          CommonWidgets().text(
-                              text: "08:00 AM",
-                              fontSize: (height * width) * 0.000102,
-                              fontweight: FontWeight.w700,
-                              color: Colors.black),
+                          // CommonWidgets().text(
+                          //     text: "08:00 AM",
+                          //     fontSize: (height * width) * 0.000102,
+                          //     fontweight: FontWeight.w700,
+                          //     color: Colors.black),
 
                           CommonWidgets().text(
                               text: viewModel.getCurrentDate(),
@@ -313,40 +313,42 @@ class DashboardEmployeeView extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     Stack(
                       children: [
-                        CarouselSlider.builder(
-                            itemCount: viewModel.tasks.length,
-                            itemBuilder: (context, index, realIndex) {
-                              Task task = viewModel.tasks[index];
-                              List<String> profileImages =
-                                  task.assignedProfiles.map((profile) {
-                                return profile.profile.profileImage == ""
-                                    ? "null"
-                                    : profile.profile.profileImage;
-                              }).toList();
-                              log(profileImages.toString());
-                              return CommonWidgets().taskWidget(
-                                context,
-                                height,
-                                width,
-                                task,
-                                profileImages,
-                                () async {
-                                  await Navigator.pushNamed(
-                                      context, "/create_task",
-                                      arguments: {'task': task});
+                        viewModel.tasks.isEmpty
+                            ? Container()
+                            : CarouselSlider.builder(
+                                itemCount: viewModel.tasks.length,
+                                itemBuilder: (context, index, realIndex) {
+                                  Task task = viewModel.tasks[index];
+                                  List<String> profileImages =
+                                      task.assignedProfiles.map((profile) {
+                                    return profile.profile.profileImage == ""
+                                        ? "null"
+                                        : profile.profile.profileImage;
+                                  }).toList();
+                                  log(profileImages.toString());
+                                  return CommonWidgets().taskWidget(
+                                    context,
+                                    height,
+                                    width,
+                                    task,
+                                    profileImages,
+                                    () async {
+                                      await Navigator.pushNamed(
+                                          context, "/create_task",
+                                          arguments: {'task': task});
 
-                                  viewModel.getEmpAllTask();
+                                      viewModel.getEmpAllTask();
+                                    },
+                                    () {
+                                      log("delete");
+                                      viewModel.deleteTask(task.id);
+                                    },
+                                  );
                                 },
-                                () {
-                                  log("delete");
-                                  viewModel.deleteTask(task.id);
-                                },
-                              );
-                            },
-                            options: CarouselOptions(
-                                viewportFraction: 1,
-                                height: height * 0.22,
-                                enableInfiniteScroll: false)),
+                                options: CarouselOptions(
+                                    viewportFraction: 1,
+                                    height: height * 0.22,
+                                    enableInfiniteScroll: true)),
                         viewModel.isTaskLoading == true
                             ? const Center(
                                 child: CircularProgressIndicator(

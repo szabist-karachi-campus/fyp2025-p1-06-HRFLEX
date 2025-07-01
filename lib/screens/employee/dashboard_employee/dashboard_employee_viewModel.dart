@@ -41,9 +41,9 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
   DashboardEmployeeViewmodel(this.context);
 
   Future<void> onready() async {
+    getEmpAllTask();
     isOpen();
     getAttendace();
-    getEmpAllTask();
 
     timeController = StreamController<String>();
     _emitCurrentTime();

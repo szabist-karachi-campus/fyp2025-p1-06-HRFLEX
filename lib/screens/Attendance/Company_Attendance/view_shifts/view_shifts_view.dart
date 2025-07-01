@@ -41,7 +41,7 @@ class ViewShiftsView extends StatelessWidget {
                             if (viewModel.shifts[index].isStarted == false) {
                               role == "hr"
                                   ? CommonWidgets().snackBar(
-                                      "Attendence must be started by Comany First",
+                                      "Attendance must be started by the Company",
                                       context)
                                   : viewModel.showDialog(
                                       viewModel.shifts[index].id!,

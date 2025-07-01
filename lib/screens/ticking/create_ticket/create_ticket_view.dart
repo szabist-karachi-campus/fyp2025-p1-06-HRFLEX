@@ -14,44 +14,52 @@ class CreateTicketView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double appBarHeight = AppBar().preferredSize.height;
     return ViewModelBuilder.reactive(
-      viewModelBuilder: () => CreateTicketViewmodel(context,role ?? "employee"),
+      viewModelBuilder: () =>
+          CreateTicketViewmodel(context, role ?? "employee"),
       builder: (context, viewModel, child) {
         return Stack(
           children: [
             Scaffold(
+              backgroundColor: Colors.white,
               appBar: PreferredSize(
-                preferredSize: Size(width, AppBar().preferredSize.height),
+                preferredSize: Size(width, appBarHeight),
                 child: CommonWidgets().appBar(context, "Raise Ticket", true),
               ),
               body: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                // padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Form(
                   key: viewModel.formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 20),
-                      CommonWidgets().Input(
-                        icon: "",
-                        height: height,
-                        width: width,
-                        fun: viewModel.validateText,
-                        controller: viewModel.titleController,
-                        hintText: "Title",
-                        keyboardType: TextInputType.text,
-                        verticalPadding: 18,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: CommonWidgets().Input(
+                          icon: "",
+                          height: height,
+                          width: width,
+                          fun: viewModel.validateText,
+                          controller: viewModel.titleController,
+                          hintText: "Title",
+                          keyboardType: TextInputType.text,
+                          verticalPadding: 18,
+                        ),
                       ),
                       const SizedBox(height: 20),
-                      CommonWidgets().Input(
-                        icon: "",
-                        height: height,
-                        width: width,
-                        fun: viewModel.validateText,
-                        controller: viewModel.descriptionController,
-                        hintText: "Description",
-                        keyboardType: TextInputType.multiline,
-                        verticalPadding: 18,
-                        // maxLines: 4,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: CommonWidgets().Input(
+                          icon: "",
+                          height: height,
+                          width: width,
+                          fun: viewModel.validateText,
+                          controller: viewModel.descriptionController,
+                          hintText: "Description",
+                          keyboardType: TextInputType.name,
+                          verticalPadding: 18,
+                          // maxLines: 4,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       CommonWidgets().bottomSheetTextWidget(

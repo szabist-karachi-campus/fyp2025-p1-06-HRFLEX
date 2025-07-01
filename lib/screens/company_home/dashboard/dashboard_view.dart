@@ -33,7 +33,12 @@ class DashboardView extends StatelessWidget {
               appBar: PreferredSize(
                   preferredSize: Size(width, appBatHeight),
                   child: CommonWidgets().appBarProfile(
-                      width, height, scaffoldKey, "company", "Dashboard",notificationServicer)),
+                      width,
+                      height,
+                      scaffoldKey,
+                      "company",
+                      "Dashboard",
+                      notificationServicer)),
               drawer: CommonWidgets().companyDrawerWidget(
                 width,
                 height,
@@ -216,7 +221,7 @@ class DashboardView extends StatelessWidget {
                         options: CarouselOptions(
                             viewportFraction: 1,
                             height: height * 0.22,
-                            enableInfiniteScroll: false)),
+                            enableInfiniteScroll: true)),
                   ]),
             ),
             viewModel.isLoading == true
