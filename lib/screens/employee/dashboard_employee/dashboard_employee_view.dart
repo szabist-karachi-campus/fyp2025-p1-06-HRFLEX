@@ -12,12 +12,15 @@ import 'package:hrflex/common/globalization/globalization_profile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_viewModel.dart';
 import 'package:hrflex/screens/employee/dashboard_employee/dashboard_employee_widget.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardEmployeeView extends StatelessWidget {
   DashboardEmployeeView({super.key});
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final notificationServicer = NotificationService();
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,12 @@ class DashboardEmployeeView extends StatelessWidget {
               appBar: PreferredSize(
                   preferredSize: Size(width, appBarHeight),
                   child: CommonWidgets().appBarProfile(
-                      width, height, scaffoldKey, "DashboardEmployeeView", "")),
+                      width,
+                      height,
+                      scaffoldKey,
+                      "DashboardEmployeeView",
+                      "",
+                      notificationServicer)),
               drawer: CommonWidgets().drawerWidget(width, height, context),
               body: SingleChildScrollView(
                 child: Column(
@@ -71,26 +79,26 @@ class DashboardEmployeeView extends StatelessWidget {
                       child: Column(
                         children: [
                           SizedBox(height: height * 0.01),
-                          StreamBuilder<String>(
-                            stream: viewModel.timeController.stream,
-                            builder: (context, snapshot) {
-                              if (snapshot.hasData) {
-                                return CommonWidgets().text(
-                                    text: snapshot.data,
-                                    fontSize: 32,
-                                    fontweight: FontWeight.w700,
-                                    color: Colors.black);
-                              }
-                              return CircularProgressIndicator();
-                            },
-                          ),
+                          // StreamBuilder<String>(
+                          //   stream: viewModel.timeController.stream,
+                          //   builder: (context, snapshot) {
+                          //     if (snapshot.hasData) {
+                          //       return CommonWidgets().text(
+                          //           text: snapshot.data,
+                          //           fontSize: 32,
+                          //           fontweight: FontWeight.w700,
+                          //           color: Colors.black);
+                          //     }
+                          //     return CircularProgressIndicator();
+                          //   },
+                          // ),
 
                           // SizedBox(height: height * 0.01),
-                          // CommonWidgets().text(
-                          //     text: "08:00 AM",
-                          //     fontSize: (height * width) * 0.000102,
-                          //     fontweight: FontWeight.w700,
-                          //     color: Colors.black),
+                          CommonWidgets().text(
+                              text: "08:00 AM",
+                              fontSize: (height * width) * 0.000102,
+                              fontweight: FontWeight.w700,
+                              color: Colors.black),
 
                           CommonWidgets().text(
                               text: viewModel.getCurrentDate(),

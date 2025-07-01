@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hrflex/models/chat_room.dart';
 import 'package:hrflex/repositories/chat_room_repository.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -161,6 +162,9 @@ class OneSignalNotificationServices {
             'roomId': roonId
           }),
     );
+
+    NotificationService()
+        .storeNotification(title, body, targetScreen, role, roonId);
   }
 
   Future<void> OneSignalLogout() async {

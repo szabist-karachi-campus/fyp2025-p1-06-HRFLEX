@@ -9,6 +9,7 @@ import 'package:hrflex/repositories/profile_repository.dart';
 import 'package:hrflex/screens/all_employee/all_employee_viewModel.dart';
 import 'package:hrflex/screens/all_employee/all_employee_wiget.dart';
 import 'package:hrflex/screens/employee/profile/profile_view.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:stacked/stacked.dart';
 
 // ignore: must_be_immutable
@@ -16,6 +17,7 @@ class AllEmployeeView extends StatelessWidget {
   String role;
   AllEmployeeView(this.role);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final notificationServicer = NotificationService();
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class AllEmployeeView extends StatelessWidget {
           appBar: PreferredSize(
               preferredSize: Size(width, appBarHeight),
               child: CommonWidgets().appBarProfile(width, height, scaffoldKey,
-                  role == "emp" ? "emp" : "company", "Employee Directory")),
+                  role == "emp" ? "emp" : "company", "Employee Directory",notificationServicer)),
           drawer: role == "company"
               ? CommonWidgets().companyDrawerWidget(
                   width,

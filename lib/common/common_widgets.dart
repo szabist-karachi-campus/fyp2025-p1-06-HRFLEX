@@ -16,6 +16,8 @@ import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/local_notification.dart';
+import '../services/local_notification_service.dart';
 import 'apptheme.dart';
 
 class CommonWidgets {
@@ -698,8 +700,14 @@ class CommonWidgets {
     );
   }
 
-  Widget appBarProfile(double width, double height,
-      GlobalKey<ScaffoldState> scaffoldKey, String page, String title) {
+  Widget appBarProfile(
+    double width,
+    double height,
+    GlobalKey<ScaffoldState> scaffoldKey,
+    String page,
+    String title,
+    NotificationService notificationService,
+  ) {
     return AppBar(
         backgroundColor: Colors.white,
         elevation: 18,
@@ -751,19 +759,54 @@ class CommonWidgets {
         ),
         actions: [
           page == "DashboardEmployeeView"
-              ? Container(
-                  height: height * 0.045,
-                  width: height * 0.045,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.black54,
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(5.0),
-                    child: SvgPicture.asset("assets/svg/notification.svg"),
-                  ),
+              ? StreamBuilder<List<LocalNotification>>(
+                  stream: notificationService.notificationsStream,
+                  builder: (context, snapshot) {
+                    final notifications = snapshot.data ?? [];
+                    final unreadCount =
+                        notifications.where((n) => !n.isRead).length;
+
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, "/notification_screen");
+                      },
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            height: height * 0.045,
+                            width: height * 0.045,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.black54,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: SvgPicture.asset(
+                                  "assets/svg/notification.svg"),
+                            ),
+                          ),
+
+                          // 🔴 Only show red dot if unread notifications exist
+                          if (unreadCount > 0)
+                            Positioned(
+                              top: 4,
+                              right: 6,
+                              child: Container(
+                                height: 10,
+                                width: 10,
+                                decoration: const BoxDecoration(
+                                  color: primaryLinear1,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
                 )
               : page == "AllEmployee"
                   ? Container()

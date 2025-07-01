@@ -13,6 +13,7 @@ import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/attendance_repository.dart';
 import 'package:hrflex/repositories/task_repository.dart';
 import 'package:hrflex/screens/employee/employee.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:hrflex/services/localization_services.dart';
 import 'package:hrflex/services/websocket_service.dart';
 import 'package:intl/intl.dart';
@@ -51,6 +52,8 @@ class DashboardEmployeeViewmodel extends BaseViewModel {
     Timer.periodic(Duration(minutes: 1), (_) {
       _emitCurrentTime();
     });
+    await NotificationService().fetchNotifications();
+
     notifyListeners();
   }
 

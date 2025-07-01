@@ -11,6 +11,7 @@ import 'package:hrflex/repositories/all_emp_message.dart';
 import 'package:hrflex/screens/message/create_group/create_group_dialogBox.dart';
 import 'package:hrflex/screens/message/message_viewModel.dart';
 import 'package:hrflex/screens/message/message_widgets.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:intl/intl.dart';
 import 'package:stacked/stacked.dart';
 
@@ -18,6 +19,8 @@ class MessageView extends StatelessWidget {
   String role;
   MessageView(this.role);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final notificationServicer = NotificationService();
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +66,13 @@ class MessageView extends StatelessWidget {
           backgroundColor: Colors.white,
           appBar: PreferredSize(
               preferredSize: Size(width, appBarHeight),
-              child: CommonWidgets().appBarProfile(width, height, scaffoldKey,
-                  role == "company" ? "company" : "emp", "Message")),
+              child: CommonWidgets().appBarProfile(
+                  width,
+                  height,
+                  scaffoldKey,
+                  role == "company" ? "company" : "emp",
+                  "Message",
+                  notificationServicer)),
           drawer: role == "company"
               ? CommonWidgets().companyDrawerWidget(
                   width,
@@ -205,10 +213,8 @@ class MessageView extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () {
-            Navigator.pushNamed(context, '/one_to_one_chat_screen', arguments: {
-              "room": group,
-              "role":'employee'
-            });
+            Navigator.pushNamed(context, '/one_to_one_chat_screen',
+                arguments: {"room": group, "role": 'employee'});
           },
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -252,6 +258,4 @@ class MessageView extends StatelessWidget {
       ),
     );
   }
-
-
 }

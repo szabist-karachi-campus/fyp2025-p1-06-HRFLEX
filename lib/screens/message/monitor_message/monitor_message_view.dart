@@ -6,12 +6,15 @@ import 'package:hrflex/models/chat_room.dart';
 import 'package:hrflex/screens/message/message_widgets.dart';
 import 'package:hrflex/screens/message/monitor_message/mintor_message_viewModel.dart';
 import 'package:hrflex/screens/message/monitor_message/monitor_message_widget.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:stacked/stacked.dart';
 
 class MonitorMessageView extends StatelessWidget {
   MonitorMessageView({super.key});
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final notificationServicer = NotificationService();
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,7 @@ class MonitorMessageView extends StatelessWidget {
           appBar: PreferredSize(
               preferredSize: Size(width, appBarHeight),
               child: CommonWidgets().appBarProfile(
-                  width, height, scaffoldKey, "company", "Message")),
+                  width, height, scaffoldKey, "company", "Message",notificationServicer)),
           drawer: CommonWidgets().companyDrawerWidget(
             width,
             height,

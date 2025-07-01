@@ -8,12 +8,14 @@ import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_widget.dart';
+import 'package:hrflex/services/local_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stacked/stacked.dart';
 
 class DashboardView extends StatelessWidget {
   DashboardView({super.key});
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final notificationServicer = NotificationService();
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class DashboardView extends StatelessWidget {
               appBar: PreferredSize(
                   preferredSize: Size(width, appBatHeight),
                   child: CommonWidgets().appBarProfile(
-                      width, height, scaffoldKey, "company", "Dashboard")),
+                      width, height, scaffoldKey, "company", "Dashboard",notificationServicer)),
               drawer: CommonWidgets().companyDrawerWidget(
                 width,
                 height,

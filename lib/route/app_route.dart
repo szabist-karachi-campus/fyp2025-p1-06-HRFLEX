@@ -39,6 +39,7 @@ import 'package:hrflex/screens/inventory/create_inventory/create_inventory_view.
 import 'package:hrflex/screens/inventory/view_all_inventory/view_inventory_view.dart';
 import 'package:hrflex/screens/message/monitor_message/monitor_message_view.dart';
 import 'package:hrflex/screens/message/new_recruitment/new_recruitment_view.dart';
+import 'package:hrflex/screens/notification/notification_view.dart';
 import 'package:hrflex/screens/onboarding_Screen/onboard_view.dart';
 import 'package:hrflex/screens/one_to_one_message/one_to_one_message_view.dart';
 import 'package:hrflex/screens/otp_verfication/otp_verfication_view.dart';
@@ -143,6 +144,11 @@ class AppRoute {
 
       case "/subscription_screen":
         return MaterialPageRoute(builder: (_) => const SubscriptionView());
+
+
+        
+      case "/notification_screen":
+        return MaterialPageRoute(builder: (_) => const NotificationView());
 
       // case "/assigned inventory":
       //   return MaterialPageRoute(builder: (_) => const AssignedInventoryView());
