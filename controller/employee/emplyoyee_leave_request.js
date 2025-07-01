@@ -113,7 +113,7 @@ module.exports.leave_request = async (req, res) => {
         if (created) {
             await sendLeaveRequestEmail(employeeId, leaveDetails);
 
-            await sendProfileNotification(hr.playerId, "New Leave Request", `${leaveDetails}`, empProfile.profile.profile_image, employee.employeeName);
+            await sendProfileNotification([hr.playerId], "New Leave Request", `${leaveDetails}`, empProfile.profile.profile_image, employee.employeeName);
 
             return res.status(200).send({ message: 'Leave request email sent successfully' });
         }

@@ -11,7 +11,8 @@ let leaveStatusSchema = new mongoose.Schema({
     },
     "sender_employee_id": {
         type: String,
-        required: true
+        required: true,
+        ref: "Employees"
     },
     "receiver_hr_id": {
         type: String,

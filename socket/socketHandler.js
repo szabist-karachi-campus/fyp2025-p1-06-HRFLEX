@@ -57,11 +57,13 @@ module.exports = (io) => {
 
         const recId = await Employee.findById(receiverId);
 
+        console.log(`other user ${recId.playerId}`);
+
         if (!isReceiverInRoom) {
           await sendProfileNotification([recId.playerId], 'New Message', `${emp.employeeName} send you message`, recId.employeeName, "/one_to_one_chat_screen", emp.role,);
           // console.log(`$Notification sent to ${recId.employeeName}`);
 
-        }join_room
+        }
 
         await message.save();
 
