@@ -318,13 +318,13 @@ class DashboardEmployeeView extends StatelessWidget {
                             : CarouselSlider.builder(
                                 itemCount: viewModel.tasks.length,
                                 itemBuilder: (context, index, realIndex) {
-                                  Task task = viewModel.tasks[index];
+                                  Task task = viewModel.tasks[index]; 
                                   List<String> profileImages =
                                       task.assignedProfiles.map((profile) {
                                     return profile.profile.profileImage == ""
                                         ? "null"
                                         : profile.profile.profileImage;
-                                  }).toList();
+                                }).toList();
                                   log(profileImages.toString());
                                   return CommonWidgets().taskWidget(
                                     context,
