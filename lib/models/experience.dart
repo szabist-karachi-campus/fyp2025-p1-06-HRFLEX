@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:hrflex/models/education.dart';
 import 'package:hrflex/models/work_experience.dart';
 

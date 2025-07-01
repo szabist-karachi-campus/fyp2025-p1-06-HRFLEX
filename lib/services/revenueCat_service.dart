@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -25,7 +27,7 @@ class RevenueCatService {
       }
       return [];
     } catch (e) {
-      print('Error getting products: $e');
+      log('Error getting products: $e');
       return [];
     }
   }
@@ -37,7 +39,7 @@ class RevenueCatService {
     } on PlatformException catch (e) {
       final errorCode = PurchasesErrorHelper.getErrorCode(e);
       if (errorCode != PurchasesErrorCode.purchaseCancelledError) {
-        print('Purchase error: $e');
+        log('Purchase error: $e');
       }
       return false;
     }
@@ -56,7 +58,7 @@ class RevenueCatService {
     try {
       await Purchases.restorePurchases();
     } catch (e) {
-      print('Restore error: $e');
+      log('Restore error: $e');
     }
   }
 }

@@ -4,7 +4,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/common/apptheme.dart';
 import 'package:hrflex/common/common_widgets.dart';
-import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/common/globalization/globalization_companyProfile.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/screens/company_home/dashboard/dashboard_viewModel.dart';
@@ -24,7 +23,6 @@ class DashboardView extends StatelessWidget {
     return ViewModelBuilder.reactive(
       viewModelBuilder: () => DashboardViewmodel(context),
       builder: (context, viewModel, child) {
-        // log(GlobalizationCompany.company?.id ?? "");
         return Stack(
           children: [
             Scaffold(
@@ -67,7 +65,7 @@ class DashboardView extends StatelessWidget {
                         ],
                       ),
                     ),
-              
+
                     // dashboard container
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
@@ -84,20 +82,36 @@ class DashboardView extends StatelessWidget {
                                   log(init.toString());
                                 },
                                 child: DashboardWidget().dashBoardContiner(
-                                    height,
-                                    width,
-                                    "Total Employee",
-                                    viewModel.totalEmp.toString(),
-                                    "total_employee",
-                                    viewModel.isStatesLoading),
-                              ),
-                              DashboardWidget().dashBoardContiner(
                                   height,
                                   width,
-                                  "Total Leave",
-                                  viewModel.totalLeaves.toString(),
-                                  "total_leave",
-                                  viewModel.isStatesLoading),
+                                  "Total Employee",
+                                  viewModel.totalEmp.toString(),
+                                  "total_employee",
+                                  viewModel.isStatesLoading,
+                                  () {
+                                    Navigator.pushNamed(
+                                        context, "/view_employee", arguments: {
+                                      'list': viewModel.employeeLists,
+                                      'title': 'All Employee'
+                                    });
+                                  },
+                                ),
+                              ),
+                              DashboardWidget().dashBoardContiner(
+                                height,
+                                width,
+                                "Total Leave",
+                                viewModel.totalLeaves.toString(),
+                                "total_leave",
+                                viewModel.isStatesLoading,
+                                () {
+                                  Navigator.pushNamed(context, "/view_employee",
+                                      arguments: {
+                                        'list': viewModel.employeeLeaveLists,
+                                        'title': 'All Employee'
+                                      });
+                                },
+                              ),
                             ],
                           ),
                           SizedBox(height: height * 0.02),
@@ -105,27 +119,43 @@ class DashboardView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               DashboardWidget().dashBoardContiner(
-                                  height,
-                                  width,
-                                  "Total Break",
-                                  viewModel.totalBreaks.toString(),
-                                  "total_break",
-                                  viewModel.isStatesLoading),
+                                height,
+                                width,
+                                "Total Break",
+                                viewModel.totalBreaks.toString(),
+                                "total_break",
+                                viewModel.isStatesLoading,
+                                () {
+                                  Navigator.pushNamed(context, "/view_employee",
+                                      arguments: {
+                                        'list': viewModel.breakEmployeeList,
+                                        'title': 'All Employee'
+                                      });
+                                },
+                              ),
                               DashboardWidget().dashBoardContiner(
-                                  height,
-                                  width,
-                                  "Total Present",
-                                  viewModel.totalPresent.toString(),
-                                  "total_overtime",
-                                  viewModel.isStatesLoading),
+                                height,
+                                width,
+                                "Total Present",
+                                viewModel.totalPresent.toString(),
+                                "total_overtime",
+                                viewModel.isStatesLoading,
+                                () {
+                                  Navigator.pushNamed(context, "/view_employee",
+                                      arguments: {
+                                        'list': viewModel.presentEmployeeList,
+                                        'title': 'All Employee'
+                                      });
+                                },
+                              ),
                             ],
                           ),
                         ],
                       ),
                     ),
-              
+
                     SizedBox(height: height * 0.015),
-              
+
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                       child: Row(
@@ -149,7 +179,7 @@ class DashboardView extends StatelessWidget {
                         ],
                       ),
                     ),
-              
+
                     CarouselSlider.builder(
                         itemCount: viewModel.tasks.length,
                         itemBuilder: (context, index, realIndex) {
@@ -170,7 +200,7 @@ class DashboardView extends StatelessWidget {
                               final update = await Navigator.pushNamed(
                                   context, "/create_task",
                                   arguments: {'task': task});
-                                  
+
                               if (update == "update") {
                                 viewModel.getAllTasks();
                               }

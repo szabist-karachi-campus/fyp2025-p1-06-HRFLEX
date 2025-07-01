@@ -132,9 +132,9 @@ class GoogleAuth {
   Future<void> logoutGoogle() async {
     try {
       await _googleSignIn.signOut();
-      print("User logged out successfully");
+      log("User logged out successfully");
     } catch (error) {
-      print("Error logging out: $error");
+      log("Error logging out: $error");
     }
   }
 }

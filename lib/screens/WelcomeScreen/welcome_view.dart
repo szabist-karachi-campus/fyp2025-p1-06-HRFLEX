@@ -45,7 +45,7 @@ class WelcomeView extends StatelessWidget {
               children: [
                 SizedBox(height: height * 0.020),
                 const Text(
-                  "Welcome! 12",
+                  "Welcome!",
                   style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontFamily: "Urbanist",

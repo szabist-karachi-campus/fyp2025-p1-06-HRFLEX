@@ -46,7 +46,7 @@ class MessageViewmodel extends BaseViewModel {
       return room;
     } catch (e) {
       CommonWidgets().snackBar("Something went wrong!", context);
-      print("Failed to create chat: $e");
+      log("Failed to create chat: $e");
       return null;
     }
   }

@@ -28,8 +28,8 @@ class EmployeeSigninViewmodel extends BaseViewModel {
       // emailController.text = "travelandlove109@gmail.com";
       // passwordController.text = "muy52kyl";
 
-      // emailController.text = "m.shaheershahid12@gmail.com";
-      // passwordController.text = "yxn1jelq";
+      emailController.text = "m.shaheershahid12@gmail.com";
+      passwordController.text = "yxn1jelq";
     }
   }
 
@@ -111,7 +111,7 @@ class EmployeeSigninViewmodel extends BaseViewModel {
       notifyListeners();
       CommonWidgets().snackBar("Request Timeout", context);
     } catch (e) {
-      print(e);
+      log(e.toString());
       isLoading = false;
       notifyListeners();
       CommonWidgets().snackBar("Somthing went Wrong", context);

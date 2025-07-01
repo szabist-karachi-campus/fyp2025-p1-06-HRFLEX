@@ -152,7 +152,7 @@ class CompanyProfileViewmodel extends BaseViewModel {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       // Handle case where the URL can not  be launched
-      print('Could not launch URL: $url');
+      log('Could not launch URL: $url');
     }
   }
 

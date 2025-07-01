@@ -23,7 +23,7 @@ class DashboardWidget {
   }
 
   Widget dashBoardContiner(double height, double width, String title,
-      String total, String svg, bool isStatsLoading) {
+      String total, String svg, bool isStatsLoading,VoidCallback fun) {
     return Container(
       height: height * 0.18,
       width: width * 0.42,
@@ -34,75 +34,78 @@ class DashboardWidget {
             spreadRadius: 2,
             color: Colors.grey.shade400),
       ], color: Colors.white, borderRadius: BorderRadius.circular(12)),
-      child: Container(
-        margin: EdgeInsets.only(
-            left: height * 0.015,
-            right: height * 0.015,
-            top: height * 0.015,
-            bottom: height * 0.009),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  height: height * 0.055,
-                  width: height * 0.055,
-                  decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                          colors: [primaryLinear1, primaryLinear2],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter)),
-                  child: Container(
-                    margin: EdgeInsets.all(height * 0.01),
-                    child: SvgPicture.asset(
-                      "assets/svg/$svg.svg",
+      child: InkWell(
+        onTap: fun,
+        child: Container(
+          margin: EdgeInsets.only(
+              left: height * 0.015,
+              right: height * 0.015,
+              top: height * 0.015,
+              bottom: height * 0.009),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    height: height * 0.055,
+                    width: height * 0.055,
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                            colors: [primaryLinear1, primaryLinear2],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter)),
+                    child: Container(
+                      margin: EdgeInsets.all(height * 0.01),
+                      child: SvgPicture.asset(
+                        "assets/svg/$svg.svg",
+                      ),
                     ),
                   ),
-                ),
-                Container(
-                  height: height * 0.055,
-                  width: height * 0.055,
-                  padding: EdgeInsets.all(height * 0.017),
-                  decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color.fromRGBO(230, 230, 231, 1)),
-                  child: SvgPicture.asset(
-                    "assets/svg/arrow.svg",
+                  Container(
+                    height: height * 0.055,
+                    width: height * 0.055,
+                    padding: EdgeInsets.all(height * 0.017),
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color.fromRGBO(230, 230, 231, 1)),
+                    child: SvgPicture.asset(
+                      "assets/svg/arrow.svg",
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            CommonWidgets().text(
-                text: title,
-                fontSize: 14,
-                fontweight: FontWeight.w600,
-                color: Colors.black),
-            SizedBox(
-              height: height * 0.06,
-              child: Column(
-                children: [
-                  isStatsLoading == true
-                      ? Container(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.black,
-                          ),
-                        )
-                      : CommonWidgets().text(
-                          text: total,
-                          fontSize: 30,
-                          fontweight: FontWeight.w600,
-                          color: Colors.black),
                 ],
               ),
-            ),
-          ],
+              const Spacer(),
+              CommonWidgets().text(
+                  text: title,
+                  fontSize: 14,
+                  fontweight: FontWeight.w600,
+                  color: Colors.black),
+              SizedBox(
+                height: height * 0.06,
+                child: Column(
+                  children: [
+                    isStatsLoading == true
+                        ? Container(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.black,
+                            ),
+                          )
+                        : CommonWidgets().text(
+                            text: total,
+                            fontSize: 30,
+                            fontweight: FontWeight.w600,
+                            color: Colors.black),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

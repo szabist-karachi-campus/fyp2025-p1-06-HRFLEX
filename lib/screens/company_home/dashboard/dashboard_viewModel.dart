@@ -5,6 +5,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hrflex/common/common_widgets.dart';
 import 'package:hrflex/common/globalization/globalization_company.dart';
 import 'package:hrflex/models/CompanyStats.dart';
+import 'package:hrflex/models/profile.dart';
+import 'package:hrflex/models/profile_all.dart';
 import 'package:hrflex/models/task.dart';
 import 'package:hrflex/repositories/auth_repository.dart';
 import 'package:hrflex/repositories/dashboard_repo.dart';
@@ -20,6 +22,11 @@ class DashboardViewmodel extends BaseViewModel {
   List<Task> tasks = [];
   bool isStatesLoading = false;
   late BuildContext context;
+
+  List<ProfileAll> employeeLists = [];
+  List<ProfileAll> employeeLeaveLists = [];
+  List<ProfileAll> breakEmployeeList = [];
+  List<ProfileAll> presentEmployeeList = [];
 
   int totalEmp = 0;
   int totalLeaves = 0;
@@ -66,7 +73,7 @@ class DashboardViewmodel extends BaseViewModel {
 
       await AuthRepository()
           .removeCompanyPlayerId(GlobalizationCompany.company?.id ?? "");
-          
+
       localizationServices.removeCompany();
       localizationServices.removeCompanyInitalInfo();
       localizationServices.removeCompanyProfile();
@@ -141,6 +148,11 @@ class DashboardViewmodel extends BaseViewModel {
             totalLeaves = states.leaves;
             totalBreaks = states.totalBreak;
             totalPresent = states.totalPresent;
+
+            employeeLists = value[2];
+            employeeLeaveLists = value[3];
+            breakEmployeeList = value[4];
+            presentEmployeeList = value[5];
             isStatesLoading = false;
             notifyListeners();
           } else {

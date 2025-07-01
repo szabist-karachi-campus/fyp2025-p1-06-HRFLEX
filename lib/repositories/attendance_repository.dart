@@ -305,7 +305,7 @@ class AttendanceRepository {
 
       return [true, records];
     } else {
-      print("Failed to load attendance records");
+      log("Failed to load attendance records");
       return ['Something went'];
     }
   }

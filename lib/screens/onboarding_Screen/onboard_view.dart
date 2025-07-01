@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:hrflex/repositories/local_storage_repository/onboarding_local_Storage_repo.dart';
@@ -35,8 +37,8 @@ class OnboardView extends StatelessWidget {
                       "Simplify HR Tasks",
                       "Effortlessly manage attendance, leave, and tasks with HRFlex, keeping your team organized and focused.",
                       "assets/svg/onboard1.svg", () {
-                    print("NEXT");
-                    print(viewModel.index);
+                    log("NEXT");
+                    log(viewModel.index.toString());
                     if (viewModel.index < 3) {
                       viewModel.pageController.animateToPage(
                         1,
@@ -53,7 +55,7 @@ class OnboardView extends StatelessWidget {
                       "Collaborate Smoothly",
                       "Stay connected with real-time messaging and ticketing. HRFlex streamlines team collaboration.",
                       "assets/svg/onboard2.svg", () {
-                    print(viewModel.index);
+                    log(viewModel.index.toString());
                     if (viewModel.index < 3) {
                       viewModel.pageController.animateToPage(
                         2,
@@ -70,7 +72,7 @@ class OnboardView extends StatelessWidget {
                       "Ready to Get Started?",
                       "Let HRFlex take your Company to the next level. Join now and experience the future of management.",
                       "assets/svg/onboard3.svg", () {
-                    print(viewModel.index);
+                    log(viewModel.index.toString());
                     if (viewModel.index < 3) {
                       viewModel.pageController.animateToPage(
                         3,

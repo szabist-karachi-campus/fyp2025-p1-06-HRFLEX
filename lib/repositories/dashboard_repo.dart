@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hrflex/models/CompanyStats.dart';
+import 'package:hrflex/models/profile_all.dart';
 
 import 'package:http/http.dart' as http;
 
@@ -20,12 +21,47 @@ class DashboardRepo {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
+        final success = data['success'];
+        final List<ProfileAll> employeeList = [];
+        final List<ProfileAll> leavesList = [];
+        final List<ProfileAll> breakEmployeeList = [];
+        final List<ProfileAll> presentEmployeeList = [];
 
-        log(data.toString());
+        for (var totalEmp in data['employee']) {
+          final profile = ProfileAll.fromJson(totalEmp as Map<String, dynamic>);
+          employeeList.add(profile);
+        }
 
-        Companystats companystats = Companystats.fromJson(data);
+        for (var totalEmp in data['leaves']) {
+          final profile = ProfileAll.fromJson(totalEmp as Map<String, dynamic>);
+          leavesList.add(profile);
+        }
 
-        return [true, companystats];
+        for (var totalEmp in data['breakEmployee']) {
+          final profile = ProfileAll.fromJson(totalEmp as Map<String, dynamic>);
+          breakEmployeeList.add(profile);
+        }
+
+        for (var totalEmp in data['presentEmployee']) {
+          final profile = ProfileAll.fromJson(totalEmp as Map<String, dynamic>);
+          presentEmployeeList.add(profile);
+        }
+
+        Companystats companystats = Companystats(
+          employee: employeeList.length,
+          leaves: leavesList.length,
+          totalBreak: breakEmployeeList.length,
+          totalPresent: presentEmployeeList.length,
+        );
+
+        return [
+          success,
+          companystats,
+          employeeList,
+          leavesList,
+          breakEmployeeList,
+          presentEmployeeList
+        ];
       }
     } catch (e) {
       log("error $e");

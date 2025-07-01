@@ -15,7 +15,6 @@ import 'package:hrflex/services/notification_service.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:popup_menu_plus/popup_menu_plus.dart';
 
 import 'apptheme.dart';
 
@@ -211,7 +210,7 @@ class CommonWidgets {
         controller: controller,
         validator: fun,
         obscureText: obscureText,
-        autofillHints: [
+        autofillHints: const [
           AutofillHints.password,
         ],
         keyboardType: TextInputType.visiblePassword,
@@ -1000,7 +999,7 @@ class CommonWidgets {
               Container(
                 margin: EdgeInsets.symmetric(horizontal: width * 0.06),
                 child: CommonWidgets().text(
-                    text: GlobalizationProfile.Empprofile!.overview!.name,
+                    text: GlobalizationProfile.Empprofile!.overview.name,
                     fontSize: 20,
                     fontweight: FontWeight.w600,
                     color: Colors.black),

@@ -1,3 +1,4 @@
+// ignore: file_names
 class Shift {
   String? id;
   String shiftTitle;

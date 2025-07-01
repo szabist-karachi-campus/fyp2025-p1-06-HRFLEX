@@ -44,10 +44,10 @@ class SearchViewmodel extends BaseViewModel {
         LatLng finalLocation = LatLng(latitude, longitude);
         Navigator.of(context).pop(finalLocation);
       } else {
-        print("No locations found for the given address.");
+        log("No locations found for the given address.");
       }
     } catch (e) {
-      print("Error occurred: $e");
+      log("Error occurred: $e");
     }
   }
 }

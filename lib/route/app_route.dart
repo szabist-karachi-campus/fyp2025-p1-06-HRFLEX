@@ -46,6 +46,7 @@ import 'package:hrflex/screens/Leave_Request/all_leave_request/all_request_leave
 import 'package:hrflex/screens/subscription_screen/subscription_view.dart';
 import 'package:hrflex/screens/ticking/create_ticket/create_ticket_view.dart';
 import 'package:hrflex/screens/ticking/view_ticket/view_ticket_view.dart';
+import 'package:hrflex/screens/view_employee/view_employee_view.dart';
 
 import '../screens/PopScreens/welcome/welcome_view.dart';
 
@@ -155,6 +156,14 @@ class AppRoute {
       case "/all_task":
         Map<String, dynamic> role = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(builder: (_) => ViewAllTaskView(role['role']));
+
+      case "/view_employee":
+        Map<String, dynamic> data = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+            builder: (_) => ViewEmployeeView(
+                  list: data['list'],
+                  title: data['title'],
+                ));
 
       case "/view_record":
         Map<String, dynamic> employeeAttendance =

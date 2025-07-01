@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -62,11 +64,11 @@ class _CompanyHomeState extends State<CompanyHome> {
         gapLocation: GapLocation.none,
         activeIndex: selectedIndex,
         onTap: (value) {
-          print(value);
+          log(value.toString());
           setState(() {
             selectedIndex = value;
           });
-          print(selectedIndex);
+          log(selectedIndex.toString());
         },
         height: height * 0.08,
       ),

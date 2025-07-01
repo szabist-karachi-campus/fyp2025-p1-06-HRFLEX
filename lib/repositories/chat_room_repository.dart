@@ -54,7 +54,7 @@ class ChatRoomRepository {
         throw Exception("Failed to fetch messages: ${response.statusCode}");
       }
     } catch (e) {
-      print('Error fetching messages: $e');
+      log('Error fetching messages: $e');
       rethrow;
     }
   }
@@ -73,7 +73,7 @@ class ChatRoomRepository {
       final jsonData = jsonDecode(res);
       return jsonData['url'];
     } else {
-      print("Upload failed:  body: ${response}");
+      log("Upload failed:  body: ${response}");
       return null;
     }
   }
@@ -95,7 +95,7 @@ class ChatRoomRepository {
         throw Exception("Failed to fetch chat rooms: ${response.statusCode}");
       }
     } catch (e) {
-      print('Error fetching chat rooms: $e');
+      log('Error fetching chat rooms: $e');
       rethrow;
     }
   }
@@ -113,11 +113,11 @@ class ChatRoomRepository {
             jsonData.map((json) => ChatRoom.fromJson(json)).toList();
         return rooms;
       } else {
-        print('Failed to load rooms. Status: ${response.statusCode}');
+        log('Failed to load rooms. Status: ${response.statusCode}');
         throw Exception("Failed to fetch chat rooms: ${response.statusCode}");
       }
     } catch (e) {
-      print('Error fetching rooms: $e');
+      log('Error fetching rooms: $e');
       throw Exception("Failed to fetch chat rooms: ${e}");
     }
   }
@@ -132,11 +132,11 @@ class ChatRoomRepository {
         final data = jsonDecode(response.body);
         return ChatRoom.fromJson(data);
       } else {
-        print('Failed to fetch room: ${response.statusCode}');
+        log('Failed to fetch room: ${response.statusCode}');
         return null;
       }
     } catch (e) {
-      print('Exception while fetching room: $e');
+      log('Exception while fetching room: $e');
       return null;
     }
   }

@@ -126,7 +126,7 @@ class ProfileRepository {
 
       return []; // return empty list if something goes wrong
     } catch (e) {
-      print('Error fetching profiles: $e');
+      log('Error fetching profiles: $e');
       rethrow;
     }
   }

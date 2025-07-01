@@ -57,7 +57,7 @@ class SubscriptionViewmodel extends BaseViewModel {
         notifyListeners();
       }
     } catch (e) {
-      print('Error loading packages: $e');
+      log('Error loading packages: $e');
       isLoading = false;
       notifyListeners();
     }

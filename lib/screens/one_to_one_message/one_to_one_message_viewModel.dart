@@ -141,7 +141,7 @@ class OneToOneMessageViewmodel extends BaseViewModel {
       SchedulerBinding.instance
           .addPostFrameCallback((_) => scrollToBottom(milliseconds: 1));
     } catch (e) {
-      print("Failed to load messages: $e");
+      log("Failed to load messages: $e");
       CommonWidgets().snackBar("Error while loading messages", context);
     }
   }
@@ -246,7 +246,7 @@ class OneToOneMessageViewmodel extends BaseViewModel {
         await sendFileMessage(result.files.first);
       }
     } catch (e) {
-      print("Error picking document: $e");
+      log("Error picking document: $e");
     }
   }
 
@@ -257,7 +257,7 @@ class OneToOneMessageViewmodel extends BaseViewModel {
 
       if (image != null) await sendImageMessage(image);
     } catch (e) {
-      print("Error picking image from gallery: $e");
+      log("Error picking image from gallery: $e");
     }
   }
 
@@ -268,7 +268,7 @@ class OneToOneMessageViewmodel extends BaseViewModel {
 
       if (image != null) await sendImageMessage(image);
     } catch (e) {
-      print("Error taking picture: $e");
+      log("Error taking picture: $e");
     }
   }
 
