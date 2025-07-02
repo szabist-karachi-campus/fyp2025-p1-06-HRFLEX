@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        BACKEND_HOST = '3.0.56.170'
+        BACKEND_HOST = '13.250.14.255'
         SSH_USER = 'ec2-user'
         SSH_KEY_ID = 'backend-server-ssh-key'
         GIT_CREDENTIALS_ID = 'shaheer-git-credentials'
